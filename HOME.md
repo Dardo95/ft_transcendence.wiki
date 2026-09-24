@@ -16,14 +16,21 @@ This project fulfills the 42 curriculum requirements by delivering a fully funct
 Our team of four is split into two specialized sub-teams working in parallel to avoid bottlenecks.
 
 **Frontend & Render Engine**
+- **`ozamora-`** (Project Manager)
+- **`brivera`** (Product Owner)
 
-- **`ozamora-`** (Project Manager): React Shell, Zustand State, API Client, and Tailwind UI.
-- **`brivera`** (Product Owner): Pixi.js Viewport, 60 FPS Game Loop rendering, and Canvas scaling.
+In charge of:
+- React Shell, Zustand State, API Client, and Tailwind UI.
+- Pixi.js Viewport, 60 FPS Game Loop rendering, and Canvas scaling.
 
 **Backend & Infrastructure**
 
-- **`enogueir`** (Tech Lead): Docker orchestration, Nginx Reverse Proxy, NestJS setup, and WebSocket Gateway.
-- **`raperez-`** (Core Developer): Prisma database schema, Migrations, Argon2id Authentication, and JWT Security.
+- **`enogueir`** (Tech Lead)
+- **`raperez-`** (Core Developer)
+
+In charge of: 
+- Docker orchestration, Nginx Reverse Proxy, NestJS setup, and WebSocket Gateway
+- Prisma database schema, Migrations, Argon2id Authentication, and JWT Security.
 
 ---
 
@@ -36,7 +43,7 @@ Navigate through the wiki pages below to understand our technical decisions and 
 - [[SET-UP]] - Initial setup instructions and environment configuration.
 - [[STACK_DECISIONS]] - Rationale behind choosing specific libraries, frameworks, and tools.
 - [[STACK_UNDERSTAND]] - Overview of the tech stack, architecture, and interaction diagrams.
-- [[SUBJECTS]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
+- [[SUBJECT]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
 - [[SUGGESTIONS]] - Suggestions for improvements, refactoring, and best practices.
 
 ---
