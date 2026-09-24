@@ -38,13 +38,16 @@ In charge of:
 
 Navigate through the wiki pages below to understand our technical decisions and workflows:
 
-- [[PHASE1]] - Initial setup, project structure, and first milestones.
+- [[FASE1]] - Initial setup, project structure, and first milestones.
 - [[ROADMAP]] - Project roadmap, feature prioritization, and sprint planning.
 - [[SET-UP]] - Initial setup instructions and environment configuration.
 - [[STACK_DECISIONS]] - Rationale behind choosing specific libraries, frameworks, and tools.
 - [[STACK_UNDERSTAND]] - Overview of the tech stack, architecture, and interaction diagrams.
 - [[SUBJECT]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
 - [[SUGGESTIONS]] - Suggestions for improvements, refactoring, and best practices.
+
+Old Documentation
+- [[PHASE1]] - Previous version of the initial setup and project structure.
 
 ---
 
