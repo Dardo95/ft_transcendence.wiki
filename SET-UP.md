@@ -138,7 +138,7 @@ _Modules that add excessive architectural friction, are disproportionate to a ga
 - **ORM Layer:** Prisma ORM
 - **Migration Workflow:** `prisma migrate dev`
 
-###  Infrastructure & Security
+### Infrastructure & Security
 
 - **Container Orchestration:** Docker Compose
 - **Reverse Proxy:** Nginx (acting as SSL termination for HTTPS and WebSocket reverse proxy)

@@ -261,6 +261,7 @@ src/
 
 - Install `class-validator` and `class-transformer`.
 - Register a global `ValidationPipe` in `main.ts` with `whitelist: true` and `forbidNonWhitelisted: true`.
+
 3. **Authenticated Events Gateway:**
 
 - Set up `@WebSocketGateway({ cors: { origin: true, credentials: true }, namespace: '/' })`.
@@ -334,9 +335,9 @@ _Goal: Replace the default Vite screen with Tailwind layouts, session handling, 
 
 ## 3. Immediate Execution Plan
 
-| Assignee  | Step 1                                         | Step 2                                  | Handoff Checkpoint                     |
-| --------- | ---------------------------------------------- | --------------------------------------- | -------------------------------------- |
-| **Dev 1** | Validate WebSocket proxy headers            | Verify browser WebSocket routing       | Authenticated gateway routes correctly |
-| **Dev 2** | Add `src/modules` and `class-validator`        | Implement `EventsGateway` (`ping/pong`) | Sockets authenticate via cookies       |
-| **Dev 3** | Fix schema & create `prisma/migrations`        | Implement `register`, `login`, and `me` | Auth cookies issue & verify properly   |
-| **Dev 4** | Setup Tailwind & Zustand auth state            | Build `<GameViewport/>` with Pixi.js    | Canvas renders at 60 FPS without leaks |
+| Assignee  | Step 1                                  | Step 2                                  | Handoff Checkpoint                     |
+| --------- | --------------------------------------- | --------------------------------------- | -------------------------------------- |
+| **Dev 1** | Validate WebSocket proxy headers        | Verify browser WebSocket routing        | Authenticated gateway routes correctly |
+| **Dev 2** | Add `src/modules` and `class-validator` | Implement `EventsGateway` (`ping/pong`) | Sockets authenticate via cookies       |
+| **Dev 3** | Fix schema & create `prisma/migrations` | Implement `register`, `login`, and `me` | Auth cookies issue & verify properly   |
+| **Dev 4** | Setup Tailwind & Zustand auth state     | Build `<GameViewport/>` with Pixi.js    | Canvas renders at 60 FPS without leaks |
