@@ -36,7 +36,7 @@ Navigate through the wiki pages below to understand our technical decisions and 
 - [[SET-UP]] - Initial setup instructions and environment configuration.
 - [[STACK_DECISIONS]] - Rationale behind choosing specific libraries, frameworks, and tools.
 - [[STACK_UNDERSTAND]] - Overview of the tech stack, architecture, and interaction diagrams.
-- [[SUBJECTS]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
+- [[SUBJECT]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
 - [[SUGGESTIONS]] - Suggestions for improvements, refactoring, and best practices.
 
 ---
