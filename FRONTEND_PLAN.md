@@ -1126,7 +1126,7 @@ Con JSX y React describimos la interfaz a partir del estado actual. Cuando el es
 Esta tabla servirá como referencia rápida durante las explicaciones y las prácticas.
 
 | Sintaxis    | Qué significa                                | Ejemplo en Bomberman                    |
-| ----------- | -------------------------------------------- | --------------------------------------- | ------------------ | ---------- |
+| ----------- | -------------------------------------------- | --------------------------------------- |
 | `const`     | Variable que no se reasigna.                 | `const tileSize = 32`                   |
 | `let`       | Variable que puede reasignarse.              | `let elapsedTime = 0`                   |
 | `type`      | Define la forma de un dato.                  | `type Player = { id: number }`          |
@@ -1135,7 +1135,7 @@ Esta tabla servirá como referencia rápida durante las explicaciones y las prá
 | `number`    | Número.                                      | `score: number`                         |
 | `boolean`   | Verdadero o falso.                           | `isAlive: boolean`                      |
 | `[]`        | Array o lista.                               | `players: Player[]`                     |
-| `           | `                                            | Unión de valores posibles.              | `status: 'waiting' | 'playing'` |
+| ```         | ```                                          | Unión de valores posibles.              |
 | `?`         | Propiedad opcional.                          | `avatarUrl?: string`                    |
 | `=>`        | Función flecha.                              | `() => setOpen(true)`                   |
 | `...`       | Copiar o combinar valores.                   | `{ ...player, score: 10 }`              |
