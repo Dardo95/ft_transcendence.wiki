@@ -39,6 +39,7 @@ In charge of:
 Navigate through the wiki pages below to understand our technical decisions and workflows:
 
 - [[FASE1]] - Initial setup, project structure, and first milestones.
+- [[FRONTEND_UNDERSTAND]] - Comprehensive guide to frontend architecture, state, rendering, and workflows.
 - [[ROADMAP]] - Project roadmap, feature prioritization, and sprint planning.
 - [[SET-UP]] - Initial setup instructions and environment configuration.
 - [[STACK_DECISIONS]] - Rationale behind choosing specific libraries, frameworks, and tools.
