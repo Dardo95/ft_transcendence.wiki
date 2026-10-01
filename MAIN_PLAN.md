@@ -91,9 +91,9 @@ Estos problemas **ya están en `main`**: no son trabajo futuro, son bugs o fugas
 
 | #   | Hallazgo                                                                                                                             | Impacto                                                                                          | Tarea que lo arregla |
 | :-- | :----------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- | :------------------- |
-| 1   | **`main.ts` no registra `ValidationPipe`.** `class-validator` está instalada pero los decoradores de `RegisterDto` nunca se ejecutan | **Crítico:** `POST /api/auth/register` acepta `{}`, emails inválidos y contraseñas de 1 carácter | `AUTH-BE-03`         |
-| 2   | **`GET /api/users` devuelve el `email` de todos los usuarios y no tiene guard**                                                      | **Crítico:** fuga de datos personales a cualquiera que abra la URL                               | `USER-BE-11`         |
-| 3   | **`GET /api/users/first_user` es un endpoint de depuración** que devuelve un string                                                  | Medio: código de debug en `main`, se cae en la evaluación                                        | `USER-BE-00`         |
+| 1   | **`main.ts` no registra `ValidationPipe`.** `class-validator` está instalada pero los decoradores de `RegisterDto` nunca se ejecutan | **Crítico:** `POST /api/auth/register` acepta `{}`, emails inválidos y contraseñas de 1 carácter | `AUTH-B-03`          |
+| 2   | **`GET /api/users` devuelve el `email` de todos los usuarios y no tiene guard**                                                      | **Crítico:** fuga de datos personales a cualquiera que abra la URL                               | `USER-B-11`          |
+| 3   | **`GET /api/users/first_user` es un endpoint de depuración** que devuelve un string                                                  | Medio: código de debug en `main`, se cae en la evaluación                                        | `USER-B-00`          |
 | 4   | **El hash de argon2 se guarda en `User.password`** (el roadmap pide `passwordHash`)                                                  | Medio: nombre engañoso + toda migración de datos futura hay que tratarla con cuidado             | `DB-01`              |
 | 5   | `GET /api/health` no comprueba la BD: responde `ok` aunque Prisma esté caído                                                         | Medio: los healthchecks de Docker dan falso positivo                                             | `INF-11`             |
 | 6   | `argon2` es módulo nativo: el build de Docker ya lo resuelve, pero nadie lo ha verificado en limpio                                  | Bajo: si falla, rompe el `make` entero                                                           | `INF-13`             |
@@ -185,41 +185,41 @@ la columna "Bloque" de la tabla de módulos (§2) indica en qué bloque cae cada
 desglose tarea a tarea. Ninguna tarea depende de nada de un bloque posterior: si algo aparece bloqueado,
 es que aún no se ha cerrado el bloque anterior.
 
-### 🟢 Bloque 0 — Base reproducible + cerrar los bugs heredados
+### ⚫Bloque 0 — Base reproducible + cerrar los bugs heredados
 
 _Objetivo: que `make` funcione, el repo compile limpio y **no quede ninguna fuga de `main` sin arreglar**._
 
-`AUTH-BE-03` _(urgente)_ `USER-BE-00` _(urgente)_ `USER-BE-11` _(urgente)_ `CFG-01` `SHR-01` `SHR-03` `SHR-04` `SHR-06` `DB-01` `DB-05`→`DB-07` `INF-01`→`INF-04` `INF-09` `INF-13` `QA-01` `DOC-02`
+`AUTH-B-03` _(urgente)_ `USER-B-00` _(urgente)_ `USER-B-11` _(urgente)_ `CFG-01` `SHR-01` `SHR-03` `SHR-04` `SHR-06` `DB-01` `DB-05` `DB-06` `DB-07` `INF-01` `INF-02` `INF-03` `INF-04` `INF-09` `INF-13` `QA-01` `DOC-02`
 
-### 🟡 Bloque 1 — Núcleo compartido
+### ⚫Bloque 1 — Núcleo compartido
 
 _Objetivo: tipos compartidos, esquema versionado, estructura de carpetas y dependencias base instaladas._
 
-`SHR-02` `SHR-05` `SHR-07` `SHR-08` `DB-02`→`DB-04` `DB-08`→`DB-12` `AUTH-BE-01` `AUTH-BE-02` `AUTH-BE-14` `FE-01` `RT-01` `INF-06`→`INF-08` `INF-11` `INF-12`
+`SHR-02` `SHR-05` `SHR-07` `SHR-08` `DB-02` `DB-03` `DB-04` `DB-08` `DB-09` `DB-10` `DB-11` `DB-12` `AUTH-B-01` `AUTH-B-02` `AUTH-B-14` `FE-01` `RT-01` `INF-06` `INF-07` `INF-08` `INF-11` `INF-12`
 
-### 🟠 Bloque 2 — Auth end-to-end + shell de la app
+### ⚫ Bloque 2 — Auth end-to-end + shell de la app
 
 _Objetivo: registro, login, sesión persistente, rutas protegidas, gateway autenticado y WS ping/pong._
 
-`AUTH-BE-04`→`AUTH-BE-13` `AUTH-FE-01`→`AUTH-FE-08` `FE-02`→`FE-05` `FE-08`→`FE-10` `RT-02`→`RT-11` `RT-FE-01`→`RT-FE-05` `USER-BE-01`→`USER-BE-03` `INF-05` `INF-10` `QA-02` `DOC-01`
+`AUTH-B-04` `AUTH-B-05` `AUTH-B-06` `AUTH-B-07` `AUTH-B-08` `AUTH-B-09` `AUTH-B-10` `AUTH-B-11` `AUTH-B-12` `AUTH-B-13` `AUTH-F-01` `AUTH-F-02` `AUTH-F-03` `AUTH-F-04` `AUTH-F-05` `AUTH-F-06` `AUTH-F-07` `AUTH-F-08` `FE-02` `FE-03` `FE-04` `FE-05` `FE-08` `FE-09` `FE-10` `RT-02` `RT-03` `RT-04` `RT-05` `RT-06` `RT-07` `RT-08` `RT-09` `RT-10` `RT-11` `RT-F-01` `RT-F-02` `RT-F-03` `RT-F-04` `RT-F-05` `USER-B-01` `USER-B-02` `USER-B-03` `INF-05` `INF-10` `QA-02` `DOC-01`
 
-### 🔴 Bloque 3 — Vertical jugable mínima
+### ⚫ Bloque 3 — Vertical jugable mínima
 
 _Objetivo: entrar a una sala, empezar una partida, moverse, poner bombas, explotar, morir, ganar._
 
-`GAME-BE-01`→`GAME-BE-12` `GFE-01`→`GFE-12` `LOBBY-BE-01`→`LOBBY-BE-03` `LOBBY-FE-01` `LOBBY-FE-02`
+`GAME-B-01` `GAME-B-02` `GAME-B-03` `GAME-B-04` `GAME-B-05` `GAME-B-06` `GAME-B-07` `GAME-B-08` `GAME-B-09` `GAME-B-10` `GAME-B-11` `GAME-B-12` `GAME-F-01` `GAME-F-02` `GAME-F-03` `GAME-F-04` `GAME-F-05` `GAME-F-06` `GAME-F-07` `GAME-F-08` `GAME-F-09` `GAME-F-10` `GAME-F-11` `GAME-F-12` `LOBBY-B-01` `LOBBY-B-02` `LOBBY-B-03` `LOBBY-F-01` `LOBBY-F-02`
 
 ### ⚫ Bloque 4 — Producto social y persistencia de partida
 
 _Objetivo: chat, amigos, perfiles, guardado de partida, estadísticas y logros._
 
-`CHAT-BE-01`→`CHAT-BE-07` `CHAT-FE-01`→`CHAT-FE-06` `USER-BE-04`→`USER-BE-10` `USER-FE-01`→`USER-FE-07` `LOBBY-BE-04`→`LOBBY-BE-08` `LOBBY-FE-03` `LOBBY-FE-04` `GAME-BE-13`→`GAME-BE-15` `STAT-BE-01`→`STAT-BE-07` `STAT-FE-01`→`STAT-FE-03` `AI-01` `AI-02` `QA-03` `QA-04`
+`CHAT-B-01` `CHAT-B-02` `CHAT-B-03` `CHAT-B-04` `CHAT-B-05` `CHAT-B-06` `CHAT-B-07` `CHAT-F-01` `CHAT-F-02` `CHAT-F-03` `CHAT-F-04` `CHAT-F-05` `CHAT-F-06` `USER-B-04` `USER-B-05` `USER-B-06` `USER-B-07` `USER-B-08` `USER-B-09` `USER-B-10` `USER-F-01` `USER-F-02` `USER-F-03` `USER-F-04` `USER-F-05` `USER-F-06` `USER-F-07` `LOBBY-B-04` `LOBBY-B-05` `LOBBY-B-06` `LOBBY-B-07` `LOBBY-B-08` `LOBBY-F-03` `LOBBY-F-04` `GAME-B-13` `GAME-B-14` `GAME-B-15` `STAT-B-01` `STAT-B-02` `STAT-B-03` `STAT-B-04` `STAT-B-05` `STAT-B-06` `STAT-B-07` `STAT-F-01` `STAT-F-02` `STAT-F-03` `AI-01` `AI-02` `QA-03` `QA-04`
 
-### 🟣 Bloque 5 — Bonus, pulido y evaluación
+### ⚫ Bloque 5 — Bonus, pulido y evaluación
 
 _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluación._
 
-`AI-03`→`AI-08` `TRN-BE-01`→`TRN-BE-05` `TRN-FE-01`→`TRN-FE-03` `GAME-BE-16` `GAME-BE-17` `STAT-FE-04` `STAT-FE-05` `FE-06` `FE-07` `QA-05`→`QA-10` `DOC-03`→`DOC-09`
+`AI-03` `AI-04` `AI-05` `AI-06` `AI-07` `AI-08` `TRN-B-01` `TRN-B-02` `TRN-B-03` `TRN-B-04` `TRN-B-05` `TRN-F-01` `TRN-F-02` `TRN-F-03` `GAME-B-16` `GAME-B-17` `STAT-F-04` `STAT-F-05` `FE-06` `FE-07` `QA-05` `QA-06` `QA-07` `QA-08` `QA-09` `QA-10` `DOC-03` `DOC-04` `DOC-05` `DOC-06` `DOC-07` `DOC-08` `DOC-09`
 
 ---
 
@@ -278,240 +278,240 @@ _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluació
 
 **Backend**
 
-| ID         | Tarea                                                                                                                                                                       | Capa | Est. | Depende de        | Hecho cuando                                                                 |
-| :--------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--- | :--- | :---------------- | :--------------------------------------------------------------------------- |
-| AUTH-BE-01 | 🟡 Instalar lo que falta: `@nestjs/jwt`, `@nestjs/passport`, `passport-jwt`, `cookie-parser` _(argon2, `class-validator` y `class-transformer` ya están)_                   | BE   | S    | —                 | Deps en `package.json` y módulo importable                                   |
-| AUTH-BE-02 | 🟡 Completar DTOs: `LoginDto` y refinar `RegisterDto` (username sin espacios, password con regla de complejidad)                                                            | BE   | S    | AUTH-BE-01        | Tests de DTO válidos e inválidos en verde                                    |
-| AUTH-BE-03 | 🔴 **URGENTE** Registrar el `ValidationPipe` global en `main.ts` con `whitelist`, `forbidNonWhitelisted`, `transform` — hoy los decoradores de `RegisterDto` no se ejecutan | BE   | XS   | SHR-04            | `POST /api/auth/register` con `{}` o email inválido devuelve **400**, no 201 |
-| AUTH-BE-04 | 🟡 Terminar `register`: escribir en `passwordHash` (ver `DB-01`), transacción, mensaje de error estable, tests                                                              | BE   | M    | AUTH-BE-03, DB-01 | Registro OK, 409 en duplicado y usuario persistido solo con hash             |
-| AUTH-BE-05 | `AuthService.login` + `POST /api/auth/login` (mensaje genérico, sin filtrar si el usuario existe)                                                                           | BE   | M    | AUTH-BE-04        | Credenciales malas → 401 genérico                                            |
-| AUTH-BE-06 | Firmar JWT y emitir cookie `HttpOnly` + `Secure` + `SameSite=Lax` + `Path=/`, con expiración definida                                                                       | BE   | M    | AUTH-BE-05        | `Set-Cookie` correcto en la respuesta                                        |
-| AUTH-BE-07 | `JwtStrategy` + `JwtAuthGuard` que lee el token de las cookies                                                                                                              | BE   | M    | AUTH-BE-06        | Ruta protegida sin cookie → 401                                              |
-| AUTH-BE-08 | `GET /api/auth/me` (nunca expone `passwordHash`) y `POST /api/auth/logout` (limpia cookie)                                                                                  | BE   | S    | AUTH-BE-07        | `/me` devuelve solo campos públicos                                          |
-| AUTH-BE-09 | `GET /api/auth/status` público (hay sesión o no)                                                                                                                            | BE   | XS   | AUTH-BE-07        | 200 siempre, con `{authenticated:boolean}`                                   |
-| AUTH-BE-10 | Decoradores `@CurrentUser()` y `@Public()` + guard global con rutas públicas por defecto                                                                                    | BE   | S    | AUTH-BE-07        | Todo nuevo endpoint queda protegido por defecto                              |
-| AUTH-BE-11 | Hardening: helmet, límite de tamaño de body, rate limit en `/auth/login` y `/auth/register`                                                                                 | BE   | S    | AUTH-BE-05        | 429 tras N intentos; headers de helmet presentes                             |
-| AUTH-BE-12 | Tests unitarios (hash/verify, expiración, DTOs) y e2e del flujo completo con cookies                                                                                        | QA   | M    | AUTH-BE-08        | Suite e2e en verde                                                           |
-| AUTH-BE-13 | Código de error estable para sesión expirada (p. ej. `SESSION_EXPIRED`) que el front pueda diferenciar                                                                      | BE   | XS   | AUTH-BE-08        | Front distingue "expirada" de "sin sesión"                                   |
-| AUTH-BE-14 | Filter global de excepciones con formato de error uniforme `{ statusCode, error, message }` para que el frontend pueda mapear errores                                       | BE   | S    | AUTH-BE-03        | Ningún endpoint devuelve dos formatos distintos de error                     |
+| ID        | Tarea                                                                                                                                                                       | Capa | Est. | Depende de       | Hecho cuando                                                                 |
+| :-------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--- | :--- | :--------------- | :--------------------------------------------------------------------------- |
+| AUTH-B-01 | 🟡 Instalar lo que falta: `@nestjs/jwt`, `@nestjs/passport`, `passport-jwt`, `cookie-parser` _(argon2, `class-validator` y `class-transformer` ya están)_                   | BE   | S    | —                | Deps en `package.json` y módulo importable                                   |
+| AUTH-B-02 | 🟡 Completar DTOs: `LoginDto` y refinar `RegisterDto` (username sin espacios, password con regla de complejidad)                                                            | BE   | S    | AUTH-B-01        | Tests de DTO válidos e inválidos en verde                                    |
+| AUTH-B-03 | 🔴 **URGENTE** Registrar el `ValidationPipe` global en `main.ts` con `whitelist`, `forbidNonWhitelisted`, `transform` — hoy los decoradores de `RegisterDto` no se ejecutan | BE   | XS   | SHR-04           | `POST /api/auth/register` con `{}` o email inválido devuelve **400**, no 201 |
+| AUTH-B-04 | 🟡 Terminar `register`: escribir en `passwordHash` (ver `DB-01`), transacción, mensaje de error estable, tests                                                              | BE   | M    | AUTH-B-03, DB-01 | Registro OK, 409 en duplicado y usuario persistido solo con hash             |
+| AUTH-B-05 | `AuthService.login` + `POST /api/auth/login` (mensaje genérico, sin filtrar si el usuario existe)                                                                           | BE   | M    | AUTH-B-04        | Credenciales malas → 401 genérico                                            |
+| AUTH-B-06 | Firmar JWT y emitir cookie `HttpOnly` + `Secure` + `SameSite=Lax` + `Path=/`, con expiración definida                                                                       | BE   | M    | AUTH-B-05        | `Set-Cookie` correcto en la respuesta                                        |
+| AUTH-B-07 | `JwtStrategy` + `JwtAuthGuard` que lee el token de las cookies                                                                                                              | BE   | M    | AUTH-B-06        | Ruta protegida sin cookie → 401                                              |
+| AUTH-B-08 | `GET /api/auth/me` (nunca expone `passwordHash`) y `POST /api/auth/logout` (limpia cookie)                                                                                  | BE   | S    | AUTH-B-07        | `/me` devuelve solo campos públicos                                          |
+| AUTH-B-09 | `GET /api/auth/status` público (hay sesión o no)                                                                                                                            | BE   | XS   | AUTH-B-07        | 200 siempre, con `{authenticated:boolean}`                                   |
+| AUTH-B-10 | Decoradores `@CurrentUser()` y `@Public()` + guard global con rutas públicas por defecto                                                                                    | BE   | S    | AUTH-B-07        | Todo nuevo endpoint queda protegido por defecto                              |
+| AUTH-B-11 | Hardening: helmet, límite de tamaño de body, rate limit en `/auth/login` y `/auth/register`                                                                                 | BE   | S    | AUTH-B-05        | 429 tras N intentos; headers de helmet presentes                             |
+| AUTH-B-12 | Tests unitarios (hash/verify, expiración, DTOs) y e2e del flujo completo con cookies                                                                                        | QA   | M    | AUTH-B-08        | Suite e2e en verde                                                           |
+| AUTH-B-13 | Código de error estable para sesión expirada (p. ej. `SESSION_EXPIRED`) que el front pueda diferenciar                                                                      | BE   | XS   | AUTH-B-08        | Front distingue "expirada" de "sin sesión"                                   |
+| AUTH-B-14 | Filter global de excepciones con formato de error uniforme `{ statusCode, error, message }` para que el frontend pueda mapear errores                                       | BE   | S    | AUTH-B-03        | Ningún endpoint devuelve dos formatos distintos de error                     |
 
 **Frontend**
 
-| ID         | Tarea                                                                                                       | Capa | Est. | Depende de             | Hecho cuando                                             |
-| :--------- | :---------------------------------------------------------------------------------------------------------- | :--- | :--- | :--------------------- | :------------------------------------------------------- |
-| AUTH-FE-01 | Instalar `axios`, `zustand`, `react-router-dom`, `socket.io-client`                                         | FE   | S    | —                      | Deps instaladas y `pnpm run build` en verde              |
-| AUTH-FE-02 | `src/api/client.ts`: `baseURL` desde `VITE_API_URL`, `withCredentials:true`, interceptor de 401             | FE   | S    | SHR-05                 | Ningún componente hace `fetch` a pelo                    |
-| AUTH-FE-03 | `useAuthStore` (user, isLoading, error) + `checkAuth()` en el arranque de la app                            | FE   | M    | AUTH-FE-02             | F5 mantiene la sesión si la cookie es válida             |
-| AUTH-FE-04 | Página de login: validación de formulario, estados de carga y error, foco al error                          | FE   | M    | AUTH-FE-03             | Login válido → ruta de juego                             |
-| AUTH-FE-05 | Página de registro: validación (email, username, contraseña, confirmación) y feedback de errores del server | FE   | M    | AUTH-BE-04             | Errores del backend se muestran sin crashear             |
-| AUTH-FE-06 | `<ProtectedRoute>` + redirección con `?redirect=` para volver a la ruta pedida                              | FE   | S    | AUTH-FE-04             | Ruta protegida sin sesión → `/login` y vuelve al destino |
-| AUTH-FE-07 | Manejo de sesión expirada: limpiar store, aviso y redirección                                               | FE   | S    | AUTH-BE-13, AUTH-FE-03 | Al expirar el JWT el usuario vuelve a login limpio       |
-| AUTH-FE-08 | Test manual documentado: registro → login → F5 → sesión persistente (cookie HttpOnly no visible en JS)      | QA   | XS   | AUTH-FE-06             | Checklist en verde y video/screenshot                    |
+| ID        | Tarea                                                                                                       | Capa | Est. | Depende de           | Hecho cuando                                             |
+| :-------- | :---------------------------------------------------------------------------------------------------------- | :--- | :--- | :------------------- | :------------------------------------------------------- |
+| AUTH-F-01 | Instalar `axios`, `zustand`, `react-router-dom`, `socket.io-client`                                         | FE   | S    | —                    | Deps instaladas y `pnpm run build` en verde              |
+| AUTH-F-02 | `src/api/client.ts`: `baseURL` desde `VITE_API_URL`, `withCredentials:true`, interceptor de 401             | FE   | S    | SHR-05               | Ningún componente hace `fetch` a pelo                    |
+| AUTH-F-03 | `useAuthStore` (user, isLoading, error) + `checkAuth()` en el arranque de la app                            | FE   | M    | AUTH-F-02            | F5 mantiene la sesión si la cookie es válida             |
+| AUTH-F-04 | Página de login: validación de formulario, estados de carga y error, foco al error                          | FE   | M    | AUTH-F-03            | Login válido → ruta de juego                             |
+| AUTH-F-05 | Página de registro: validación (email, username, contraseña, confirmación) y feedback de errores del server | FE   | M    | AUTH-B-04            | Errores del backend se muestran sin crashear             |
+| AUTH-F-06 | `<ProtectedRoute>` + redirección con `?redirect=` para volver a la ruta pedida                              | FE   | S    | AUTH-F-04            | Ruta protegida sin sesión → `/login` y vuelve al destino |
+| AUTH-F-07 | Manejo de sesión expirada: limpiar store, aviso y redirección                                               | FE   | S    | AUTH-B-13, AUTH-F-03 | Al expirar el JWT el usuario vuelve a login limpio       |
+| AUTH-F-08 | Test manual documentado: registro → login → F5 → sesión persistente (cookie HttpOnly no visible en JS)      | QA   | XS   | AUTH-F-06            | Checklist en verde y video/screenshot                    |
 
 ### 👤 M4 — Users, Perfil & Amigos
 
 **Backend**
 
-| ID         | Tarea                                                                                                                                                          | Capa | Est. | Depende de         | Hecho cuando                                         |
-| :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--- | :--- | :----------------- | :--------------------------------------------------- |
-| USER-BE-00 | 🔴 **URGENTE** Eliminar el endpoint de depuración `GET /api/users/first_user` (y `UsersService.getUser`)                                                       | BE   | XS   | —                  | Ya no existe en `main` ni en el código               |
-| USER-BE-01 | 🟡 `UsersModule` + `UsersService`: faltan los DTO de perfil y hay que dejar de filtrar emails                                                                  | BE   | M    | SHR-04, DB-09      | Módulo registrado en `app.module.ts`                 |
-| USER-BE-02 | `GET /api/users/me` y `PATCH /api/users/me` (username, avatarUrl)                                                                                              | BE   | M    | USER-BE-01         | Editar perfil persiste y se refleja en `/me`         |
-| USER-BE-03 | `GET /api/users/:username` perfil público (sin email, sin hash)                                                                                                | BE   | S    | USER-BE-01         | 404 si no existe; nunca filtra email                 |
-| USER-BE-04 | Buscar usuarios con paginación y filtro                                                                                                                        | BE   | S    | USER-BE-01         | `?q=&page=&limit=` responde paginado                 |
-| USER-BE-05 | `FriendshipService`: solicitar, aceptar, rechazar, eliminar, bloquear                                                                                          | BE   | M    | DB-03              | Máquina de estados completa                          |
-| USER-BE-06 | `GET /api/users/me/friends` con estado online de cada amigo                                                                                                    | BE   | S    | USER-BE-05, RT-05  | Lista con online/offline real                        |
-| USER-BE-07 | Servicio de presencia: marcar online al conectar socket y offline con gracia                                                                                   | BE   | S    | RT-05              | Desconexiones no dejan usuarios "online" eternos     |
-| USER-BE-08 | Subida de avatar (multipart, validar tipo/tamaño, almacenamiento y fallback por defecto)                                                                       | BE   | M    | USER-BE-02, INF-07 | Avatar visible; archivo inválido → 400               |
-| USER-BE-09 | Reglas de username: unicidad, cambios reserved, longitud y caracteres                                                                                          | BE   | S    | USER-BE-02         | Nombres duplicados o inválidos → 400/409             |
-| USER-BE-10 | Tests e2e de amistades: auto-amistad, duplicado, bloqueado, no autorizado                                                                                      | QA   | M    | USER-BE-05         | Matriz de casos cubierta                             |
-| USER-BE-11 | 🔴 **URGENTE** `GET /api/users` no debe devolver `email`: quitarlo del `select` y paginar (quedará protegido solo cuando exista el guard global, `AUTH-BE-10`) | BE   | S    | —                  | La respuesta nunca incluye emails, con ni sin sesión |
+| ID        | Tarea                                                                                                                                                         | Capa | Est. | Depende de        | Hecho cuando                                         |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--- | :--- | :---------------- | :--------------------------------------------------- |
+| USER-B-00 | 🔴 **URGENTE** Eliminar el endpoint de depuración `GET /api/users/first_user` (y `UsersService.getUser`)                                                      | BE   | XS   | —                 | Ya no existe en `main` ni en el código               |
+| USER-B-01 | 🟡 `UsersModule` + `UsersService`: faltan los DTO de perfil y hay que dejar de filtrar emails                                                                 | BE   | M    | SHR-04, DB-09     | Módulo registrado en `app.module.ts`                 |
+| USER-B-02 | `GET /api/users/me` y `PATCH /api/users/me` (username, avatarUrl)                                                                                             | BE   | M    | USER-B-01         | Editar perfil persiste y se refleja en `/me`         |
+| USER-B-03 | `GET /api/users/:username` perfil público (sin email, sin hash)                                                                                               | BE   | S    | USER-B-01         | 404 si no existe; nunca filtra email                 |
+| USER-B-04 | Buscar usuarios con paginación y filtro                                                                                                                       | BE   | S    | USER-B-01         | `?q=&page=&limit=` responde paginado                 |
+| USER-B-05 | `FriendshipService`: solicitar, aceptar, rechazar, eliminar, bloquear                                                                                         | BE   | M    | DB-03             | Máquina de estados completa                          |
+| USER-B-06 | `GET /api/users/me/friends` con estado online de cada amigo                                                                                                   | BE   | S    | USER-B-05, RT-05  | Lista con online/offline real                        |
+| USER-B-07 | Servicio de presencia: marcar online al conectar socket y offline con gracia                                                                                  | BE   | S    | RT-05             | Desconexiones no dejan usuarios "online" eternos     |
+| USER-B-08 | Subida de avatar (multipart, validar tipo/tamaño, almacenamiento y fallback por defecto)                                                                      | BE   | M    | USER-B-02, INF-07 | Avatar visible; archivo inválido → 400               |
+| USER-B-09 | Reglas de username: unicidad, cambios reserved, longitud y caracteres                                                                                         | BE   | S    | USER-B-02         | Nombres duplicados o inválidos → 400/409             |
+| USER-B-10 | Tests e2e de amistades: auto-amistad, duplicado, bloqueado, no autorizado                                                                                     | QA   | M    | USER-B-05         | Matriz de casos cubierta                             |
+| USER-B-11 | 🔴 **URGENTE** `GET /api/users` no debe devolver `email`: quitarlo del `select` y paginar (quedará protegido solo cuando exista el guard global, `AUTH-B-10`) | BE   | S    | —                 | La respuesta nunca incluye emails, con ni sin sesión |
 
 **Frontend**
 
-| ID         | Tarea                                                                     | Capa | Est. | Depende de             | Hecho cuando                                    |
-| :--------- | :------------------------------------------------------------------------ | :--- | :--- | :--------------------- | :---------------------------------------------- |
-| USER-FE-01 | Página de perfil público con estadísticas (placeholder OK al principio)   | FE   | M    | USER-BE-03             | Perfil accesible desde el chat y el leaderboard |
-| USER-FE-02 | Perfil propio editable: username, avatar con preview y progreso de subida | FE   | M    | USER-BE-02             | Cambios reflejados sin recargar                 |
-| USER-FE-03 | `useUsersStore` + `usersApi` (perfil, búsqueda, amigos, avatar)           | FE   | S    | AUTH-FE-02             | Sin fetches sueltos en componentes              |
-| USER-FE-04 | Lista de amigos con punto online/offline actualizado por socket           | FE   | M    | USER-BE-06, RT-FE-01   | El estado cambia sin recargar                   |
-| USER-FE-05 | Flujo de añadir amigo: buscar → enviar solicitud → ver pendientes         | FE   | M    | USER-FE-03, USER-BE-05 | Solicitud y aceptación reflected en la UI       |
-| USER-FE-06 | Componente `Avatar` con fallback por defecto cuando no hay imagen         | FE   | S    | USER-BE-08             | Nunca se ve un icono roto                       |
-| USER-FE-07 | Estados de carga, vacío y error en todas las vistas de usuario            | FE   | S    | USER-FE-01             | Ninguna vista queda en blanco                   |
+| ID        | Tarea                                                                     | Capa | Est. | Depende de           | Hecho cuando                                    |
+| :-------- | :------------------------------------------------------------------------ | :--- | :--- | :------------------- | :---------------------------------------------- |
+| USER-F-01 | Página de perfil público con estadísticas (placeholder OK al principio)   | FE   | M    | USER-B-03            | Perfil accesible desde el chat y el leaderboard |
+| USER-F-02 | Perfil propio editable: username, avatar con preview y progreso de subida | FE   | M    | USER-B-02            | Cambios reflejados sin recargar                 |
+| USER-F-03 | `useUsersStore` + `usersApi` (perfil, búsqueda, amigos, avatar)           | FE   | S    | AUTH-F-02            | Sin fetches sueltos en componentes              |
+| USER-F-04 | Lista de amigos con punto online/offline actualizado por socket           | FE   | M    | USER-B-06, RT-F-01   | El estado cambia sin recargar                   |
+| USER-F-05 | Flujo de añadir amigo: buscar → enviar solicitud → ver pendientes         | FE   | M    | USER-F-03, USER-B-05 | Solicitud y aceptación reflected en la UI       |
+| USER-F-06 | Componente `Avatar` con fallback por defecto cuando no hay imagen         | FE   | S    | USER-B-08            | Nunca se ve un icono roto                       |
+| USER-F-07 | Estados de carga, vacío y error en todas las vistas de usuario            | FE   | S    | USER-F-01            | Ninguna vista queda en blanco                   |
 
 ### 📡 M5 — Realtime Gateway
 
-| ID       | Tarea                                                                                          | Capa | Est. | Depende de           | Hecho cuando                                          |
-| :------- | :--------------------------------------------------------------------------------------------- | :--- | :--- | :------------------- | :---------------------------------------------------- |
-| RT-01    | Instalar `@nestjs/websockets`, `@nestjs/platform-socket.io`, `socket.io`                       | RT   | S    | —                    | Gateway mínimo levanta y acepta conexiones            |
-| RT-02    | `EventsGateway` base con `handleConnection` / `handleDisconnect` y namespace                   | RT   | M    | RT-01                | Reconexión y cierre sin fugas                         |
-| RT-03    | Autenticar el handshake: parsear cookie del handshake, validar JWT, rechazar con `next(error)` | RT   | M    | AUTH-BE-07           | Socket sin cookie válida no entra                     |
-| RT-04    | Eventos `ping`/`pong` y `server_time` para medir latencia                                      | RT   | S    | RT-02                | Latencia medida desde el navegador vía Nginx          |
-| RT-05    | Registro de sockets por usuario y presencia (mapa `userId → sockets`)                          | RT   | M    | RT-02                | Varias pestañas del mismo usuario no rompen el estado |
-| RT-06    | Validación de payloads WS con los mismos esquemas que REST                                     | RT   | S    | AUTH-BE-03           | Payload inválido → error, no excepción                |
-| RT-07    | Manejo de errores de WS: eventos desconocidos, excepciones y rate limit por socket             | RT   | S    | RT-02                | Errores visibles en log, sin tumbar el gateway        |
-| RT-08    | Reconexión y resync: al volver, el cliente pide el estado y lo recibe completo                 | RT   | M    | RT-05                | Cliente reconectado ve el estado correcto             |
-| RT-09    | Tests e2e de gateway (supertest + socket.io-client con cookie en handshake)                    | QA   | M    | RT-03                | Suite en verde                                        |
-| RT-10    | Instrumentación: latencia por evento, conexiones activas, logging estructurado                 | RT   | S    | RT-07                | Métricas visibles en `/api/health` o log              |
-| RT-11    | Documentar el contrato de eventos (evento → payload → respuesta → quién lo escucha)            | DOC  | S    | RT-04                | Tabla en wiki                                         |
-| RT-FE-01 | `useSocketStore`: instancia única, ciclo de vida y estado de conexión                          | FE   | M    | AUTH-FE-01           | Un solo socket por pestaña                            |
-| RT-FE-02 | Conectar solo si hay sesión; reconexión con backoff exponencial                                | FE   | S    | RT-FE-01, AUTH-FE-03 | Reconecta solo tras caída de red                      |
-| RT-FE-03 | Indicador online/offline en la Navbar                                                          | FE   | S    | RT-FE-01             | Punto verde/rojo real                                 |
-| RT-FE-04 | Hook tipado `useSocketEvent(event, handler)` para evitar listeners duplicados                  | FE   | S    | SHR-02               | Sin listeners huérfanos al desmontar                  |
-| RT-FE-05 | Medidor de latencia en modo debug (`?debug=1`)                                                 | FE   | XS   | RT-04                | ms de latencia visibles                               |
+| ID      | Tarea                                                                                          | Capa | Est. | Depende de         | Hecho cuando                                          |
+| :------ | :--------------------------------------------------------------------------------------------- | :--- | :--- | :----------------- | :---------------------------------------------------- |
+| RT-01   | Instalar `@nestjs/websockets`, `@nestjs/platform-socket.io`, `socket.io`                       | RT   | S    | —                  | Gateway mínimo levanta y acepta conexiones            |
+| RT-02   | `EventsGateway` base con `handleConnection` / `handleDisconnect` y namespace                   | RT   | M    | RT-01              | Reconexión y cierre sin fugas                         |
+| RT-03   | Autenticar el handshake: parsear cookie del handshake, validar JWT, rechazar con `next(error)` | RT   | M    | AUTH-B-07          | Socket sin cookie válida no entra                     |
+| RT-04   | Eventos `ping`/`pong` y `server_time` para medir latencia                                      | RT   | S    | RT-02              | Latencia medida desde el navegador vía Nginx          |
+| RT-05   | Registro de sockets por usuario y presencia (mapa `userId → sockets`)                          | RT   | M    | RT-02              | Varias pestañas del mismo usuario no rompen el estado |
+| RT-06   | Validación de payloads WS con los mismos esquemas que REST                                     | RT   | S    | AUTH-B-03          | Payload inválido → error, no excepción                |
+| RT-07   | Manejo de errores de WS: eventos desconocidos, excepciones y rate limit por socket             | RT   | S    | RT-02              | Errores visibles en log, sin tumbar el gateway        |
+| RT-08   | Reconexión y resync: al volver, el cliente pide el estado y lo recibe completo                 | RT   | M    | RT-05              | Cliente reconectado ve el estado correcto             |
+| RT-09   | Tests e2e de gateway (supertest + socket.io-client con cookie en handshake)                    | QA   | M    | RT-03              | Suite en verde                                        |
+| RT-10   | Instrumentación: latencia por evento, conexiones activas, logging estructurado                 | RT   | S    | RT-07              | Métricas visibles en `/api/health` o log              |
+| RT-11   | Documentar el contrato de eventos (evento → payload → respuesta → quién lo escucha)            | DOC  | S    | RT-04              | Tabla en wiki                                         |
+| RT-F-01 | `useSocketStore`: instancia única, ciclo de vida y estado de conexión                          | FE   | M    | AUTH-F-01          | Un solo socket por pestaña                            |
+| RT-F-02 | Conectar solo si hay sesión; reconexión con backoff exponencial                                | FE   | S    | RT-F-01, AUTH-F-03 | Reconecta solo tras caída de red                      |
+| RT-F-03 | Indicador online/offline en la Navbar                                                          | FE   | S    | RT-F-01            | Punto verde/rojo real                                 |
+| RT-F-04 | Hook tipado `useSocketEvent(event, handler)` para evitar listeners duplicados                  | FE   | S    | SHR-02             | Sin listeners huérfanos al desmontar                  |
+| RT-F-05 | Medidor de latencia en modo debug (`?debug=1`)                                                 | FE   | XS   | RT-04              | ms de latencia visibles                               |
 
 ### 💣 M6 — Game Engine (server-authoritative)
 
-| ID         | Tarea                                                                                   | Capa   | Est. | Depende de             | Hecho cuando                                           |
-| :--------- | :-------------------------------------------------------------------------------------- | :----- | :--- | :--------------------- | :----------------------------------------------------- |
-| GAME-BE-01 | `GameModule` + registro de partidas en memoria                                          | BE     | M    | SHR-04                 | Se pueden crear y destruir partidas                    |
-| GAME-BE-02 | Generación de mapa: simetría, spawns seguros, muros irrompibles y rompibles             | BE     | M    | GAME-BE-01             | Mapas reproducibles con seed                           |
-| GAME-BE-03 | Representación de la cuadrícula + helpers de coordenada ↔ tile                          | BE     | M    | GAME-BE-02             | Consultas de tile tipadas y testables                  |
-| GAME-BE-04 | Loop autoritativo de 20–30 ticks/s con arranque y parada por partida                    | BE     | M    | GAME-BE-01             | Tick constante medido, sin drift ni timers huérfanos   |
-| GAME-BE-05 | Movimiento validado en servidor: colisión con muros y jugadores, velocidad configurable | BE     | L    | GAME-BE-03, GAME-BE-04 | El cliente no puede atravesar muros ni otros jugadores |
-| GAME-BE-06 | Bombas: límite por jugador, temporizador y propagación en cruz con alcance              | BE     | L    | GAME-BE-04             | Alcance configurable y correcto en cada dirección      |
-| GAME-BE-07 | Explosiones: destrucción de bloques alcanzables, daño y eliminación                     | BE     | L    | GAME-BE-06             | Cadena de explosiones correcta y test de casos límite  |
-| GAME-BE-08 | Casos límite: bomba bajo el jugador, doble explosión, jugador atrapado                  | BE     | M    | GAME-BE-07             | Sin crashes ni estados imposibles                      |
-| GAME-BE-09 | Condiciones de victoria/derrota y cierre de partida                                     | BE     | M    | GAME-BE-07             | La partida termina y anuncia ganador                   |
-| GAME-BE-10 | Broadcast de estado por tick + eventos discretos (bomba, explosión, muerte)             | RT     | M    | GAME-BE-04             | El cliente se reconstruye solo con lo recibido         |
-| GAME-BE-11 | Anti-cheat: el cliente solo manda intención; validar rangos y tamaño de mensajes        | BE     | M    | RT-06, GAME-BE-05      | Payload manipulado se rechaza                          |
-| GAME-BE-12 | Tests unitarios deterministas del loop (reloj inyectado) para colisión y explosión      | QA     | L    | GAME-BE-08             | Casos límite cubiertos sin esperas reales              |
-| GAME-BE-13 | Persistir resultado al terminar: `Match`, `MatchPlayer`, kills, ganador, XP             | DB, BE | M    | GAME-BE-09, DB-05      | El historial aparece en el perfil                      |
-| GAME-BE-14 | Reconexión a partida en curso con tiempo de gracia                                      | RT     | M    | RT-08, GAME-BE-04      | El jugador vuelve a su partida                         |
-| GAME-BE-15 | Limpieza de partidas terminadas/abandonadas y liberación de memoria                     | BE     | S    | GAME-BE-09             | Sin fuga de memoria tras 100 partidas                  |
-| GAME-BE-16 | Personalización: blast radius, nº de bombas, velocidad y velocidad de tick por partida  | BE     | M    | GAME-BE-06             | Configuración aplica en partida                        |
-| GAME-BE-17 | Power-ups / bloques especiales (bonus)                                                  | BE     | M    | GAME-BE-16             | Recogibles con efecto real                             |
+| ID        | Tarea                                                                                   | Capa   | Est. | Depende de           | Hecho cuando                                           |
+| :-------- | :-------------------------------------------------------------------------------------- | :----- | :--- | :------------------- | :----------------------------------------------------- |
+| GAME-B-01 | `GameModule` + registro de partidas en memoria                                          | BE     | M    | SHR-04               | Se pueden crear y destruir partidas                    |
+| GAME-B-02 | Generación de mapa: simetría, spawns seguros, muros irrompibles y rompibles             | BE     | M    | GAME-B-01            | Mapas reproducibles con seed                           |
+| GAME-B-03 | Representación de la cuadrícula + helpers de coordenada ↔ tile                          | BE     | M    | GAME-B-02            | Consultas de tile tipadas y testables                  |
+| GAME-B-04 | Loop autoritativo de 20–30 ticks/s con arranque y parada por partida                    | BE     | M    | GAME-B-01            | Tick constante medido, sin drift ni timers huérfanos   |
+| GAME-B-05 | Movimiento validado en servidor: colisión con muros y jugadores, velocidad configurable | BE     | L    | GAME-B-03, GAME-B-04 | El cliente no puede atravesar muros ni otros jugadores |
+| GAME-B-06 | Bombas: límite por jugador, temporizador y propagación en cruz con alcance              | BE     | L    | GAME-B-04            | Alcance configurable y correcto en cada dirección      |
+| GAME-B-07 | Explosiones: destrucción de bloques alcanzables, daño y eliminación                     | BE     | L    | GAME-B-06            | Cadena de explosiones correcta y test de casos límite  |
+| GAME-B-08 | Casos límite: bomba bajo el jugador, doble explosión, jugador atrapado                  | BE     | M    | GAME-B-07            | Sin crashes ni estados imposibles                      |
+| GAME-B-09 | Condiciones de victoria/derrota y cierre de partida                                     | BE     | M    | GAME-B-07            | La partida termina y anuncia ganador                   |
+| GAME-B-10 | Broadcast de estado por tick + eventos discretos (bomba, explosión, muerte)             | RT     | M    | GAME-B-04            | El cliente se reconstruye solo con lo recibido         |
+| GAME-B-11 | Anti-cheat: el cliente solo manda intención; validar rangos y tamaño de mensajes        | BE     | M    | RT-06, GAME-B-05     | Payload manipulado se rechaza                          |
+| GAME-B-12 | Tests unitarios deterministas del loop (reloj inyectado) para colisión y explosión      | QA     | L    | GAME-B-08            | Casos límite cubiertos sin esperas reales              |
+| GAME-B-13 | Persistir resultado al terminar: `Match`, `MatchPlayer`, kills, ganador, XP             | DB, BE | M    | GAME-B-09, DB-05     | El historial aparece en el perfil                      |
+| GAME-B-14 | Reconexión a partida en curso con tiempo de gracia                                      | RT     | M    | RT-08, GAME-B-04     | El jugador vuelve a su partida                         |
+| GAME-B-15 | Limpieza de partidas terminadas/abandonadas y liberación de memoria                     | BE     | S    | GAME-B-09            | Sin fuga de memoria tras 100 partidas                  |
+| GAME-B-16 | Personalización: blast radius, nº de bombas, velocidad y velocidad de tick por partida  | BE     | M    | GAME-B-06            | Configuración aplica en partida                        |
+| GAME-B-17 | Power-ups / bloques especiales (bonus)                                                  | BE     | M    | GAME-B-16            | Recogibles con efecto real                             |
 
 ### 🚪 M7 — Lobby & Matchmaking
 
 **Backend**
 
-| ID          | Tarea                                                                         | Capa   | Est. | Depende de                     | Hecho cuando                                  |
-| :---------- | :---------------------------------------------------------------------------- | :----- | :--- | :----------------------------- | :-------------------------------------------- |
-| LOBBY-BE-01 | Sala en memoria: id, jugadores, slots, estado y configuración                 | BE     | M    | RT-02                          | Estructura probable y con TTL                 |
-| LOBBY-BE-02 | Eventos de sala: crear, unirse, salir, listar (con límite de 4)               | RT     | M    | LOBBY-BE-01                    | 5º jugador rechazado con error claro          |
-| LOBBY-BE-03 | Ready/unready + arranque cuando hay mínimo de jugadores                       | RT     | S    | LOBBY-BE-02                    | Cuenta atrás y arranque                       |
-| LOBBY-BE-04 | Kick, transferencia de host y reasignación de slots                           | RT     | S    | LOBBY-BE-02                    | El host puede salir sin bloquear la sala      |
-| LOBBY-BE-05 | Desconexión en sala: liberar slot, pausa y estado para el resto               | RT     | S    | LOBBY-BE-02                    | Los demás siguen jugando                      |
-| LOBBY-BE-06 | Matchmaking rápido por nivel/XP con asignación automática de sala             | RT     | M    | LOBBY-BE-01                    | Empareja porcriteria sin intervención manual  |
-| LOBBY-BE-07 | Invitaciones directas a partida (a amigos o por usuario)                      | RT     | S    | LOBBY-BE-02, USER-BE-05        | Receptor se une con un clic                   |
-| LOBBY-BE-08 | Transición sala → partida: crear `Match` en BD, arrancar loop, unir a la room | BE, RT | M    | GAME-BE-01, DB-05, LOBBY-BE-03 | Todos los clientes entran en la misma partida |
+| ID         | Tarea                                                                         | Capa   | Est. | Depende de                   | Hecho cuando                                  |
+| :--------- | :---------------------------------------------------------------------------- | :----- | :--- | :--------------------------- | :-------------------------------------------- |
+| LOBBY-B-01 | Sala en memoria: id, jugadores, slots, estado y configuración                 | BE     | M    | RT-02                        | Estructura probable y con TTL                 |
+| LOBBY-B-02 | Eventos de sala: crear, unirse, salir, listar (con límite de 4)               | RT     | M    | LOBBY-B-01                   | 5º jugador rechazado con error claro          |
+| LOBBY-B-03 | Ready/unready + arranque cuando hay mínimo de jugadores                       | RT     | S    | LOBBY-B-02                   | Cuenta atrás y arranque                       |
+| LOBBY-B-04 | Kick, transferencia de host y reasignación de slots                           | RT     | S    | LOBBY-B-02                   | El host puede salir sin bloquear la sala      |
+| LOBBY-B-05 | Desconexión en sala: liberar slot, pausa y estado para el resto               | RT     | S    | LOBBY-B-02                   | Los demás siguen jugando                      |
+| LOBBY-B-06 | Matchmaking rápido por nivel/XP con asignación automática de sala             | RT     | M    | LOBBY-B-01                   | Empareja porcriteria sin intervención manual  |
+| LOBBY-B-07 | Invitaciones directas a partida (a amigos o por usuario)                      | RT     | S    | LOBBY-B-02, USER-B-05        | Receptor se une con un clic                   |
+| LOBBY-B-08 | Transición sala → partida: crear `Match` en BD, arrancar loop, unir a la room | BE, RT | M    | GAME-B-01, DB-05, LOBBY-B-03 | Todos los clientes entran en la misma partida |
 
 **Frontend**
 
-| ID          | Tarea                                                             | Capa | Est. | Depende de  | Hecho cuando                                |
-| :---------- | :---------------------------------------------------------------- | :--- | :--- | :---------- | :------------------------------------------ |
-| LOBBY-FE-01 | Vista de salas: listar, crear, unirse, con estado en vivo         | FE   | M    | LOBBY-BE-02 | Refleja cambios sin recargar                |
-| LOBBY-FE-02 | Sala de espera: slots, ready, countdown y chat rápido             | FE   | M    | LOBBY-BE-03 | Se ve quién está listo y cuántos faltan     |
-| LOBBY-FE-03 | Pantalla de "conectando a partida" y errores de sala recuperables | FE   | S    | LOBBY-FE-01 | Error de sala no deja la pantalla en blanco |
-| LOBBY-FE-04 | Invitaciones entrantes (modal/toast) y unirse en un clic          | FE   | S    | LOBBY-BE-07 | Notificación visible y accionable           |
+| ID         | Tarea                                                             | Capa | Est. | Depende de | Hecho cuando                                |
+| :--------- | :---------------------------------------------------------------- | :--- | :--- | :--------- | :------------------------------------------ |
+| LOBBY-F-01 | Vista de salas: listar, crear, unirse, con estado en vivo         | FE   | M    | LOBBY-B-02 | Refleja cambios sin recargar                |
+| LOBBY-F-02 | Sala de espera: slots, ready, countdown y chat rápido             | FE   | M    | LOBBY-B-03 | Se ve quién está listo y cuántos faltan     |
+| LOBBY-F-03 | Pantalla de "conectando a partida" y errores de sala recuperables | FE   | S    | LOBBY-F-01 | Error de sala no deja la pantalla en blanco |
+| LOBBY-F-04 | Invitaciones entrantes (modal/toast) y unirse en un clic          | FE   | S    | LOBBY-B-07 | Notificación visible y accionable           |
 
 ### 💬 M8 — Chat & Social
 
 **Backend**
 
-| ID         | Tarea                                                          | Capa   | Est. | Depende de             | Hecho cuando                             |
-| :--------- | :------------------------------------------------------------- | :----- | :--- | :--------------------- | :--------------------------------------- |
-| CHAT-BE-01 | `ChatService` + persistencia de `ChatMessage` (REST + eventos) | BE, DB | M    | DB-09                  | Mensajes sobreviven a recargar           |
-| CHAT-BE-02 | Chat global por broadcast con validación de longitud y saneado | RT     | S    | CHAT-BE-01             | Límite aplicado y texto saneado          |
-| CHAT-BE-03 | Mensajes privados 1-a-1 por socket con confirmación de entrega | RT     | M    | CHAT-BE-01, RT-05      | Solo los dos extremos reciben el mensaje |
-| CHAT-BE-04 | Historial de conversación paginado (global y privado)          | BE     | S    | CHAT-BE-01             | Scroll hacia arriba carga más            |
-| CHAT-BE-05 | Indicador de "escribiendo…" con throttle en servidor           | RT     | S    | CHAT-BE-03             | No se inunda por escribir rápido         |
-| CHAT-BE-06 | Anti-spam: rate limit por usuario y longitud máxima            | BE     | S    | CHAT-BE-02             | 429 y mensaje de espera                  |
-| CHAT-BE-07 | Bloquear usuario impide recibir/enviar mensajes                | BE     | S    | USER-BE-05, CHAT-BE-03 | Bloqueo efectivo en ambos sentidos       |
+| ID        | Tarea                                                          | Capa   | Est. | Depende de           | Hecho cuando                             |
+| :-------- | :------------------------------------------------------------- | :----- | :--- | :------------------- | :--------------------------------------- |
+| CHAT-B-01 | `ChatService` + persistencia de `ChatMessage` (REST + eventos) | BE, DB | M    | DB-09                | Mensajes sobreviven a recargar           |
+| CHAT-B-02 | Chat global por broadcast con validación de longitud y saneado | RT     | S    | CHAT-B-01            | Límite aplicado y texto saneado          |
+| CHAT-B-03 | Mensajes privados 1-a-1 por socket con confirmación de entrega | RT     | M    | CHAT-B-01, RT-05     | Solo los dos extremos reciben el mensaje |
+| CHAT-B-04 | Historial de conversación paginado (global y privado)          | BE     | S    | CHAT-B-01            | Scroll hacia arriba carga más            |
+| CHAT-B-05 | Indicador de "escribiendo…" con throttle en servidor           | RT     | S    | CHAT-B-03            | No se inunda por escribir rápido         |
+| CHAT-B-06 | Anti-spam: rate limit por usuario y longitud máxima            | BE     | S    | CHAT-B-02            | 429 y mensaje de espera                  |
+| CHAT-B-07 | Bloquear usuario impide recibir/enviar mensajes                | BE     | S    | USER-B-05, CHAT-B-03 | Bloqueo efectivo en ambos sentidos       |
 
 **Frontend**
 
-| ID         | Tarea                                                                       | Capa | Est. | Depende de | Hecho cuando                             |
-| :--------- | :-------------------------------------------------------------------------- | :--- | :--- | :--------- | :--------------------------------------- |
-| CHAT-FE-01 | `useChatStore` + `chatApi`                                                  | FE   | S    | AUTH-FE-02 | Estado accesible desde cualquier vista   |
-| CHAT-FE-02 | Chat global con autoscroll y estado vacío                                   | FE   | M    | CHAT-BE-02 | Mensajes nuevos sin recargar             |
-| CHAT-FE-03 | Chat privado con lista de conversaciones y contador de no leídas            | FE   | M    | CHAT-BE-03 | No se mezclan conversaciones             |
-| CHAT-FE-04 | Chat integrado dentro de la vista de partida y de la sala                   | FE   | S    | CHAT-FE-02 | Se usa durante la partida                |
-| CHAT-FE-05 | Indicador de escribiendo y badge de no leídas (bonus)                       | FE   | S    | CHAT-BE-05 | Señal visible en la lista                |
-| CHAT-FE-06 | Renderizado seguro (sin `dangerouslySetInnerHTML` sin sanear) + test de XSS | QA   | S    | CHAT-FE-02 | Un `<script>` enviado aparece como texto |
+| ID        | Tarea                                                                       | Capa | Est. | Depende de | Hecho cuando                             |
+| :-------- | :-------------------------------------------------------------------------- | :--- | :--- | :--------- | :--------------------------------------- |
+| CHAT-F-01 | `useChatStore` + `chatApi`                                                  | FE   | S    | AUTH-F-02  | Estado accesible desde cualquier vista   |
+| CHAT-F-02 | Chat global con autoscroll y estado vacío                                   | FE   | M    | CHAT-B-02  | Mensajes nuevos sin recargar             |
+| CHAT-F-03 | Chat privado con lista de conversaciones y contador de no leídas            | FE   | M    | CHAT-B-03  | No se mezclan conversaciones             |
+| CHAT-F-04 | Chat integrado dentro de la vista de partida y de la sala                   | FE   | S    | CHAT-F-02  | Se usa durante la partida                |
+| CHAT-F-05 | Indicador de escribiendo y badge de no leídas (bonus)                       | FE   | S    | CHAT-B-05  | Señal visible en la lista                |
+| CHAT-F-06 | Renderizado seguro (sin `dangerouslySetInnerHTML` sin sanear) + test de XSS | QA   | S    | CHAT-F-02  | Un `<script>` enviado aparece como texto |
 
 ### 📊 M9 — Estadísticas, Logros & Leaderboard
 
 **Backend**
 
-| ID         | Tarea                                                                                  | Capa   | Est. | Depende de             | Hecho cuando                         |
-| :--------- | :------------------------------------------------------------------------------------- | :----- | :--- | :--------------------- | :----------------------------------- |
-| STAT-BE-01 | Servicio de estadísticas derivadas de partidas (victorias, derrotas, kills, ratio, XP) | BE     | M    | GAME-BE-13             | Cálculo correcto con datos de prueba |
-| STAT-BE-02 | `GET /api/users/:username/stats` y `GET /api/users/me/matches` (historial paginado)    | BE     | S    | STAT-BE-01             | Endpoints responden y paginan        |
-| STAT-BE-03 | `GET /api/leaderboard` con orden por XP o victorias y filtros                          | BE     | S    | STAT-BE-01             | Ranking correcto con paginación      |
-| STAT-BE-04 | Recompensa de XP y subida de nivel al ganar                                            | BE     | S    | STAT-BE-01             | XP sube solo al ganar                |
-| STAT-BE-05 | Catálogo de logros + seeding (first_blood, survivor, hat_trick, win_streak, marathon)  | DB     | M    | DB-11                  | 5+ logros definidos                  |
-| STAT-BE-06 | Evaluación de logros al terminar partida + evento de logro desbloqueado                | BE, RT | M    | STAT-BE-05, GAME-BE-13 | Logro llega al cliente en vivo       |
-| STAT-BE-07 | `GET /api/users/:username/achievements` y propias                                      | BE     | S    | STAT-BE-05             | Logros con fecha de obtención        |
+| ID        | Tarea                                                                                  | Capa   | Est. | Depende de           | Hecho cuando                         |
+| :-------- | :------------------------------------------------------------------------------------- | :----- | :--- | :------------------- | :----------------------------------- |
+| STAT-B-01 | Servicio de estadísticas derivadas de partidas (victorias, derrotas, kills, ratio, XP) | BE     | M    | GAME-B-13            | Cálculo correcto con datos de prueba |
+| STAT-B-02 | `GET /api/users/:username/stats` y `GET /api/users/me/matches` (historial paginado)    | BE     | S    | STAT-B-01            | Endpoints responden y paginan        |
+| STAT-B-03 | `GET /api/leaderboard` con orden por XP o victorias y filtros                          | BE     | S    | STAT-B-01            | Ranking correcto con paginación      |
+| STAT-B-04 | Recompensa de XP y subida de nivel al ganar                                            | BE     | S    | STAT-B-01            | XP sube solo al ganar                |
+| STAT-B-05 | Catálogo de logros + seeding (first_blood, survivor, hat_trick, win_streak, marathon)  | DB     | M    | DB-11                | 5+ logros definidos                  |
+| STAT-B-06 | Evaluación de logros al terminar partida + evento de logro desbloqueado                | BE, RT | M    | STAT-B-05, GAME-B-13 | Logro llega al cliente en vivo       |
+| STAT-B-07 | `GET /api/users/:username/achievements` y propias                                      | BE     | S    | STAT-B-05            | Logros con fecha de obtención        |
 
 **Frontend**
 
-| ID         | Tarea                                                                      | Capa | Est. | Depende de             | Hecho cuando                  |
-| :--------- | :------------------------------------------------------------------------- | :--- | :--- | :--------------------- | :---------------------------- |
-| STAT-FE-01 | Vista de estadísticas con gráficos ligeros (CSS o librería pequeña)        | FE   | M    | STAT-BE-02             | Gráficos con datos reales     |
-| STAT-FE-02 | Tabla de historial de partidas con paginación                              | FE   | S    | STAT-BE-02             | Se puede paginar el historial |
-| STAT-FE-03 | Leaderboard con el usuario actual resaltado                                | FE   | M    | STAT-BE-03             | Destaca tu fila               |
-| STAT-FE-04 | Vista de logros (bloqueado/desbloqueado) y toast al desbloquear en partida | FE   | M    | STAT-BE-07, STAT-BE-06 | Toast + perfil actualizado    |
-| STAT-FE-05 | Indicador de nivel y progreso de XP en perfil y navbar                     | FE   | S    | STAT-BE-04             | Barra de progreso visible     |
+| ID        | Tarea                                                                      | Capa | Est. | Depende de           | Hecho cuando                  |
+| :-------- | :------------------------------------------------------------------------- | :--- | :--- | :------------------- | :---------------------------- |
+| STAT-F-01 | Vista de estadísticas con gráficos ligeros (CSS o librería pequeña)        | FE   | M    | STAT-B-02            | Gráficos con datos reales     |
+| STAT-F-02 | Tabla de historial de partidas con paginación                              | FE   | S    | STAT-B-02            | Se puede paginar el historial |
+| STAT-F-03 | Leaderboard con el usuario actual resaltado                                | FE   | M    | STAT-B-03            | Destaca tu fila               |
+| STAT-F-04 | Vista de logros (bloqueado/desbloqueado) y toast al desbloquear en partida | FE   | M    | STAT-B-07, STAT-B-06 | Toast + perfil actualizado    |
+| STAT-F-05 | Indicador de nivel y progreso de XP en perfil y navbar                     | FE   | S    | STAT-B-04            | Barra de progreso visible     |
 
 ### 🏆 M10 — Torneos (bonus)
 
-| ID        | Tarea                                                                        | Capa | Est. | Depende de        | Hecho cuando                      |
-| :-------- | :--------------------------------------------------------------------------- | :--- | :--- | :---------------- | :-------------------------------- |
-| TRN-BE-01 | Servicio de torneo: crear, unirse, estados (`OPEN`/`IN_PROGRESS`/`FINISHED`) | BE   | M    | DB-04, USER-BE-01 | Ciclo de vida del torneo completo |
-| TRN-BE-02 | Inscripción (8 jugadores) y emparejamientos de primera ronda (4 partidas)    | BE   | M    | TRN-BE-01         | Ronda 1 generada automáticamente  |
-| TRN-BE-03 | Progresión de rondas hasta la final y campeón                                | BE   | L    | TRN-BE-02         | Un ganador tras todas las rondas  |
-| TRN-BE-04 | Persistencia de rondas y resultados + consulta de historial                  | DB   | M    | TRN-BE-03         | Historial consultable             |
-| TRN-BE-05 | Notificación de "tu turno" y arranque automático al terminar cada ronda      | RT   | S    | TRN-BE-03         | Los jugadores saber que les toca  |
-| TRN-FE-01 | Lista de torneos, crear/unirse y contador de participantes                   | FE   | M    | TRN-BE-01         | Visible y usable                  |
-| TRN-FE-02 | Vista del bracket (rondas, cruces, ganadores)                                | FE   | M    | TRN-BE-03         | Se entiende de un vistazo         |
-| TRN-FE-03 | Pantalla de espera/turno y resultado final del torneo                        | FE   | M    | TRN-BE-05         | Flujo completo visible            |
+| ID       | Tarea                                                                        | Capa | Est. | Depende de       | Hecho cuando                      |
+| :------- | :--------------------------------------------------------------------------- | :--- | :--- | :--------------- | :-------------------------------- |
+| TRN-B-01 | Servicio de torneo: crear, unirse, estados (`OPEN`/`IN_PROGRESS`/`FINISHED`) | BE   | M    | DB-04, USER-B-01 | Ciclo de vida del torneo completo |
+| TRN-B-02 | Inscripción (8 jugadores) y emparejamientos de primera ronda (4 partidas)    | BE   | M    | TRN-B-01         | Ronda 1 generada automáticamente  |
+| TRN-B-03 | Progresión de rondas hasta la final y campeón                                | BE   | L    | TRN-B-02         | Un ganador tras todas las rondas  |
+| TRN-B-04 | Persistencia de rondas y resultados + consulta de historial                  | DB   | M    | TRN-B-03         | Historial consultable             |
+| TRN-B-05 | Notificación de "tu turno" y arranque automático al terminar cada ronda      | RT   | S    | TRN-B-03         | Los jugadores saber que les toca  |
+| TRN-F-01 | Lista de torneos, crear/unirse y contador de participantes                   | FE   | M    | TRN-B-01         | Visible y usable                  |
+| TRN-F-02 | Vista del bracket (rondas, cruces, ganadores)                                | FE   | M    | TRN-B-03         | Se entiende de un vistazo         |
+| TRN-F-03 | Pantalla de espera/turno y resultado final del torneo                        | FE   | M    | TRN-B-05         | Flujo completo visible            |
 
 ### 🤖 M11 — AI Bot
 
-| ID    | Tarea                                                                           | Capa | Est. | Depende de         | Hecho cuando                                                |
-| :---- | :------------------------------------------------------------------------------ | :--- | :--- | :----------------- | :---------------------------------------------------------- |
-| AI-01 | Interfaz de bot con el mismo contrato de jugador (entrada y salida)             | BE   | M    | GAME-BE-05         | Bot se mueve con las mismas reglas que un humano            |
-| AI-02 | Pathfinding A\* o BFS sobre la cuadrícula con obstáculos dinámicos              | BE   | M    | GAME-BE-03         | Encuentra rutas válidas                                     |
-| AI-03 | Evaluación de peligro: matriz de zonas de explosión con temporizadores de bomba | BE   | L    | GAME-BE-07, AI-02  | El bot no muere por no esquivar                             |
-| AI-04 | Selección de objetivo: bloque rompi­ble más cercano, jugador o huida            | BE   | M    | AI-02, AI-03       | Decisiones con sentido                                      |
-| AI-05 | Política de decisión (huir > colocar bomba > moverse) con algo de aleatoriedad  | BE   | M    | AI-04              | Comportamiento no determinista pero competente              |
-| AI-06 | Relleno automático de slots con bots y dificultad configurable                  | BE   | S    | LOBBY-BE-01, AI-01 | Se puede arrancar una partida solo con bots                 |
-| AI-07 | Tests: el bot no se atasca y sobrevive N ticks en mapa dado                     | QA   | M    | AI-05              | Tests en verde, sin flakiness                               |
-| AI-08 | Métricas "human-like": tiempo de reacción y registro de la decisión tomada      | BE   | S    | AI-05              | El bot se puede "explicar" en logs (módulo pide explicable) |
+| ID    | Tarea                                                                           | Capa | Est. | Depende de        | Hecho cuando                                                |
+| :---- | :------------------------------------------------------------------------------ | :--- | :--- | :---------------- | :---------------------------------------------------------- |
+| AI-01 | Interfaz de bot con el mismo contrato de jugador (entrada y salida)             | BE   | M    | GAME-B-05         | Bot se mueve con las mismas reglas que un humano            |
+| AI-02 | Pathfinding A\* o BFS sobre la cuadrícula con obstáculos dinámicos              | BE   | M    | GAME-B-03         | Encuentra rutas válidas                                     |
+| AI-03 | Evaluación de peligro: matriz de zonas de explosión con temporizadores de bomba | BE   | L    | GAME-B-07, AI-02  | El bot no muere por no esquivar                             |
+| AI-04 | Selección de objetivo: bloque rompi­ble más cercano, jugador o huida            | BE   | M    | AI-02, AI-03      | Decisiones con sentido                                      |
+| AI-05 | Política de decisión (huir > colocar bomba > moverse) con algo de aleatoriedad  | BE   | M    | AI-04             | Comportamiento no determinista pero competente              |
+| AI-06 | Relleno automático de slots con bots y dificultad configurable                  | BE   | S    | LOBBY-B-01, AI-01 | Se puede arrancar una partida solo con bots                 |
+| AI-07 | Tests: el bot no se atasca y sobrevive N ticks en mapa dado                     | QA   | M    | AI-05             | Tests en verde, sin flakiness                               |
+| AI-08 | Métricas "human-like": tiempo de reacción y registro de la decisión tomada      | BE   | S    | AI-05             | El bot se puede "explicar" en logs (módulo pide explicable) |
 
 ### 🎨 M12 — Frontend Shell, UI & i18n
 
-| ID    | Tarea                                                                                                            | Capa | Est. | Depende de        | Hecho cuando                                |
-| :---- | :--------------------------------------------------------------------------------------------------------------- | :--- | :--- | :---------------- | :------------------------------------------ |
-| FE-01 | Tailwind instalado y configurado (PostCSS, autoprefixer, tema y paleta)                                          | FE   | S    | —                 | Clases utilitarias funcionando              |
-| FE-02 | Design system mínimo: `Button`, `Input`, `Card`, `Modal`, `Toast`, `Badge`, `Spinner`, `Avatar`, `Tabs`, `Table` | FE   | M    | FE-01             | 10 componentes reutilizables (módulo menor) |
-| FE-03 | Layout shell: Navbar + Footer con enlaces legales + contenedor responsive                                        | FE   | M    | FE-02, AUTH-FE-03 | Navegación real en todas las vistas         |
-| FE-04 | Router con rutas y pantalla 404 / error boundary                                                                 | FE   | M    | SHR-05            | URL desconocida muestra 404                 |
-| FE-05 | Estados de carga (skeletons) y manejo global de errores                                                          | FE   | S    | FE-04             | Ninguna acción deja la UI colgada           |
-| FE-06 | `locales/{es,en,fr}.ts` + `useLanguageStore` + selector de idioma                                                | FE   | M    | FE-02             | Tres idiomas cambiables en caliente         |
-| FE-07 | Accesibilidad básica: foco visible, labels, contraste y teclado en menús y modales                               | FE   | M    | FE-02             | Se navega todo con teclado                  |
-| FE-08 | Responsive: revisión en móvil y tablet de todas las vistas                                                       | FE   | S    | FE-03             | Sin desbordes horizontales                  |
-| FE-09 | Sustituir el starter de Vite (`App.tsx`) por el shell real y borrar assets del scaffold                          | FE   | S    | FE-03             | No queda rastro de "Get started"            |
-| FE-10 | Branding: favicon, título y textos de cabecera propios                                                           | FE   | XS   | FE-03             | Identidad del proyecto en el navegador      |
+| ID    | Tarea                                                                                                            | Capa | Est. | Depende de       | Hecho cuando                                |
+| :---- | :--------------------------------------------------------------------------------------------------------------- | :--- | :--- | :--------------- | :------------------------------------------ |
+| FE-01 | Tailwind instalado y configurado (PostCSS, autoprefixer, tema y paleta)                                          | FE   | S    | —                | Clases utilitarias funcionando              |
+| FE-02 | Design system mínimo: `Button`, `Input`, `Card`, `Modal`, `Toast`, `Badge`, `Spinner`, `Avatar`, `Tabs`, `Table` | FE   | M    | FE-01            | 10 componentes reutilizables (módulo menor) |
+| FE-03 | Layout shell: Navbar + Footer con enlaces legales + contenedor responsive                                        | FE   | M    | FE-02, AUTH-F-03 | Navegación real en todas las vistas         |
+| FE-04 | Router con rutas y pantalla 404 / error boundary                                                                 | FE   | M    | SHR-05           | URL desconocida muestra 404                 |
+| FE-05 | Estados de carga (skeletons) y manejo global de errores                                                          | FE   | S    | FE-04            | Ninguna acción deja la UI colgada           |
+| FE-06 | `locales/{es,en,fr}.ts` + `useLanguageStore` + selector de idioma                                                | FE   | M    | FE-02            | Tres idiomas cambiables en caliente         |
+| FE-07 | Accesibilidad básica: foco visible, labels, contraste y teclado en menús y modales                               | FE   | M    | FE-02            | Se navega todo con teclado                  |
+| FE-08 | Responsive: revisión en móvil y tablet de todas las vistas                                                       | FE   | S    | FE-03            | Sin desbordes horizontales                  |
+| FE-09 | Sustituir el starter de Vite (`App.tsx`) por el shell real y borrar assets del scaffold                          | FE   | S    | FE-03            | No queda rastro de "Get started"            |
+| FE-10 | Branding: favicon, título y textos de cabecera propios                                                           | FE   | XS   | FE-03            | Identidad del proyecto en el navegador      |
 
 ### 🕹️ M13 — Frontend Game Client (Pixi)
 
-| ID     | Tarea                                                                       | Capa | Est. | Depende de | Hecho cuando                                |
-| :----- | :-------------------------------------------------------------------------- | :--- | :--- | :--------- | :------------------------------------------ |
-| GFE-01 | `GameViewport` con Pixi: init, `ResizeObserver`, cleanup completo           | FE   | M    | RT-FE-01   | Canvas único, se destruye al salir          |
-| GFE-02 | Escena del mapa: capas de tiles, carga de assets yplaceholders              | FE   | M    | GFE-01     | Mapa visible y escalable                    |
-| GFE-03 | Render de jugadores (posición interpolada, color e id)                      | FE   | M    | GFE-01     | Los 4 jugadores se distinguen               |
-| GFE-04 | Render de bombas con temporizador y animación de explosión                  | FE   | M    | GFE-03     | Animaciones sincronizadas con el server     |
-| GFE-05 | Interpolación de posiciones entre estados para evitar tirones               | FE   | M    | GFE-03     | Movimiento fluido con latencia              |
-| GFE-06 | Input de teclado → `player_move` / `drop_bomb` (con `preventDefault`)       | FE   | M    | GFE-01     | Se controla sin scroll ni repeat espurio    |
-| GFE-07 | HUD: vida, bombas, alcance, tiempo y jugadores restantes                    | FE   | M    | GFE-03     | HUD refleja el estado real                  |
-| GFE-08 | Pantallas de muerte, victoria y derrota, y vuelta al lobby                  | FE   | S    | GFE-07     | Flujo de fin de partida completo            |
-| GFE-09 | Rendimiento: medir FPS, pooling de objetos y sin recrear texturas por frame | FE   | M    | GFE-04     | 60 FPS estables con 4 jugadores             |
-| GFE-10 | Escala del canvas y assets de mejor calidad (opcional)                      | FE   | S    | GFE-02     | Se ve bien a distintos tamaños              |
-| GFE-11 | Overlay de reconexión durante una caída de red                              | FE   | S    | RT-08      | El jugador no pierde la partida en silencio |
-| GFE-12 | Prueba manual de 4 clientes sincronizados sin desync                        | QA   | M    | GFE-09     | 4 ventanas, 0 desync, documentado           |
+| ID        | Tarea                                                                       | Capa | Est. | Depende de | Hecho cuando                                |
+| :-------- | :-------------------------------------------------------------------------- | :--- | :--- | :--------- | :------------------------------------------ |
+| GAME-F-01 | `GameViewport` con Pixi: init, `ResizeObserver`, cleanup completo           | FE   | M    | RT-F-01    | Canvas único, se destruye al salir          |
+| GAME-F-02 | Escena del mapa: capas de tiles, carga de assets yplaceholders              | FE   | M    | GAME-F-01  | Mapa visible y escalable                    |
+| GAME-F-03 | Render de jugadores (posición interpolada, color e id)                      | FE   | M    | GAME-F-01  | Los 4 jugadores se distinguen               |
+| GAME-F-04 | Render de bombas con temporizador y animación de explosión                  | FE   | M    | GAME-F-03  | Animaciones sincronizadas con el server     |
+| GAME-F-05 | Interpolación de posiciones entre estados para evitar tirones               | FE   | M    | GAME-F-03  | Movimiento fluido con latencia              |
+| GAME-F-06 | Input de teclado → `player_move` / `drop_bomb` (con `preventDefault`)       | FE   | M    | GAME-F-01  | Se controla sin scroll ni repeat espurio    |
+| GAME-F-07 | HUD: vida, bombas, alcance, tiempo y jugadores restantes                    | FE   | M    | GAME-F-03  | HUD refleja el estado real                  |
+| GAME-F-08 | Pantallas de muerte, victoria y derrota, y vuelta al lobby                  | FE   | S    | GAME-F-07  | Flujo de fin de partida completo            |
+| GAME-F-09 | Rendimiento: medir FPS, pooling de objetos y sin recrear texturas por frame | FE   | M    | GAME-F-04  | 60 FPS estables con 4 jugadores             |
+| GAME-F-10 | Escala del canvas y assets de mejor calidad (opcional)                      | FE   | S    | GAME-F-02  | Se ve bien a distintos tamaños              |
+| GAME-F-11 | Overlay de reconexión durante una caída de red                              | FE   | S    | RT-08      | El jugador no pierde la partida en silencio |
+| GAME-F-12 | Prueba manual de 4 clientes sincronizados sin desync                        | QA   | M    | GAME-F-09  | 4 ventanas, 0 desync, documentado           |
 
 ### 📄 M14 — Legal, README & Wiki
 
@@ -529,18 +529,18 @@ _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluació
 
 ### ✅ M15 — QA & Verificación
 
-| ID    | Tarea                                                                                 | Capa | Est. | Depende de              | Hecho cuando                             |
-| :---- | :------------------------------------------------------------------------------------ | :--- | :--- | :---------------------- | :--------------------------------------- |
-| QA-01 | Script de verificación: install → build → typecheck → lint → tests de ambos proyectos | QA   | S    | INF-02                  | Un comando valida todo                   |
-| QA-02 | Tests e2e del flujo de auth: registro → login → cookie → `/me` → logout               | QA   | M    | AUTH-BE-12              | Suite e2e en verde                       |
-| QA-03 | Tests e2e de partida completa: 2 clientes → lobby → partida → fin → estadísticas      | QA   | L    | GAME-BE-13, LOBBY-BE-08 | Flujo cubierto de punta a punta          |
-| QA-04 | Cero errores ni warnings en la consola de Chrome en todas las vistas                  | QA   | S    | FE-03                   | Checklist por vista en verde             |
-| QA-05 | Prueba multiusuario: 4 navegadores, partida completa, sin desync ni corrupción        | QA   | L    | GFE-12                  | Grabado y documentado (**requisito 42**) |
-| QA-06 | Prueba de reconexión: cortar backend, reconectar y recuperar la partida               | QA   | M    | GAME-BE-14              | El jugador vuelve a su partida           |
-| QA-07 | Revisión de seguridad: cookies, headers, helmet, validación de inputs, secretos       | QA   | M    | AUTH-BE-11              | Sin hallazgos abiertos                   |
-| QA-08 | Rendimiento: 4 clientes, latencia media, tamaño de mensajes y FPS                     | QA   | M    | GFE-09                  | Números medidos y documentados           |
-| QA-09 | Accesibilidad básica: navegación por teclado y reader + revisión de contraste         | QA   | S    | FE-07                   | Sin bloqueos para teclado                |
-| QA-10 | Checklist final de Definition of Done con evidencia por punto del subject             | QA   | S    | —                       | Cada punto tiene captura o log           |
+| ID    | Tarea                                                                                 | Capa | Est. | Depende de            | Hecho cuando                             |
+| :---- | :------------------------------------------------------------------------------------ | :--- | :--- | :-------------------- | :--------------------------------------- |
+| QA-01 | Script de verificación: install → build → typecheck → lint → tests de ambos proyectos | QA   | S    | INF-02                | Un comando valida todo                   |
+| QA-02 | Tests e2e del flujo de auth: registro → login → cookie → `/me` → logout               | QA   | M    | AUTH-B-12             | Suite e2e en verde                       |
+| QA-03 | Tests e2e de partida completa: 2 clientes → lobby → partida → fin → estadísticas      | QA   | L    | GAME-B-13, LOBBY-B-08 | Flujo cubierto de punta a punta          |
+| QA-04 | Cero errores ni warnings en la consola de Chrome en todas las vistas                  | QA   | S    | FE-03                 | Checklist por vista en verde             |
+| QA-05 | Prueba multiusuario: 4 navegadores, partida completa, sin desync ni corrupción        | QA   | L    | GAME-F-12             | Grabado y documentado (**requisito 42**) |
+| QA-06 | Prueba de reconexión: cortar backend, reconectar y recuperar la partida               | QA   | M    | GAME-B-14             | El jugador vuelve a su partida           |
+| QA-07 | Revisión de seguridad: cookies, headers, helmet, validación de inputs, secretos       | QA   | M    | AUTH-B-11             | Sin hallazgos abiertos                   |
+| QA-08 | Rendimiento: 4 clientes, latencia media, tamaño de mensajes y FPS                     | QA   | M    | GAME-F-09             | Números medidos y documentados           |
+| QA-09 | Accesibilidad básica: navegación por teclado y reader + revisión de contraste         | QA   | S    | FE-07                 | Sin bloqueos para teclado                |
+| QA-10 | Checklist final de Definition of Done con evidencia por punto del subject             | QA   | S    | —                     | Cada punto tiene captura o log           |
 
 ---
 
@@ -576,20 +576,20 @@ Estos archivos se tocan **una persona a la vez**, avisando en el canal del equip
 
 ## 7. Mapa de puntos del subject 42 → tareas
 
-| Módulo del subject                        | Tipo  |  Pts   | Tareas que lo hacen posible                                         |
-| :---------------------------------------- | :---- | :----: | :------------------------------------------------------------------ |
-| Frameworks (frontend + backend)           | Major |   2    | FE-01…FE-05, SHR-04, SHR-05                                         |
-| Real-time con WebSockets                  | Major |   2    | RT-01…RT-11, RT-FE-01…RT-FE-05                                      |
-| User Interaction (chat + perfil + amigos) | Major |   2    | M8 completo + USER-BE-03, USER-BE-05, USER-BE-06                    |
-| User Management estándar                  | Major |   2    | M3 completo + USER-BE-02, USER-BE-03, USER-BE-08                    |
-| Web-based game                            | Major |   2    | M6 + M13                                                            |
-| Remote players                            | Major |   2    | GAME-BE-10…GAME-BE-15, GFE-11, QA-05                                |
-| Multiplayer 3+                            | Major |   2    | M7 + GAME-BE-05 (colisiones), QA-03, QA-05                          |
-| AI Opponent                               | Major |   2    | M11 completo                                                        |
-| ORM                                       | Minor |   1    | M2 completo                                                         |
-| Game statistics & match history           | Minor |   1    | STAT-BE-01…STAT-BE-04, STAT-FE-01, STAT-FE-02                       |
-| OAuth 2.0                                 | Minor |   1    | AUTH-BE-01, DB-02 + flujo OAuth (**sin planificar**: añadir módulo) |
-| **Total objetivo**                        |       | **19** | Mandatory 14 cubiertos con margen                                   |
+| Módulo del subject                        | Tipo  |  Pts   | Tareas que lo hacen posible                                        |
+| :---------------------------------------- | :---- | :----: | :----------------------------------------------------------------- |
+| Frameworks (frontend + backend)           | Major |   2    | FE-01…FE-05, SHR-04, SHR-05                                        |
+| Real-time con WebSockets                  | Major |   2    | RT-01…RT-11, RT-F-01…RT-F-05                                       |
+| User Interaction (chat + perfil + amigos) | Major |   2    | M8 completo + USER-B-03, USER-B-05, USER-B-06                      |
+| User Management estándar                  | Major |   2    | M3 completo + USER-B-02, USER-B-03, USER-B-08                      |
+| Web-based game                            | Major |   2    | M6 + M13                                                           |
+| Remote players                            | Major |   2    | GAME-B-10…GAME-B-15, GAME-F-11, QA-05                              |
+| Multiplayer 3+                            | Major |   2    | M7 + GAME-B-05 (colisiones), QA-03, QA-05                          |
+| AI Opponent                               | Major |   2    | M11 completo                                                       |
+| ORM                                       | Minor |   1    | M2 completo                                                        |
+| Game statistics & match history           | Minor |   1    | STAT-B-01…STAT-B-04, STAT-F-01, STAT-F-02                          |
+| OAuth 2.0                                 | Minor |   1    | AUTH-B-01, DB-02 + flujo OAuth (**sin planificar**: añadir módulo) |
+| **Total objetivo**                        |       | **19** | Mandatory 14 cubiertos con margen                                  |
 
 **Bonus (máx. 5, solo si los 14 anteriores están validados):**
 
@@ -601,7 +601,7 @@ Estos archivos se tocan **una persona a la vez**, avisando en el canal del equip
 | 2FA (TOTP)                     | Minor |  1  | Columnas `twoFaSecret`/`twoFaEnabled` ya existem en el schema (**sin planificar**: añadir módulo) |
 | Multi-idioma                   | Minor |  1  | FE-06                                                                                             |
 | Design system (10 componentes) | Minor |  1  | FE-02                                                                                             |
-| Chat avanzado                  | Minor |  1  | CHAT-BE-05, CHAT-BE-07, CHAT-FE-05                                                                |
+| Chat avanzado                  | Minor |  1  | CHAT-B-05, CHAT-B-07, CHAT-F-05                                                                   |
 
 > **Decisión pendiente del PO:** elegir un máximo de 5 puntos de bonus (los que caben). Los que no se elijan salen del tablero.
 
@@ -609,18 +609,18 @@ Estos archivos se tocan **una persona a la vez**, avisando en el canal del equip
 
 ## 8. Riesgos y mitigaciones
 
-| Riesgo                                                                                                 | Impacto     | Mitigación                                                                     | Tarea             |
-| :----------------------------------------------------------------------------------------------------- | :---------- | :----------------------------------------------------------------------------- | :---------------- |
-| El juego no se puede hacer jugable en la Bloque 3 porque faltan contratos                              | Alto        | Contratos compartidos en la Bloque 1, antes de tocar juego                     | SHR-02            |
-| **La validación está desactivada**: `class-validator` instalada pero sin `ValidationPipe` en `main.ts` | **Crítico** | Arreglarlo en la Bloque 0, antes de construir nada encima                      | `AUTH-BE-03`      |
-| **Fuga de emails** en `GET /api/users`, sin guard                                                      | **Crítico** | Guard + whitelist de campos desde el primer día                                | `USER-BE-11`      |
-| `argon2` (binario nativo) falla al construir la imagen                                                 | Medio       | `python3/make/g++` ya están en el Dockerfile; verificar en limpio y documentar | INF-13            |
-| Desincronización entre clientes                                                                        | Alto        | Servidor autoritativo + GAME-BE-11 + QA-05 con 4 navegadores                   | GAME-BE-11, QA-05 |
-| Volcadas de `game_state` tumban el proxy                                                               | Medio       | Broadcast por delta + tamaño de payload medido                                 | GAME-BE-10, QA-08 |
-| Migraciones y el volumen viejo de Postgres no cuadran                                                  | Medio       | `prisma migrate deploy` + script de reset                                      | DB-06, DB-07      |
-| Conflicto de merges constante en `app.module.ts` y `schema.prisma`                                     | Medio       | Archivos de un solo escritor                                                   | §6.1              |
-| El README se deja para el final                                                                        | Alto        | Empezar en la Bloque 0 y ampliar por fases                                     | DOC-02 → DOC-06   |
-| Dependencias externas (OAuth 42) no disponibles en la demo                                             | Medio       | Backend preparado con degradación elegante; la demo no depende de OAuth        | —                 |
+| Riesgo                                                                                                 | Impacto     | Mitigación                                                                     | Tarea            |
+| :----------------------------------------------------------------------------------------------------- | :---------- | :----------------------------------------------------------------------------- | :--------------- |
+| El juego no se puede hacer jugable en la Bloque 3 porque faltan contratos                              | Alto        | Contratos compartidos en la Bloque 1, antes de tocar juego                     | SHR-02           |
+| **La validación está desactivada**: `class-validator` instalada pero sin `ValidationPipe` en `main.ts` | **Crítico** | Arreglarlo en la Bloque 0, antes de construir nada encima                      | `AUTH-B-03`      |
+| **Fuga de emails** en `GET /api/users`, sin guard                                                      | **Crítico** | Guard + whitelist de campos desde el primer día                                | `USER-B-11`      |
+| `argon2` (binario nativo) falla al construir la imagen                                                 | Medio       | `python3/make/g++` ya están en el Dockerfile; verificar en limpio y documentar | INF-13           |
+| Desincronización entre clientes                                                                        | Alto        | Servidor autoritativo + GAME-B-11 + QA-05 con 4 navegadores                    | GAME-B-11, QA-05 |
+| Volcadas de `game_state` tumban el proxy                                                               | Medio       | Broadcast por delta + tamaño de payload medido                                 | GAME-B-10, QA-08 |
+| Migraciones y el volumen viejo de Postgres no cuadran                                                  | Medio       | `prisma migrate deploy` + script de reset                                      | DB-06, DB-07     |
+| Conflicto de merges constante en `app.module.ts` y `schema.prisma`                                     | Medio       | Archivos de un solo escritor                                                   | §6.1             |
+| El README se deja para el final                                                                        | Alto        | Empezar en la Bloque 0 y ampliar por fases                                     | DOC-02 → DOC-06  |
+| Dependencias externas (OAuth 42) no disponibles en la demo                                             | Medio       | Backend preparado con degradación elegante; la demo no depende de OAuth        | —                |
 
 ---
 
@@ -630,13 +630,13 @@ Estos archivos se tocan **una persona a la vez**, avisando en el canal del equip
 - [ ] `https://localhost:8443` carga la app sin errores de consola (`QA-04`).
 - [ ] `GET /api/health` responde 200 con estado de BD (`INF-11`).
 - [ ] Base de datos creada por **migraciones versionadas** (`DB-05`, `DB-06`).
-- [ ] Validación de inputs **activa de verdad** en backend (`AUTH-BE-03`) y sin endpoints de debug (`USER-BE-00`).
-- [ ] Ningún endpoint devuelve datos de otro usuario sin autorización (`USER-BE-11`, `AUTH-BE-10`).
-- [ ] Registro e inicio de sesión con Argon2id y cookie `HttpOnly`+`Secure`+`SameSite` (`AUTH-BE-04`…`AUTH-BE-06`).
-- [ ] Sesión persistente tras recargar (`AUTH-FE-03`).
+- [ ] Validación de inputs **activa de verdad** en backend (`AUTH-B-03`) y sin endpoints de debug (`USER-B-00`).
+- [ ] Ningún endpoint devuelve datos de otro usuario sin autorización (`USER-B-11`, `AUTH-B-10`).
+- [ ] Registro e inicio de sesión con Argon2id y cookie `HttpOnly`+`Secure`+`SameSite` (`AUTH-B-04`…`AUTH-B-06`).
+- [ ] Sesión persistente tras recargar (`AUTH-F-03`).
 - [ ] WebSocket autenticado vía `wss://localhost:8443/socket.io` (`RT-03`, `INF-07`).
 - [ ] Partida de 4 jugadores en 4 navegadores, sin desync, con reconexión (`QA-05`, `QA-06`).
-- [ ] Chat, amigos y perfiles funcionando (`M8`, `USER-BE-05`).
+- [ ] Chat, amigos y perfiles funcionando (`M8`, `USER-B-05`).
 - [ ] Estadísticas y leaderboard alimentados por partidas reales (`M9`).
 - [ ] Páginas legales accesibles desde el footer (`DOC-01`).
 - [ ] `README.md` con los 11 apartados que pide el subject (`DOC-02`…`DOC-06`).
@@ -648,7 +648,7 @@ Estos archivos se tocan **una persona a la vez**, avisando en el canal del equip
 ## 10. Cómo coger trabajo hoy (ejemplo práctico)
 
 1. Abre el tablero, filtra por **Bloque 0** y **Estado: Ready**.
-2. Empieza por lo marcado 🔴 si queda alguno libre: `AUTH-BE-03`, `USER-BE-00`, `USER-BE-11`.
+2. Empieza por lo marcado 🔴 si queda alguno libre: `AUTH-B-03`, `USER-B-00`, `USER-B-11`.
 3. Coge 2–3 tareas más que no estén en `In progress` y que no dependan de nada pendiente.
 4. Crea la rama `feat/infra-inf-04`, avisa en el canal y abre el PR con el criterio de aceptación copiado.
 5. Cuando alguien termine la Bloque 0, se pasa a la **Bloque 1** y se repite.
