@@ -38,9 +38,10 @@ In charge of:
 
 Navigate through the wiki pages below to understand our technical decisions and workflows:
 
-- [[FASE1]] - Initial setup, project structure, and first milestones.
-- [[FRONTEND_UNDERSTAND]] - Comprehensive guide to frontend architecture, state, rendering, and workflows.
-- [[ROADMAP]] - Project roadmap, feature prioritization, and sprint planning.
+- [[BACKEND_UNDERSTAND]] - Comprehensive guide to backend architecture, game loop, and WebSocket events.
+- [[FRONTEND_ARQUITECTURE]] - Overview of frontend architecture, state management, and rendering pipeline.
+- [[FRONTEND_PLAN]] - Detailed plan for frontend architecture, state management, and rendering.
+- [[MAIN_PLAN]] - High-level roadmap and feature prioritization for the project.
 - [[SET-UP]] - Initial setup instructions and environment configuration.
 - [[STACK_DECISIONS]] - Rationale behind choosing specific libraries, frameworks, and tools.
 - [[STACK_UNDERSTAND]] - Overview of the tech stack, architecture, and interaction diagrams.
@@ -48,28 +49,9 @@ Navigate through the wiki pages below to understand our technical decisions and 
 - [[SUGGESTIONS]] - Suggestions for improvements, refactoring, and best practices.
 
 Old Documentation
+- [[FASE1]] - Previous version of the initial setup and project structure.
 - [[PHASE1]] - Previous version of the initial setup and project structure.
-
----
-
-## 📚 Example for possible Documentation
-
-
-### 1. Architecture & Design
-
-- [[System Architecture Diagram]] - High-level overview of how our stack connects.
-- [[Database Schema]] - Prisma models, relationships, and PostgreSQL setup.
-- [[Tech Stack Justification]] - Why we chose NestJS, Pixi.js, and pnpm.
-
-### 2. Game Logic & WebSockets
-
-- [[Server-Authoritative Game Loop]] - How the backend calculates ticks, physics, and bomb explosions.
-- [[WebSocket Event Contracts]] - Standardized payloads for `game_state`, `player_move`, and `drop_bomb`.
-
-### 3. Workflows & Guidelines
-
-- [[Local Development Setup]] - How to clone, build, and run the project using Docker Compose.
-- [[Git & Branching Strategy]] - Our rules for Pull Requests, Issues, and merging to `main`.
+- [[ROADMAP]] - Previous version of the project roadmap and feature prioritization.
 
 ---
 
