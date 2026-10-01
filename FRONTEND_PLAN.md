@@ -16,18 +16,19 @@ Conservaremos la configuración actual de Vite, TypeScript, ESLint, Docker y Ngi
 
 Esta es la sección principal del documento. Se debe seguir de arriba abajo. Las secciones posteriores desarrollan cada fase en el mismo orden.
 
-| Orden | Fase                          | Resultado esperado                                       |
-| ----: | ----------------------------- | -------------------------------------------------------- |
-|     0 | Orientación                   | Saber qué archivos y herramientas existen.               |
-|     1 | HTML, CSS y navegador         | Entender cómo aparece la aplicación en el navegador.     |
-|     2 | TypeScript, JSX y componentes | Crear componentes tipados y pasar Props.                 |
-|     3 | Estado y eventos              | Representar cambios de la interfaz correctamente.        |
-|     4 | Calidad y herramientas        | Instalar, comprobar y construir sin romper el proyecto.  |
-|     5 | Arquitectura                  | Separar componentes, funcionalidades, servicios y tipos. |
-|     6 | HTTP y autenticación          | Consultar el backend y representar carga y errores.      |
-|     7 | WebSockets y lobby            | Recibir eventos y sincronizar usuarios.                  |
-|     8 | Tablero y partida             | Representar Bomberman con autoridad del servidor.        |
-|     9 | Tests y producción            | Verificar y servir el frontend en Docker/Nginx.          |
+| Orden | Fase                          | Resultado esperado                                         |
+| ----: | ----------------------------- | ---------------------------------------------------------- |
+|     0 | Orientación                   | Saber qué archivos y herramientas existen.                 |
+|     1 | HTML, CSS y navegador         | Entender cómo aparece la aplicación en el navegador.       |
+|     2 | TypeScript, JSX y componentes | Crear componentes tipados y pasar Props.                   |
+|     3 | Estado y eventos              | Representar cambios de la interfaz correctamente.          |
+|     4 | Calidad y herramientas        | Instalar, comprobar y construir sin romper el proyecto.    |
+|     5 | Design system y layout shell  | Construir la base visual reutilizable sin navegación real. |
+|     6 | Arquitectura y Estado         | Separar componentes, funcionalidades, servicios y tipos.   |
+|     7 | HTTP y autenticación          | Consultar el backend y representar carga y errores.        |
+|     8 | WebSockets y lobby            | Recibir eventos y sincronizar usuarios.                    |
+|     9 | Tablero y partida             | Representar Bomberman con autoridad del servidor.          |
+|    10 | Tests y producción            | Verificar y servir el frontend en Docker/Nginx.            |
 
 ### Regla De Avance
 
@@ -46,7 +47,9 @@ Fundamentos web, Vite y flujo de arranque
   ↓
 React, TypeScript, JSX, Props y Estado
   ↓
-Formularios y arquitectura
+Design system, formularios y layout shell
+  ↓
+Arquitectura y Estado
   ↓
 HTTP, WebSockets y lobby
   ↓
@@ -61,53 +64,57 @@ Apéndice de instrucciones para futuras IA
 
 - [1. Objetivo](#objetivo)
 - [2. Ruta de aprendizaje](#ruta-de-aprendizaje)
-  - [Regla de avance](#regla-de-avance)
-  - [Orden físico del documento](#orden-físico-del-documento)
-  - [Desglose de las fases](#desglose-de-las-fases)
+    - [Regla de avance](#regla-de-avance)
+    - [Orden físico del documento](#orden-físico-del-documento)
+    - [Desglose de las fases](#desglose-de-las-fases)
 - **3. Estado y reglas del plan**
-  - [Estado actual](#estado-actual)
-  - [Estado actual del documento](#estado-actual-del-documento)
-  - [Cómo se mantiene este plan](#cómo-se-mantiene-este-plan)
-  - [Límites](#límites)
-  - [Decisiones de la conversación](#decisiones-de-la-conversación)
+    - [Estado actual](#estado-actual)
+    - [Estado actual del documento](#estado-actual-del-documento)
+    - [Relación con MAIN_PLAN.md](#relación-con-main_planmd)
+        - [Prioridad actual de implementación](#prioridad-actual-de-implementación)
+        - [FE-01 completada: TailwindCSS, PostCSS y Autoprefixer](#fe-01-completada-tailwindcss-postcss-y-autoprefixer)
+            - [Cómo se mantiene este plan](#cómo-se-mantiene-este-plan)
+            - [Límites](#límites)
+            - [Decisiones de la conversación](#decisiones-de-la-conversación)
 - **4. Preparación del proyecto**
-  - [Glosario básico](#glosario-básico)
-  - [Inventario de archivos](#inventario-de-archivos)
-  - [Clasificación de las herramientas](#clasificación-de-las-herramientas)
-  - [Utilidad de las herramientas para Bomberman](#utilidad-de-las-herramientas-para-bomberman)
-  - [ESLint](#eslint)
-  - [Instalación de dependencias con pnpm](#instalación-de-dependencias-con-pnpm)
-  - [Dependencias futuras](#dependencias-futuras)
+    - [Glosario básico](#glosario-básico)
+    - [Inventario de archivos](#inventario-de-archivos)
+    - [Clasificación de las herramientas](#clasificación-de-las-herramientas)
+    - [Utilidad de las herramientas para Bomberman](#utilidad-de-las-herramientas-para-bomberman)
+    - [ESLint](#eslint)
+    - [Instalación de dependencias con pnpm](#instalación-de-dependencias-con-pnpm)
+    - [Dependencias futuras](#dependencias-futuras)
+        - [Orden de instalación por Bloques](#orden-de-instalación-por-bloques)
 - **5. Fundamentos de web y Vite**
-  - [Vocabulario básico](#vocabulario-básico)
-  - [Diferencia entre React y Vite](#diferencia-entre-react-y-vite)
-  - [Flujo de arranque detallado](#flujo-de-arranque-detallado)
-  - [CSS y assets](#css-y-assets)
-  - [Docker y Nginx](#docker-y-nginx)
-  - [Proxy del desarrollo](#proxy-del-desarrollo)
+    - [Vocabulario básico](#vocabulario-básico)
+    - [Diferencia entre React y Vite](#diferencia-entre-react-y-vite)
+    - [Flujo de arranque detallado](#flujo-de-arranque-detallado)
+    - [CSS y assets](#css-y-assets)
+    - [Docker y Nginx](#docker-y-nginx)
+    - [Proxy del desarrollo](#proxy-del-desarrollo)
 - **6. React, TypeScript y JSX**
-  - [Conceptos fundamentales de React](#conceptos-fundamentales-de-react)
-  - [JSX en profundidad](#jsx-en-profundidad)
-  - [Recordatorio de sintaxis](#recordatorio-de-sintaxis-react-typescript-y-jsx)
-  - [Props y componentes en profundidad](#props-y-componentes-en-profundidad)
-  - [Estado en React en profundidad](#estado-en-react-en-profundidad)
-  - [Referencia desde C y C++](#referencia-desde-c-y-c)
-  - [Reglas prácticas de componentes](#reglas-prácticas-de-componentes)
-  - [Por qué crear un componente para algo pequeño](#por-qué-crear-un-componente-para-algo-pequeño)
+    - [Conceptos fundamentales de React](#conceptos-fundamentales-de-react)
+    - [JSX en profundidad](#jsx-en-profundidad)
+    - [Recordatorio de sintaxis](#recordatorio-de-sintaxis-react-typescript-y-jsx)
+    - [Props y componentes en profundidad](#props-y-componentes-en-profundidad)
+    - [Estado en React en profundidad](#estado-en-react-en-profundidad)
+    - [Referencia desde C y C++](#referencia-desde-c-y-c)
+    - [Reglas prácticas de componentes](#reglas-prácticas-de-componentes)
+    - [Por qué crear un componente para algo pequeño](#por-qué-crear-un-componente-para-algo-pequeño)
 - **7. Formularios y arquitectura**
-  - [Formularios controlados](#formularios-controlados)
-  - [Estado local y estado compartido](#estado-local-y-estado-compartido)
-  - [Arquitectura inicial recomendada](#arquitectura-inicial-recomendada)
+    - [Formularios controlados](#formularios-controlados)
+    - [Estado local y estado compartido](#estado-local-y-estado-compartido)
+    - [Arquitectura inicial recomendada](#arquitectura-inicial-recomendada)
 - **8. Comunicación con el backend**
-  - [Comunicación HTTP básica](#comunicación-http-básica)
-  - [HTTP y WebSocket](#http-y-websocket-no-son-lo-mismo)
+    - [Comunicación HTTP básica](#comunicación-http-básica)
+    - [HTTP y WebSocket](#http-y-websocket-no-son-lo-mismo)
 - **9. Prácticas**
-  - [Bloques de práctica](#bloques-de-práctica)
-  - [Comprobación de cada práctica](#comprobación-de-cada-práctica)
+    - [Bloques de práctica](#bloques-de-práctica)
+    - [Comprobación de cada práctica](#comprobación-de-cada-práctica)
 - **10. Verificación**
-  - [Verificaciones](#verificaciones)
+    - [Verificaciones](#verificaciones)
 - [Apéndice operativo](#instrucciones-para-futuras-ia)
-  - [Instrucciones para futuras IA](#instrucciones-para-futuras-ia)
+    - [Instrucciones para futuras IA](#instrucciones-para-futuras-ia)
 
 ## Glosario Básico
 
@@ -130,12 +137,31 @@ Estos acrónimos se explican aquí antes de utilizarlos en el resto del document
 
 ## Estado Actual
 
-- `src/App.tsx`, `src/App.css`, `src/index.css` y `src/assets/` todavía pertenecen principalmente a la demo inicial de Vite.
+- `src/App.tsx` ya monta `AppLayout` y `LoginForm`; la demo visual de Vite fue retirada.
+- `src/index.css` conserva el tema Tailwind y los estilos globales mínimos del proyecto.
+- `src/assets/` ya no contiene los assets del starter de Vite.
 - `src/main.tsx` es el punto de entrada de React.
 - `vite.config.ts` tiene proxy para `/api` y `/socket.io` hacia el backend.
 - Docker construye el frontend y Nginx sirve la aplicación compilada.
 - El frontend actual todavía no tiene conexión real con autenticación, partidas ni WebSockets.
 - El plan se mantendrá actualizado después de cada decisión o bloque de implementación.
+
+## Relación Con `MAIN_PLAN.md`
+
+`MAIN_PLAN.md` es la fuente de verdad para el tablero del equipo, las dependencias y los Bloques de desbloqueo. `FRONTEND_PLAN.md` es la ruta de estudio y ejecución guiada del frontend.
+
+### Orden De Bloqueo Aplicable Al Frontend
+
+| Orden | Bloque en `MAIN_PLAN.md`                     | Tareas frontend relacionadas                            | Qué se puede hacer                                                                                  |
+| ----: | -------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+|     0 | Bloque 0: base reproducible y bugs heredados | Prerrequisitos del proyecto                             | No iniciar una instalación si el entorno base no está reproducible.                                 |
+|     1 | Bloque 1: núcleo compartido                  | `FE-01` y dependencias compartidas                      | Instalar/configurar TailwindCSS, PostCSS y Autoprefixer.                                            |
+|     2 | Bloque 2: auth end-to-end y shell            | `AUTH-F-01`, `AUTH-F-02`, `AUTH-F-03`, `FE-02`, `FE-03` | Instalar Zustand junto al bloque de autenticación y construir design system/layout shell.           |
+|     3 | Bloque 3: vertical jugable mínima            | `GAME-F-01` y `GAME-F-02` en M13                        | Instalar y usar Pixi.js para el cliente del tablero, después de tener realtime y contrato de juego. |
+
+No se debe interpretar que todas las dependencias frontend se instalan juntas. El orden de ejecución es `FE-01` → `AUTH-F-01/02/03` → `FE-02`/`FE-03` → `GAME-F-01`.
+
+Si este documento y `MAIN_PLAN.md` discrepan sobre una dependencia o criterio de aceptación, se debe señalar la discrepancia antes de marcar la tarea como hecha. El tablero de `MAIN_PLAN.md` decide el bloqueo; este documento decide cómo se estudia y se practica.
 
 ## Cómo Se Mantiene Este Plan
 
@@ -147,7 +173,7 @@ Crear y actualizar este documento no consume una cantidad significativa de token
 
 ## Estado Actual Del Documento
 
-**Última actualización:** 2026-09-30.
+**Última actualización:** 2026-10-01.
 
 ### Lo Que Ya Está Explicado
 
@@ -159,58 +185,163 @@ Crear y actualizar este documento no consume una cantidad significativa de token
 - Instalación, eliminación y actualización de dependencias con pnpm.
 - Props, Estado, eventos, listas, `key`, formularios y renderizado condicional.
 - Uso de `&&`, ternarios y cuidado con el valor `0`.
-- Inmutabilidad, Estado derivado, Context, Zustand y elevación del Estado.
+- Inmutabilidad, Estado derivado, Zustand y elevación del Estado.
 - Comparaciones con C y C++.
 - Arquitectura futura por componentes, funcionalidades, servicios y tipos.
 - HTTP, estados de una petición y WebSocket.
+- TailwindCSS, PostCSS y Autoprefixer ya están instalados y configurados para FE-01.
+- Zustand y Pixi.js están decididos como próximas dependencias, pero todavía no están instalados.
+- FE-01 está implementada y validada localmente; FE-02, FEM y FE-03 todavía no están implementadas.
+- El orden de bloqueo se ha contrastado con `MAIN_PLAN.md`: FE-01 está en Bloque 1; AUTH-F-01/02/03, FE-02 y FE-03 en Bloque 2; Pixi/GAME-F-01 en Bloque 3.
 
 ### Situación Del Código
 
-- El frontend sigue siendo la demo inicial de Vite.
-- No se han implementado todavía componentes reales de Bomberman.
-- No se han instalado dependencias futuras.
+- El frontend conserva la base de Vite + React + TypeScript, con `AppLayout` y `LoginForm` como primera estructura propia.
+- Se retiró el contenido visual y los assets por defecto de React/Vite.
+- TailwindCSS `4.3.3`, `@tailwindcss/postcss`, PostCSS y Autoprefixer aparecen instalados en `frontend/package.json`.
+- `frontend/postcss.config.mjs` configura el plugin PostCSS de Tailwind y Autoprefixer.
+- `frontend/src/index.css` importa Tailwind y define el tema inicial de la arena.
+- Los componentes actuales ya utilizan clases utilitarias Tailwind.
+- Zustand y Pixi.js todavía no aparecen instalados en `frontend/package.json`.
 - No existe todavía conexión real con autenticación, lobby, API o WebSocket.
 - `wiki/` está ignorado por Git intencionadamente; el equipo copiará manualmente este archivo a su repositorio de wiki.
 
 ### Siguiente Paso Exacto
 
-El siguiente bloque debe ser práctico y pequeño:
+El siguiente paso desbloqueado por `MAIN_PLAN.md` es `FE-02`, dentro del Bloque 2, después de `AUTH-F-01/02/03`:
 
-1. Confirmar la demo actual con `pnpm dev`.
-2. Identificar visualmente las partes de `App.tsx` que pertenecen a Vite.
-3. Crear una primera separación conceptual en componentes.
-4. Implementar únicamente los componentes básicos de la pantalla inicial.
-5. Ejecutar `typecheck`, `lint` y `build`.
+1. Instalar las dependencias de `AUTH-F-01`, incluido Zustand.
+2. Confirmar la sesión compartida de `AUTH-F-03`.
+3. Crear los diez componentes de `FE-02` usando el tema Tailwind existente.
+4. Ejecutar `typecheck`, `lint` y `build`.
 
-No se debe saltar directamente a WebSockets o al motor del juego sin completar primero esta separación.
+Después se continuará con `FE-03`.
+
+Pixi.js queda pospuesto al Bloque 3, cuando `GAME-F-01` pueda inicializar el viewport con realtime disponible.
+
+No se implementará navegación real entre vistas en este bloque.
+
+## TODO Principal
+
+FE-01 no aparece aquí porque ya está completada y validada localmente.
+
+1. **AUTH-F-01 — Dependencias de autenticación frontend**
+    - Instalar Axios, Zustand, `react-router-dom` y `socket.io-client` según `MAIN_PLAN.md`.
+    - Validar que el build sigue funcionando.
+2. **AUTH-F-02 — Cliente HTTP**
+    - Crear el cliente común para base URL, cookies, errores e interceptores.
+3. **AUTH-F-03 — Estado de autenticación**
+    - Crear el store de sesión.
+    - Comprobar la sesión al iniciar la aplicación.
+4. **FE-02/FEM — Design system mínimo**
+    - Crear `Button`, `Input`, `Card`, `Modal`, `Toast`, `Badge`, `Spinner`, `Avatar`, `Tabs` y `Table`.
+5. **FE-03 — Layout shell**
+    - Crear `Navbar`, `Footer`, enlaces legales y contenedor responsive.
+    - Resolver antes de marcarla como terminada la discrepancia de navegación real indicada por `MAIN_PLAN.md`.
+6. **RT-F-01 — Store y ciclo de vida WebSocket**
+    - Conectar el cliente cuando exista el gateway autenticado.
+7. **GAME-F-01 — Viewport Pixi.js**
+    - Instalar Pixi.js e inicializar el viewport solo en el Bloque 3.
+
+### Criterio Para Marcar Una Tarea Como Hecha
+
+Una tarea del TODO desaparece de la lista pendiente cuando:
+
+- Su criterio de aceptación de `MAIN_PLAN.md` está cumplido.
+- El código está integrado en el frontend actual.
+- `pnpm run typecheck` pasa.
+- `pnpm run lint` pasa.
+- `pnpm run build` pasa.
+- La evidencia o explicación queda documentada cuando corresponda.
+
+## Prioridad Actual De Implementación
+
+Esta prioridad sigue el orden de bloqueo de `MAIN_PLAN.md`. Las dependencias se instalarán en la iteración correspondiente, no todas juntas.
+
+### FE-02: Design System Mínimo
+
+**Bloque:** 2. Depende de `FE-01` y del shell de autenticación definido por `AUTH-F-03`.
+
+**Objetivo:** crear componentes visuales reutilizables antes de construir pantallas grandes.
+
+**Componentes incluidos:**
+
+1. `Button`.
+2. `Input`.
+3. `Card`.
+4. `Modal`.
+5. `Toast`.
+6. `Badge`.
+7. `Spinner`.
+8. `Avatar`.
+9. `Tabs`.
+10. `Table`.
+
+**Criterio FEM: diez componentes reutilizables como módulo menor.**
+
+Cada componente deberá tener:
+
+- Props tipadas.
+- Estilos coherentes con el tema.
+- Variantes solo cuando exista una necesidad real.
+- Estado de interacción cuando corresponda.
+- Accesibilidad básica.
+- Un ejemplo de uso.
+- Una responsabilidad clara.
+
+No se añadirán más componentes al design system por ahora. Los diez anteriores son suficientes para iniciar el proyecto.
+
+### FE-03: Layout Shell
+
+**Bloque:** 2. Depende de `FE-02` y `AUTH-F-03`.
+
+**Objetivo:** crear la estructura visual común de la aplicación.
+
+**Incluye:**
+
+- `Navbar`.
+- `Footer`.
+- Enlaces legales.
+- Contenedor responsive.
+- Espacios y anchos máximos coherentes.
+- Zonas preparadas para contenido futuro.
+
+**Relaciones:** `FEMFE-02` y `AUTH-F-03`.
+
+**Límite de estudio actual:** no se instalará ni configurará un sistema completo de rutas antes de estudiar la navegación.
+
+**Discrepancia pendiente:** `MAIN_PLAN.md` describe el criterio de FE-03 como “navegación real en todas las vistas”, mientras que la decisión actual de este plan pospone la navegación real. Antes de marcar FE-03 como `Done`, el equipo debe reconciliar ambos criterios. El layout shell puede prepararse sin declarar la tarea terminada.
+
+### Dependencias De Esta Prioridad
+
+| Dependencia  | Tipo                              | Uso previsto                                           | Estado             |
+| ------------ | --------------------------------- | ------------------------------------------------------ | ------------------ |
+| TailwindCSS  | Herramienta/framework de estilos  | Clases utilitarias y tema visual.                      | Instalado FE-01.   |
+| PostCSS      | Herramienta de transformación CSS | Integrar el pipeline de estilos.                       | Configurado FE-01. |
+| Autoprefixer | Plugin de PostCSS                 | Añadir prefijos CSS cuando sean necesarios.            | Configurado FE-01. |
+| Zustand      | Biblioteca de gestión de Estado   | Estado compartido cuando los componentes lo necesiten. | Por instalar.      |
+| Pixi.js      | Biblioteca de renderizado 2D      | Tablero y elementos visuales del juego.                | Por instalar.      |
+
+Zustand se instalará en el Bloque 2 mediante `AUTH-F-01`, junto con las dependencias de sesión que define `MAIN_PLAN.md`. Pixi.js se instalará en el Bloque 3, al iniciar `GAME-F-01`. No se utilizará código de Pixi antes de ese punto.
 
 ## Inventario De Archivos
 
-| Archivo o carpeta               | Para qué sirve                                         |                    ¿Por defecto? |                                   ¿Se puede borrar? |
-| ------------------------------- | ------------------------------------------------------ | -------------------------------: | --------------------------------------------------: |
-| `frontend/package.json`         | Nombre, scripts y dependencias del frontend.           |  Sí, generado/adaptado por Vite. |                  No, salvo reconstruir el proyecto. |
-| `frontend/pnpm-lock.yaml`       | Guarda las versiones exactas instaladas.               |               Generado por pnpm. |                   No manualmente; debe conservarse. |
-| `frontend/index.html`           | Documento HTML base y elemento `#root`.                |           Sí, plantilla de Vite. |                                No. Se puede editar. |
-| `frontend/vite.config.ts`       | Configura Vite, React, puerto, proxy HTTP y WebSocket. |        Sí, adaptado al proyecto. |                            No mientras usemos Vite. |
-| `frontend/tsconfig.json`        | Une las configuraciones de TypeScript.                 |                              Sí. |                                     No recomendado. |
-| `frontend/tsconfig.app.json`    | TypeScript para `src`, JSX y DOM.                      |                    Sí, adaptado. |                          No; participa en el build. |
-| `frontend/tsconfig.node.json`   | TypeScript para `vite.config.ts` y Node.js.            |                              Sí. |                No mientras exista `vite.config.ts`. |
-| `frontend/eslint.config.js`     | Reglas de calidad, TypeScript y React Hooks.           |                    Sí, adaptado. |                                     No recomendado. |
-| `frontend/src/main.tsx`         | Monta React dentro de `#root`.                         |                              Sí. |           No, salvo crear otra entrada equivalente. |
-| `frontend/src/App.tsx`          | Componente raíz y demo actual.                         |                Sí, demo de Vite. |                   Sí, sustituyéndolo correctamente. |
-| `frontend/src/index.css`        | Estilos globales actuales.                             |                Sí, demo de Vite. |                   Sí, si se elimina su importación. |
-| `frontend/src/App.css`          | Estilos específicos de `App.tsx`.                      |                Sí, demo de Vite. |                      Sí, cuando deje de importarse. |
-| `frontend/src/assets/hero.png`  | Imagen utilizada por la demo.                          |                              Sí. |                    Sí, después de quitar su import. |
-| `frontend/src/assets/react.svg` | Logo de React de la demo.                              |                              Sí. |                    Sí, después de quitar su import. |
-| `frontend/src/assets/vite.svg`  | Logo de Vite de la demo.                               |                              Sí. |                    Sí, después de quitar su import. |
-| `frontend/public/favicon.svg`   | Favicon referenciado desde `index.html`.               |                    Sí, adaptado. |                Sí, después de quitar la referencia. |
-| `frontend/public/icons.svg`     | Sprite de iconos usado por la demo.                    |                              Sí. |              Sí, después de quitar sus referencias. |
-| `frontend/Dockerfile`           | Construye la SPA y la sirve con Nginx.                 | No exactamente; es del proyecto. |                          No mientras usemos Docker. |
-| `frontend/nginx.conf`           | Sirve `dist` y permite rutas SPA.                      |             No; es del proyecto. |                           No mientras usemos Nginx. |
-| `frontend/README.md`            | Documentación heredada de Vite.                        |                              Sí. |                   Sí, aunque conviene reemplazarlo. |
-| `frontend/.gitignore`           | Archivos que Git debe ignorar.                         |                              Sí. |                                     No recomendado. |
-| `frontend/.dockerignore`        | Archivos que Docker no debe copiar.                    |                        Adaptado. |                                     No recomendado. |
-| `frontend/node_modules/`        | Dependencias instaladas localmente.                    |                        Generada. | Sí; se regenera con `pnpm install`. No se versiona. |
+| Archivo o carpeta             | Para qué sirve                                         |                    ¿Por defecto? |                                   ¿Se puede borrar? |
+| ----------------------------- | ------------------------------------------------------ | -------------------------------: | --------------------------------------------------: |
+| `frontend/package.json`       | Nombre, scripts y dependencias del frontend.           |  Sí, generado/adaptado por Vite. |                  No, salvo reconstruir el proyecto. |
+| `frontend/pnpm-lock.yaml`     | Guarda las versiones exactas instaladas.               |               Generado por pnpm. |                   No manualmente; debe conservarse. |
+| `frontend/index.html`         | Documento HTML base y elemento `#root`.                |           Sí, plantilla de Vite. |                                No. Se puede editar. |
+| `frontend/vite.config.ts`     | Configura Vite, React, puerto, proxy HTTP y WebSocket. |        Sí, adaptado al proyecto. |                            No mientras usemos Vite. |
+| `frontend/tsconfig.json`      | Une las configuraciones de TypeScript.                 |                              Sí. |                                     No recomendado. |
+| `frontend/tsconfig.app.json`  | TypeScript para `src`, JSX y DOM.                      |                    Sí, adaptado. |                          No; participa en el build. |
+| `frontend/tsconfig.node.json` | TypeScript para `vite.config.ts` y Node.js.            |                              Sí. |                No mientras exista `vite.config.ts`. |
+| `frontend/eslint.config.js`   | Reglas de calidad, TypeScript y React Hooks.           |                    Sí, adaptado. |                                     No recomendado. |
+| `frontend/Dockerfile`         | Construye la SPA y la sirve con Nginx.                 | No exactamente; es del proyecto. |                          No mientras usemos Docker. |
+| `frontend/nginx.conf`         | Sirve `dist` y permite rutas SPA.                      |             No; es del proyecto. |                           No mientras usemos Nginx. |
+| `frontend/README.md`          | Documentación heredada de Vite.                        |                              Sí. |                   Sí, aunque conviene reemplazarlo. |
+| `frontend/.gitignore`         | Archivos que Git debe ignorar.                         |                              Sí. |                                     No recomendado. |
+| `frontend/.dockerignore`      | Archivos que Docker no debe copiar.                    |                        Adaptado. |                                     No recomendado. |
+| `frontend/node_modules/`      | Dependencias instaladas localmente.                    |                        Generada. | Sí; se regenera con `pnpm install`. No se versiona. |
 
 ## Clasificación De Las Herramientas
 
@@ -235,29 +366,29 @@ No se debe saltar directamente a WebSockets o al motor del juego sin completar p
 
 `frontend/package.json` es la fuente de verdad sobre lo instalado. Actualmente contiene React, React DOM, Vite, TypeScript y ESLint, además de sus plugins y tipos.
 
-`wiki/SET-UP.md` también menciona TailwindCSS, Pixi.js o Phaser, y Zustand o React Context. Esas son decisiones o alternativas documentadas, pero todavía no son dependencias instaladas del frontend.
+`wiki/SET-UP.md` documenta TailwindCSS, Pixi.js y Zustand. Son decisiones aprobadas para fases concretas, pero todavía no son dependencias instaladas del frontend.
 
 No se debe decir que una biblioteca forma parte del stack instalado hasta que aparezca en `package.json` y en `pnpm-lock.yaml`.
 
 ### Categorías
 
-| Categoría                 | Ejemplos                      | Significado                                 |
-| ------------------------- | ----------------------------- | ------------------------------------------- |
-| Lenguaje                  | TypeScript                    | Sintaxis con la que escribimos el código.   |
-| Entorno                   | Node.js                       | Ejecuta herramientas fuera del navegador.   |
-| Gestor                    | pnpm                          | Instala y mantiene paquetes.                |
-| Biblioteca principal      | React                         | Construye la interfaz mediante componentes. |
-| Biblioteca auxiliar       | React DOM                     | Conecta React con el DOM del navegador.     |
-| Herramienta de desarrollo | Vite                          | Sirve, transforma y compila el proyecto.    |
-| Plugin                    | `@vitejs/plugin-react`        | Añade soporte de React a Vite.              |
-| Plugin auxiliar           | `eslint-plugin-react-hooks`   | Añade reglas de Hooks a ESLint.             |
-| Tipos                     | `@types/react`, `@types/node` | Ayudan a TypeScript durante el desarrollo.  |
-| Calidad                   | ESLint                        | Detecta errores y malas prácticas.          |
-| Gestión de estado         | Zustand o React Context       | Comparte datos entre componentes.           |
-| Navegación                | `react-router-dom`            | Gestiona rutas de la aplicación.            |
-| Motor 2D                  | Phaser o Pixi.js              | Renderiza el tablero y elementos del juego. |
-| Tests                     | Vitest y Testing Library      | Comprueban lógica e interfaz.               |
-| Infraestructura           | Docker y Nginx                | Construyen y sirven la aplicación.          |
+| Categoría                 | Ejemplos                      | Significado                                         |
+| ------------------------- | ----------------------------- | --------------------------------------------------- |
+| Lenguaje                  | TypeScript                    | Sintaxis con la que escribimos el código.           |
+| Entorno                   | Node.js                       | Ejecuta herramientas fuera del navegador.           |
+| Gestor                    | pnpm                          | Instala y mantiene paquetes.                        |
+| Biblioteca principal      | React                         | Construye la interfaz mediante componentes.         |
+| Biblioteca auxiliar       | React DOM                     | Conecta React con el DOM del navegador.             |
+| Herramienta de desarrollo | Vite                          | Sirve, transforma y compila el proyecto.            |
+| Plugin                    | `@vitejs/plugin-react`        | Añade soporte de React a Vite.                      |
+| Plugin auxiliar           | `eslint-plugin-react-hooks`   | Añade reglas de Hooks a ESLint.                     |
+| Tipos                     | `@types/react`, `@types/node` | Ayudan a TypeScript durante el desarrollo.          |
+| Calidad                   | ESLint                        | Detecta errores y malas prácticas.                  |
+| Gestión de estado         | Zustand                       | Comparte datos entre funcionalidades y componentes. |
+| Navegación                | `react-router-dom`            | Gestiona rutas de la aplicación.                    |
+| Motor 2D                  | Pixi.js                       | Renderiza el tablero y elementos del juego.         |
+| Tests                     | Vitest y Testing Library      | Comprueban lógica e interfaz.                       |
+| Infraestructura           | Docker y Nginx                | Construyen y sirven la aplicación.                  |
 
 Una biblioteca auxiliar no es necesariamente una biblioteca de React. Por ejemplo, `@vitejs/plugin-react` es un plugin de Vite y `eslint-plugin-react-hooks` es un plugin de ESLint.
 
@@ -265,22 +396,91 @@ Una biblioteca auxiliar no es necesariamente una biblioteca de React. Por ejempl
 
 La utilidad de una herramienta no se mide solo por que esté de moda. La decisión debe responder a un problema concreto del proyecto.
 
-| Herramienta       | Qué problema resuelve en Bomberman                                                         | Qué ocurriría sin ella o usando otra opción                                                                                                                                       |
-| ----------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| React             | Divide la interfaz en lobby, jugadores, chat, HUD y tablero.                               | Con JavaScript DOM manual habría más código repetido y más riesgo de desincronizar la pantalla. Vue sería una alternativa válida, pero cambiaría la forma de trabajar del equipo. |
-| TypeScript        | Define tipos para jugadores, bombas, casillas, eventos y respuestas del backend.           | Los errores de forma aparecerían más tarde, durante la partida o en el navegador. JavaScript sería posible, pero exigiría más disciplina manual.                                  |
-| Vite              | Arranca rápido, ofrece HMR, transforma JSX y crea el build.                                | Webpack u otra herramienta también funcionarían, pero añadirían configuración y más tiempo de arranque.                                                                           |
-| pnpm              | Instala versiones reproducibles y separa dependencias de ejecución y desarrollo.           | npm funcionaría, pero cambiaría el gestor del equipo; instalar manualmente sería inconsistente y no reproducible.                                                                 |
-| ESLint            | Detecta Hooks mal usados, variables olvidadas e imports inútiles antes de probar el juego. | Los errores de calidad llegarían a la revisión o aparecerían como fallos sutiles en partida.                                                                                      |
-| React DOM         | Traduce el árbol React al DOM real del navegador.                                          | React no tendría dónde montar la interfaz web.                                                                                                                                    |
-| Socket.IO Client  | Mantiene la comunicación de la partida con el gateway WebSocket de NestJS.                 | `WebSocket` nativo sería posible, pero tendríamos que resolver manualmente reconexión, eventos y salas.                                                                           |
-| Zustand o Context | Comparte usuario, lobby, chat y estado común sin pasar props por demasiados niveles.       | Las props seguirían funcionando, pero aparecería prop drilling: pasar datos por componentes que no los utilizan.                                                                  |
-| Phaser o Pixi.js  | Ayuda a dibujar y actualizar el tablero 2D.                                                | Canvas o DOM manuales serían posibles, pero habría que construir más infraestructura de renderizado.                                                                              |
-| Vitest            | Prueba reglas y funciones sin abrir una partida completa.                                  | Los errores se detectarían principalmente jugando manualmente o mediante pruebas más lentas.                                                                                      |
-| Docker            | Ejecuta el mismo entorno en los ordenadores del equipo y en evaluación.                    | Cada máquina podría tener versiones distintas de Node o pnpm.                                                                                                                     |
-| Nginx             | Sirve el build final y redirige correctamente las rutas de la SPA.                         | Otro servidor web podría hacerlo, pero habría que mantener otra configuración.                                                                                                    |
+| Herramienta                   | Categoría                         | Utilidad concreta para Bomberman                                          |
+| ----------------------------- | --------------------------------- | ------------------------------------------------------------------------- |
+| TypeScript                    | Lenguaje                          | Define jugadores, bombas, casillas, eventos y respuestas del backend.     |
+| Node.js                       | Entorno de ejecución              | Ejecuta Vite, TypeScript, ESLint y los comandos del proyecto.             |
+| pnpm                          | Gestor de paquetes                | Instala versiones reproducibles y separa ejecución de desarrollo.         |
+| React                         | Biblioteca de interfaz            | Divide lobby, jugadores, chat, HUD y pantallas en componentes.            |
+| React DOM                     | Biblioteca auxiliar de React      | Monta el árbol React dentro del DOM del navegador.                        |
+| Vite                          | Herramienta de desarrollo y build | Ofrece servidor rápido, HMR, proxy y build de producción.                 |
+| `@vitejs/plugin-react`        | Plugin de Vite                    | Permite que Vite transforme React y JSX.                                  |
+| ESLint                        | Herramienta de calidad            | Detecta Hooks incorrectos, variables sin usar e imports inútiles.         |
+| `typescript-eslint`           | Plugin de ESLint                  | Permite que ESLint entienda TypeScript.                                   |
+| `eslint-plugin-react-hooks`   | Plugin de ESLint                  | Comprueba las reglas de `useState` y otros Hooks.                         |
+| `eslint-plugin-react-refresh` | Plugin de ESLint                  | Protege la compatibilidad con la recarga rápida de React.                 |
+| `@types/*`                    | Paquetes de tipos                 | Da a TypeScript información sobre React, Node y otras bibliotecas.        |
+| TailwindCSS                   | Herramienta de estilos            | Construye el tema visual, HUD, lobby y componentes FE-02.                 |
+| PostCSS                       | Herramienta CSS                   | Procesa y transforma el CSS del pipeline de Tailwind.                     |
+| Autoprefixer                  | Plugin de PostCSS                 | Añade prefijos CSS para compatibilidad entre navegadores.                 |
+| Axios                         | Biblioteca cliente HTTP           | Centraliza peticiones, cookies, errores e interceptores de autenticación. |
+| `react-router-dom`            | Biblioteca de navegación          | Organiza login, lobby, perfil y partida cuando llegue la navegación.      |
+| Zustand                       | Biblioteca de Estado              | Comparte sesión, lobby, chat y Estado común sin prop drilling.            |
+| `socket.io-client`            | Biblioteca cliente WebSocket      | Conecta el navegador con el gateway de tiempo real y la reconexión.       |
+| Pixi.js                       | Biblioteca de renderizado 2D      | Renderiza tablero, jugadores, bombas y explosiones.                       |
+| Vitest                        | Ejecutor de tests                 | Prueba reglas y funciones sin abrir una partida completa.                 |
+| Testing Library               | Biblioteca de tests de interfaz   | Prueba componentes como los usaría una persona.                           |
+| i18next                       | Biblioteca de traducciones        | Mantiene textos en español, inglés y francés si se activa el bonus.       |
+| Zod                           | Biblioteca de validación          | Valida respuestas o datos externos antes de usarlos en la interfaz.       |
+| Prettier                      | Herramienta de formato            | Mantiene un formato uniforme en el equipo.                                |
+| Docker                        | Infraestructura                   | Reproduce Node, pnpm y el build en todos los ordenadores.                 |
+| Nginx                         | Servidor web                      | Sirve `dist` y redirige rutas SPA en producción.                          |
 
 La herramienta no sustituye al conocimiento del problema. React no decide las reglas de las bombas, TypeScript no valida por sí solo lo que envía un usuario y Socket.IO no convierte automáticamente el cliente en un juego sincronizado.
+
+### Qué Ocurriría Sin Estas Herramientas
+
+#### Lenguaje, entorno y gestor
+
+Sin TypeScript los datos de jugadores, bombas y eventos podrían tener formas incorrectas sin detectarse hasta la ejecución. JavaScript seguiría siendo válido, pero exigiría más comprobaciones manuales.
+
+Sin Node.js cada persona tendría que mantener versiones compatibles de las herramientas por separado. Docker ayuda a reproducir el entorno, pero Node sigue siendo necesario durante el desarrollo local y la construcción.
+
+Sin pnpm podríamos usar npm, pero cambiaría el flujo documentado del equipo. Instalar paquetes manualmente haría imposible garantizar las mismas versiones.
+
+#### Interfaz y build
+
+Sin React tendríamos que manipular el DOM manualmente. Con un tablero, lobby, HUD y chat crecería el código repetido y sería más fácil dejar la interfaz en un estado incoherente.
+
+Sin React DOM React no tendría el adaptador que monta sus componentes dentro de la página web.
+
+Sin Vite podríamos usar Webpack u otra herramienta, pero tendríamos que mantener más configuración para transformar TypeScript, JSX, CSS, assets, proxy y build.
+
+Los plugins de Vite y ESLint son auxiliares: no son la aplicación, pero conectan las herramientas principales con React, TypeScript, Hooks y HMR.
+
+#### Calidad y tipos
+
+Sin ESLint los errores pequeños llegarían a revisión o aparecerían como comportamientos sutiles durante una partida.
+
+Sin `typescript-eslint`, ESLint no comprendería correctamente los archivos TypeScript. Sin `eslint-plugin-react-hooks`, podríamos usar Hooks en lugares incorrectos.
+
+Sin `@types/*` la aplicación podría ejecutarse, pero el editor perdería autocompletado y muchas comprobaciones útiles.
+
+#### Estilos y design system
+
+Sin TailwindCSS mantendríamos más reglas CSS manuales para la paleta, estados, responsive y componentes FE-02. Se podría hacer, pero habría más duplicación.
+
+Sin PostCSS y Autoprefixer, la integración y compatibilidad del pipeline CSS requerirían configuración adicional o trabajo manual.
+
+#### Comunicación, Estado y navegación
+
+Sin Axios `fetch` seguiría funcionando, pero repetiríamos la configuración de cookies, errores, base URL e interceptores en distintos lugares.
+
+Sin Zustand podríamos pasar todo mediante Props, pero sesión, lobby y chat acabarían atravesando componentes que no usan esos datos. Zustand no reemplaza `useState`; organiza Estado compartido.
+
+Sin `socket.io-client` usaríamos WebSocket nativo y tendríamos que construir reconexión, eventos, errores y contratos a mano.
+
+`react-router-dom` se reservará para cuando exista navegación real. No instalarlo ahora evita añadir rutas antes de que el equipo haya estudiado el shell y sus dependencias.
+
+#### Juego, tests y operación
+
+Sin Pixi.js podríamos usar DOM o Canvas manual, pero tendríamos que crear más infraestructura para sprites, escenas, escalado y renderizado eficiente. Pixi.js se utilizará únicamente en el Bloque 3.
+
+Sin Vitest y Testing Library dependeríamos más de pruebas manuales y podríamos romper componentes sin detectarlo.
+
+Sin i18next los textos de varios idiomas quedarían dispersos. Sin Zod una respuesta externa inesperada podría romper la interfaz. Prettier no cambia el comportamiento, pero reduce ruido en revisiones.
+
+Sin Docker y Nginx el despliegue seguiría siendo posible, pero habría más diferencias entre máquinas y habría que resolver de otra manera el servido de `dist` y las rutas SPA.
 
 ## ESLint
 
@@ -434,23 +634,35 @@ No se debe editar manualmente `pnpm-lock.yaml`. Los comandos de pnpm lo mantiene
 
 ## Dependencias Futuras
 
-No se instalarán hasta que exista una necesidad explicada.
+Esta tabla reúne dependencias ya resueltas y futuras. Las futuras se utilizarán solo cuando se cumpla la condición indicada y respetando los Bloques de `MAIN_PLAN.md`.
 
-| Biblioteca         | Categoría                       | Cuándo usarla                                                      |
-| ------------------ | ------------------------------- | ------------------------------------------------------------------ |
-| `socket.io-client` | Cliente WebSocket               | Cuando conectemos React con el gateway de NestJS.                  |
-| `react-router-dom` | Biblioteca de navegación        | Cuando tengamos login, lobby, perfil y juego como rutas.           |
-| Zustand            | Gestor de estado                | Cuando usuario, lobby, chat y partida necesiten estado compartido. |
-| React Context      | Funcionalidad incluida en React | Para estado compartido sencillo, sin instalar otra biblioteca.     |
-| Phaser             | Framework de juegos 2D          | Si queremos escenas, sprites, teclado y ciclo de juego integrado.  |
-| Pixi.js            | Motor de renderizado 2D         | Si queremos controlar directamente el renderizado del tablero.     |
-| Vitest             | Ejecutor de tests               | Para probar lógica y componentes.                                  |
-| Testing Library    | Biblioteca auxiliar de tests    | Para probar la interfaz como un usuario.                           |
-| i18next            | Biblioteca de traducciones      | Si implementamos el bonus de varios idiomas.                       |
-| Zod                | Biblioteca de validación        | Para validar datos recibidos del backend en el cliente.            |
-| Prettier           | Formateador                     | Si el equipo decide automatizar el formato.                        |
+| Biblioteca         | Categoría                    | Cuándo se usará                                                                                 | Estado      |
+| ------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------- | ----------- |
+| TailwindCSS        | Estilos utilitarios          | FE-01: definir clases utilitarias, tema y paleta.                                               | Instalado   |
+| PostCSS            | Herramienta CSS              | FE-01: procesar el pipeline de TailwindCSS.                                                     | Configurado |
+| Autoprefixer       | Plugin de PostCSS            | FE-01: añadir compatibilidad CSS después de verificar la versión.                               | Configurado |
+| Axios              | Cliente HTTP                 | AUTH-F-01: centralizar cookies, base URL, errores e interceptores.                              | Futuro      |
+| Zustand            | Gestor de Estado             | AUTH-F-01/AUTH-F-03: sesión y Estado compartido posterior.                                      | Futuro      |
+| `socket.io-client` | Cliente WebSocket            | AUTH-F-01/RT-F-01: conectar cuando el gateway autenticado pueda recibir conexiones.             | Futuro      |
+| `react-router-dom` | Navegación                   | Cuando se desbloqueen las rutas reales de login, lobby, perfil y juego.                         | Futuro      |
+| Pixi.js            | Renderizado 2D               | GAME-F-01: cuando realtime y el contrato de juego estén disponibles.                            | Futuro      |
+| Vitest             | Tests                        | Cuando exista lógica o componentes suficientes para probar sin depender del navegador completo. | Futuro      |
+| Testing Library    | Tests de interfaz            | Junto a Vitest, cuando existan componentes del design system y formularios.                     | Futuro      |
+| i18next            | Traducciones                 | Solo si el equipo activa el bonus de multi-idioma `FE-06`.                                      | Futuro      |
+| Zod                | Validación de datos externos | Cuando los contratos HTTP/WS necesiten validación adicional en el cliente.                      | Futuro      |
+| Prettier           | Formateo                     | Solo si el equipo decide incorporarlo al flujo de calidad.                                      | Futuro      |
 
-No se instalarán Phaser y Pixi.js sin decidir cuál será el motor principal. Tampoco se añadirán Zustand y React Context simultáneamente sin una razón concreta.
+### Orden De Instalación Por Bloques
+
+| Bloque | Tareas de `MAIN_PLAN.md`                                | Instalaciones o configuración permitida                                            | No hacer todavía                                                 |
+| -----: | ------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+|      0 | `INF-*`, `SHR-01`, `SHR-03`, `SHR-04` y deuda urgente   | Verificar entorno, estructura y contratos base.                                    | No instalar dependencias frontend de producto.                   |
+|      1 | `FE-01`, `SHR-02`, `SHR-05`                             | Validar TailwindCSS, PostCSS y Autoprefixer ya configurados.                       | No Zustand, router ni Pixi.js.                                   |
+|      2 | `AUTH-F-01`, `AUTH-F-02`, `AUTH-F-03`, `FE-02`, `FE-03` | Axios, Zustand, Socket.IO Client y design system/layout shell según dependencias.  | No inicializar Pixi ni tablero.                                  |
+|      3 | `RT-F-*`, `GAME-F-01`, `GAME-F-02`                      | Pixi.js y viewport del juego cuando exista contrato y realtime.                    | No añadir funcionalidades de bonus antes de la vertical jugable. |
+|     4+ | `FE-04` en adelante y bloques posteriores               | Router, tests, i18n, Zod o Prettier solo si la tarea correspondiente está abierta. | No instalar por anticipación.                                    |
+
+Zustand y Pixi.js son las decisiones actuales del proyecto para Estado compartido y renderizado 2D.
 
 Las variables `VITE_*` se incorporan al código que llega al navegador. Por tanto, pueden contener URLs públicas, pero nunca contraseñas, tokens privados ni secretos.
 
@@ -487,7 +699,7 @@ Se estudia:
 - DOM y montaje en `#root`.
 - Assets de `src` y `public`.
 
-**Práctica:** identificar qué estilos son globales y qué elementos de la demo pertenecen a `App.css`.
+**Práctica:** identificar qué estilos globales pertenecen a `index.css` y qué clases utilitarias vienen de TailwindCSS.
 
 **Avance permitido cuando:** se entiende que React no reemplaza el navegador, sino que modifica la interfaz dentro del DOM.
 
@@ -543,7 +755,77 @@ Se estudia:
 
 **Avance permitido cuando:** se sabe qué comando usar y qué archivo debe cambiar al añadir una dependencia.
 
-### Fase 5: Arquitectura De La Aplicación
+### Fase 5: Design System, Tailwind Y Layout Shell
+
+**Objetivo:** construir una base visual reutilizable antes de crear pantallas completas.
+
+Se estudia y se implementa:
+
+- TailwindCSS.
+- PostCSS y Autoprefixer.
+- Tema y paleta visual.
+- Clases utilitarias.
+- `Button`, `Input`, `Card`, `Modal`, `Toast`, `Badge`, `Spinner`, `Avatar`, `Tabs` y `Table`.
+- `Navbar`, `Footer` y contenedor responsive.
+
+**Práctica de la fase:** construir una página de prueba sin navegación real que utilice los diez componentes y el layout shell.
+
+**Avance permitido cuando:** se cumplen los criterios de la sección de prioridad y `typecheck`, `lint` y `build` pasan.
+
+### FE-01 Completada: TailwindCSS, PostCSS Y Autoprefixer
+
+FE-01 está completada localmente. No es una tarea pendiente del TODO principal.
+
+#### Qué Se Instaló
+
+- `tailwindcss@4.3.3`: genera clases utilitarias y procesa el tema visual.
+- `@tailwindcss/postcss@4.3.3`: conecta Tailwind v4 con PostCSS.
+- `postcss@8.5.28`: ejecuta una cadena de transformaciones sobre el CSS.
+- `autoprefixer@10.6.1`: añade prefijos CSS cuando son necesarios para los navegadores configurados.
+
+#### Por Qué Es Útil PostCSS
+
+PostCSS es un procesador de CSS basado en plugins. No es un framework visual ni sustituye a Tailwind. Es la cadena que recibe el CSS escrito por el equipo y ejecuta transformaciones antes de entregarlo al navegador.
+
+En este proyecto permite que el CSS pase por el plugin oficial de Tailwind:
+
+```text
+index.css
+	↓
+PostCSS
+	↓
+@tailwindcss/postcss
+	↓
+CSS final con utilidades y tema
+```
+
+Sin PostCSS tendríamos que configurar otra integración para que `@import "tailwindcss"`, las clases utilitarias y `@theme` se transformasen durante el build.
+
+#### Por Qué Es Útil Autoprefixer
+
+Autoprefixer analiza el CSS final y añade prefijos de compatibilidad cuando la configuración de navegadores los necesita. Por ejemplo, puede transformar algunas propiedades modernas en variantes compatibles con navegadores concretos.
+
+No hace que una propiedad desconocida funcione mágicamente ni reemplaza las pruebas en navegador. Su utilidad es reducir trabajo manual y mantener una salida CSS más compatible.
+
+Aunque los navegadores modernos necesitan menos prefijos que antes, se mantiene explícito porque forma parte del pipeline solicitado para FE-01 y también protege el CSS propio que añadiremos al design system.
+
+#### Por Qué Es Útil TailwindCSS
+
+TailwindCSS ofrece clases utilitarias para construir rápidamente:
+
+- Layout responsive.
+- Espaciado.
+- Tipografía.
+- Colores.
+- Bordes y radios.
+- Estados como `hover`, `focus` y `disabled`.
+- Componentes visuales consistentes.
+
+En Bomberman esto permite crear el HUD, lobby, formularios, tarjetas de jugadores y feedback de conexión usando una escala común en vez de inventar valores distintos en cada componente.
+
+TailwindCSS no crea componentes React, no decide la arquitectura y no implementa el juego. Solo genera estilos a partir de las clases utilizadas.
+
+### Fase 6: Arquitectura De La Aplicación
 
 **Objetivo:** dividir la aplicación sin crear complejidad innecesaria.
 
@@ -553,13 +835,13 @@ Se estudia:
 - Carpetas `components`, `features`, `services` y `types`.
 - Estado local frente a estado compartido.
 - Elevación del Estado.
-- Context y Zustand.
+- Zustand.
 
 **Práctica:** separar una vista de lobby en encabezado, lista de jugadores, estado de partida y chat.
 
 **Avance permitido cuando:** cada componente tiene una responsabilidad clara y no hay Estado duplicado sin necesidad.
 
-### Fase 6: HTTP Y Autenticación
+### Fase 7: HTTP Y Autenticación
 
 **Objetivo:** conectar la interfaz con operaciones normales del backend.
 
@@ -576,7 +858,7 @@ Se estudia:
 
 **Avance permitido cuando:** una pantalla puede consultar datos sin mezclar la petición directamente con toda la interfaz.
 
-### Fase 7: WebSockets Y Lobby
+### Fase 8: WebSockets Y Lobby
 
 **Objetivo:** recibir eventos sin consultar continuamente mediante HTTP.
 
@@ -593,7 +875,7 @@ Se estudia:
 
 **Avance permitido cuando:** se entiende qué datos son HTTP y cuáles son eventos en tiempo real.
 
-### Fase 8: Tablero Y Partida
+### Fase 9: Tablero Y Partida
 
 **Objetivo:** representar el estado de Bomberman.
 
@@ -611,7 +893,7 @@ Se estudia:
 
 **Avance permitido cuando:** el cliente representa el estado del servidor y no inventa colisiones o resultados.
 
-### Fase 9: Tests Y Producción
+### Fase 10: Tests Y Producción
 
 **Objetivo:** comprobar el frontend y preparar el despliegue.
 
@@ -634,15 +916,16 @@ Se estudia:
 | Fase                             | Estado                | Próxima acción                                                |
 | -------------------------------- | --------------------- | ------------------------------------------------------------- |
 | 0. Orientación                   | Explicada             | Comprobar la demo actual con el servidor de desarrollo.       |
-| 1. HTML, CSS y navegador         | Explicada en teoría   | Relacionar la demo con `index.html`, `index.css` y `App.css`. |
+| 1. HTML, CSS y navegador         | Explicada en teoría   | Relacionar `index.html`, `index.css`, Tailwind y el DOM.     |
 | 2. TypeScript, JSX y componentes | Explicada en teoría   | Practicar la división de `App.tsx`.                           |
 | 3. Estado y eventos              | Explicada en teoría   | Practicar Props, `useState`, eventos y condiciones.           |
 | 4. Calidad y herramientas        | Explicada en teoría   | Ejecutar los scripts después de un cambio pequeño.            |
-| 5. Arquitectura                  | Explicada en teoría   | Proponer y revisar la primera estructura de componentes.      |
-| 6. HTTP y autenticación          | Pendiente de práctica | Explicar `fetch` y consultar `/api/health`.                   |
-| 7. WebSockets y lobby            | Pendiente             | Conectar el cliente cuando exista el gateway del backend.     |
-| 8. Tablero y partida             | Pendiente             | Elegir renderizado DOM, Canvas, Phaser o Pixi.js.             |
-| 9. Tests y producción            | Pendiente             | Probar la aplicación final y su contenedor.                   |
+| 5. Design system y layout shell  | FE-01 completada      | Bloque 2: AUTH-F-01/02/03 y después FE-02/FE-03.              |
+| 6. Arquitectura                  | Explicada en teoría   | Bloque 2: AUTH-F-01/02/03 y después FE-02/FE-03.              |
+| 7. HTTP y autenticación          | Pendiente de práctica | Explicar `fetch` y consultar `/api/health`.                   |
+| 8. WebSockets y lobby            | Pendiente             | Conectar según RT-F-01 y sus dependencias.                    |
+| 9. Tablero y partida             | Pendiente             | Bloque 3: GAME-F-01 con Pixi.js.                              |
+| 10. Tests y producción           | Pendiente             | Probar la aplicación final y su contenedor.                   |
 
 ## Vocabulario Básico
 
@@ -793,9 +1076,9 @@ Después se monta React:
 
 ```tsx
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+	<StrictMode>
+		<App />
+	</StrictMode>,
 );
 ```
 
@@ -813,7 +1096,7 @@ La interfaz aparece en el navegador
 
 El signo `!` indica a TypeScript que confiamos en que `#root` existe en `index.html`.
 
-### `src/App.tsx` Actual
+### `src/App.tsx` Template
 
 La demo actual contiene varios elementos de la plantilla de Vite:
 
@@ -881,13 +1164,13 @@ Contiene estilos globales, por ejemplo:
 - Estilos de `body`.
 - Estilos de `#root`.
 
-### `App.css`
+### `App.css` Template
 
 Contiene estilos específicos de la demo actual de `App.tsx`, como `.hero`, `.counter`, `#center` y `#next-steps`.
 
 Cuando dividamos la aplicación en componentes, podremos decidir si cada componente usa una hoja de estilos propia o una solución común.
 
-### `src/assets`
+### `src/assets` Template
 
 Los archivos importados desde `src/assets` pasan por Vite:
 
@@ -897,7 +1180,7 @@ import logo from "./assets/react.svg";
 
 Vite procesa el archivo y genera una ruta final con control de caché.
 
-### `public`
+### `public` Template
 
 Los archivos de `public` se sirven directamente desde la raíz web:
 
@@ -972,7 +1255,7 @@ Un componente React es una función que devuelve una interfaz mediante JSX.
 
 ```tsx
 function Greeting() {
-  return <h1>Hello</h1>;
+	return <h1>Hello</h1>;
 }
 ```
 
@@ -998,7 +1281,7 @@ No es exactamente HTML y el navegador no ejecuta JSX directamente. Vite, mediant
 
 ```tsx
 function Welcome() {
-  return <h1>Welcome to the arena</h1>;
+	return <h1>Welcome to the arena</h1>;
 }
 ```
 
@@ -1029,10 +1312,10 @@ const playerName = "Player One";
 const score = 1200;
 
 return (
-  <article className="player-card">
-    <h2>{playerName}</h2>
-    <strong>{score}</strong>
-  </article>
+	<article className="player-card">
+		<h2>{playerName}</h2>
+		<strong>{score}</strong>
+	</article>
 );
 ```
 
@@ -1054,10 +1337,10 @@ const bombCount = 2;
 const canPlaceBomb = bombCount > 0;
 
 return (
-  <section>
-    <p>Bombs: {bombCount}</p>
-    <p>Power: {canPlaceBomb ? "Ready" : "Empty"}</p>
-  </section>
+	<section>
+		<p>Bombs: {bombCount}</p>
+		<p>Power: {canPlaceBomb ? "Ready" : "Empty"}</p>
+	</section>
 );
 ```
 
@@ -1071,7 +1354,7 @@ Un tablero sencillo podría representar las casillas como una lista:
 type Tile = "floor" | "wall" | "crate" | "bomb";
 
 function TileView({ tile }: { tile: Tile }) {
-  return <div className={`tile tile-${tile}`} aria-label={tile} />;
+	return <div className={`tile tile-${tile}`} aria-label={tile} />;
 }
 ```
 
@@ -1153,51 +1436,51 @@ import { useState } from "react";
 
 // `type` describe la forma de un jugador.
 type Player = {
-  id: number;
-  username: string;
-  score: number;
-  isAlive: boolean;
+	id: number;
+	username: string;
+	score: number;
+	isAlive: boolean;
 };
 
 // `type` también puede limitar los valores posibles.
 type MatchStatus = "waiting" | "playing" | "finished";
 
 type ScoreboardProps = {
-  players: Player[];
-  status?: MatchStatus; // `?` significa que la prop es opcional.
+	players: Player[];
+	status?: MatchStatus; // `?` significa que la prop es opcional.
 };
 
 function Scoreboard({ players, status = "waiting" }: ScoreboardProps) {
-  // `useState` devuelve el valor y una función para cambiarlo.
-  const [showEliminated, setShowEliminated] = useState(false);
+	// `useState` devuelve el valor y una función para cambiarlo.
+	const [showEliminated, setShowEliminated] = useState(false);
 
-  // `filter` crea otra lista; no modifica `players`.
-  const visiblePlayers = showEliminated
-    ? players
-    : players.filter((player) => player.isAlive);
+	// `filter` crea otra lista; no modifica `players`.
+	const visiblePlayers = showEliminated
+		? players
+		: players.filter((player) => player.isAlive);
 
-  return (
-    <section className="scoreboard">
-      <h2>Match: {status}</h2>
+	return (
+		<section className="scoreboard">
+			<h2>Match: {status}</h2>
 
-      <button onClick={() => setShowEliminated((current) => !current)}>
-        {showEliminated ? "Hide eliminated" : "Show eliminated"}
-      </button>
+			<button onClick={() => setShowEliminated((current) => !current)}>
+				{showEliminated ? "Hide eliminated" : "Show eliminated"}
+			</button>
 
-      <ul>
-        {visiblePlayers.map((player) => (
-          // `key` identifica cada elemento repetido.
-          <li
-            className={player.isAlive ? "alive" : "eliminated"}
-            key={player.id}
-          >
-            <span>{player.username}</span>
-            <strong>{player.score}</strong>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+			<ul>
+				{visiblePlayers.map((player) => (
+					// `key` identifica cada elemento repetido.
+					<li
+						className={player.isAlive ? "alive" : "eliminated"}
+						key={player.id}
+					>
+						<span>{player.username}</span>
+						<strong>{player.score}</strong>
+					</li>
+				))}
+			</ul>
+		</section>
+	);
 }
 ```
 
@@ -1221,17 +1504,17 @@ Las props son datos que un componente padre entrega a un componente hijo. Son de
 
 ```tsx
 type PlayerCardProps = {
-  name: string;
-  score: number;
+	name: string;
+	score: number;
 };
 
 function PlayerCard({ name, score }: PlayerCardProps) {
-  return (
-    <article>
-      <h2>{name}</h2>
-      <strong>{score}</strong>
-    </article>
-  );
+	return (
+		<article>
+			<h2>{name}</h2>
+			<strong>{score}</strong>
+		</article>
+	);
 }
 ```
 
@@ -1263,10 +1546,10 @@ Una prop puede ser:
 
 ```tsx
 type PlayerInteractionProps = {
-  username: string;
-  score: number;
-  isAlive: boolean;
-  onSelect: (playerId: number) => void;
+	username: string;
+	score: number;
+	isAlive: boolean;
+	onSelect: (playerId: number) => void;
 };
 ```
 
@@ -1278,14 +1561,14 @@ Esto es incorrecto:
 
 ```tsx
 type Player = {
-  id: number;
-  username: string;
-  score: number;
+	id: number;
+	username: string;
+	score: number;
 };
 
 function PlayerCard({ player }: { player: Player }) {
-  player.score = 9999;
-  return <p>{player.score}</p>;
+	player.score = 9999;
+	return <p>{player.score}</p>;
 }
 ```
 
@@ -1293,16 +1576,16 @@ El hijo debe avisar al padre:
 
 ```tsx
 type PlayerScoreCardProps = {
-  player: Player;
-  onScoreChange: (playerId: number, score: number) => void;
+	player: Player;
+	onScoreChange: (playerId: number, score: number) => void;
 };
 
 function PlayerScoreCard({ player, onScoreChange }: PlayerScoreCardProps) {
-  return (
-    <button onClick={() => onScoreChange(player.id, player.score + 100)}>
-      {player.username}: {player.score}
-    </button>
-  );
+	return (
+		<button onClick={() => onScoreChange(player.id, player.score + 100)}>
+			{player.username}: {player.score}
+		</button>
+	);
 }
 ```
 
@@ -1312,29 +1595,29 @@ En Bomberman, un componente visual no debería cambiar directamente el score def
 
 ```tsx
 type BombermanPlayerProps = {
-  username: string;
-  position: { x: number; y: number };
-  color: string;
-  bombsAvailable: number;
-  isAlive: boolean;
+	username: string;
+	position: { x: number; y: number };
+	color: string;
+	bombsAvailable: number;
+	isAlive: boolean;
 };
 
 function BombermanPlayer({
-  username,
-  position,
-  color,
-  bombsAvailable,
-  isAlive,
+	username,
+	position,
+	color,
+	bombsAvailable,
+	isAlive,
 }: BombermanPlayerProps) {
-  return (
-    <div
-      className={isAlive ? "player" : "player player--eliminated"}
-      style={{ left: position.x * 32, top: position.y * 32, color }}
-    >
-      <span>{username}</span>
-      <small>Bombs: {bombsAvailable}</small>
-    </div>
-  );
+	return (
+		<div
+			className={isAlive ? "player" : "player player--eliminated"}
+			style={{ left: position.x * 32, top: position.y * 32, color }}
+		>
+			<span>{username}</span>
+			<small>Bombs: {bombsAvailable}</small>
+		</div>
+	);
 }
 ```
 
@@ -1396,23 +1679,23 @@ Un modelo simplificado podría ser:
 
 ```tsx
 type GamePlayer = {
-  id: number;
-  username: string;
-  score: number;
-  isAlive: boolean;
+	id: number;
+	username: string;
+	score: number;
+	isAlive: boolean;
 };
 
 type Bomb = {
-  id: number;
-  position: { x: number; y: number };
-  remainingSeconds: number;
+	id: number;
+	position: { x: number; y: number };
+	remainingSeconds: number;
 };
 
 type GameState = {
-  status: "waiting" | "playing" | "finished";
-  remainingSeconds: number;
-  players: GamePlayer[];
-  bombs: Bomb[];
+	status: "waiting" | "playing" | "finished";
+	remainingSeconds: number;
+	players: GamePlayer[];
+	bombs: Bomb[];
 };
 ```
 
@@ -1444,8 +1727,8 @@ especialmente cuando pueden ocurrir varios eventos seguidos.
 
 ```tsx
 setGameState((current) => ({
-  ...current,
-  remainingSeconds: current.remainingSeconds - 1,
+	...current,
+	remainingSeconds: current.remainingSeconds - 1,
 }));
 ```
 
@@ -1455,10 +1738,10 @@ setGameState((current) => ({
 
 ```tsx
 setGameState((current) => ({
-  ...current,
-  players: current.players.map((player) =>
-    player.id === playerId ? { ...player, isAlive: false } : player,
-  ),
+	...current,
+	players: current.players.map((player) =>
+		player.id === playerId ? { ...player, isAlive: false } : player,
+	),
 }));
 ```
 
@@ -1473,7 +1756,7 @@ Este patrón será útil cuando una explosión elimine a un jugador.
 | Uso principal        | Pasar información                | Guardar cambios de la interfaz              |
 | Ejemplo              | Nombre y avatar del jugador      | Puntuación y posición actual                |
 
-Inicialmente se usará `useState` para el estado local. React Context o Zustand solo se añadirán cuando varios componentes necesiten compartir el mismo estado.
+Inicialmente se usará `useState` para el estado local. Zustand se añadirá cuando varios componentes necesiten compartir el mismo estado.
 
 ## Referencia Desde C Y C++
 
@@ -1614,7 +1897,7 @@ Los componentes React empiezan con mayúscula:
 
 ```tsx
 function PlayerCard() {
-  return <article>Player One</article>;
+	return <article>Player One</article>;
 }
 ```
 
@@ -1632,10 +1915,10 @@ Un componente debe devolver una raíz. Podemos usar un elemento real:
 
 ```tsx
 return (
-  <main>
-    <h1>Lobby</h1>
-    <p>Waiting for players</p>
-  </main>
+	<main>
+		<h1>Lobby</h1>
+		<p>Waiting for players</p>
+	</main>
 );
 ```
 
@@ -1643,10 +1926,10 @@ O un fragmento cuando no queremos añadir un elemento HTML:
 
 ```tsx
 return (
-  <>
-    <h1>Lobby</h1>
-    <p>Waiting for players</p>
-  </>
+	<>
+		<h1>Lobby</h1>
+		<p>Waiting for players</p>
+	</>
 );
 ```
 
@@ -1656,18 +1939,18 @@ Cuando una lista se genera con `map`, cada elemento necesita una `key` estable:
 
 ```tsx
 const players = [
-  { id: 1, name: "Player One" },
-  { id: 2, name: "Player Two" },
+	{ id: 1, name: "Player One" },
+	{ id: 2, name: "Player Two" },
 ];
 
 function PlayerList() {
-  return (
-    <ul>
-      {players.map((player) => (
-        <li key={player.id}>{player.name}</li>
-      ))}
-    </ul>
-  );
+	return (
+		<ul>
+			{players.map((player) => (
+				<li key={player.id}>{player.name}</li>
+			))}
+		</ul>
+	);
 }
 ```
 
@@ -1679,7 +1962,7 @@ React puede mostrar una parte diferente según el estado:
 
 ```tsx
 function LobbyStatus({ connected }: { connected: boolean }) {
-  return connected ? <p>Connected</p> : <p>Connecting...</p>;
+	return connected ? <p>Connected</p> : <p>Connecting...</p>;
 }
 ```
 
@@ -1687,7 +1970,7 @@ También se puede usar `&&` cuando solo existe una alternativa:
 
 ```tsx
 {
-  errorMessage && <p role="alert">{errorMessage}</p>;
+	errorMessage && <p role="alert">{errorMessage}</p>;
 }
 ```
 
@@ -1710,7 +1993,7 @@ En JSX se utiliza para mostrar algo solo cuando se cumple una condición:
 
 ```tsx
 {
-  isConnected && <span>Connected</span>;
+	isConnected && <span>Connected</span>;
 }
 ```
 
@@ -1718,7 +2001,7 @@ Equivale conceptualmente a:
 
 ```tsx
 {
-  isConnected ? <span>Connected</span> : null;
+	isConnected ? <span>Connected</span> : null;
 }
 ```
 
@@ -1726,7 +2009,7 @@ El operador `&&` es adecuado cuando solo queremos mostrar una alternativa. Si ne
 
 ```tsx
 {
-  isConnected ? <span>Connected</span> : <span>Offline</span>;
+	isConnected ? <span>Connected</span> : <span>Offline</span>;
 }
 ```
 
@@ -1734,13 +2017,13 @@ Ejemplos de Bomberman:
 
 ```tsx
 {
-  isSpectator && <p>You are watching this match</p>;
+	isSpectator && <p>You are watching this match</p>;
 }
 {
-  hasShield && <span className="power-up">Shield</span>;
+	hasShield && <span className="power-up">Shield</span>;
 }
 {
-  isGameOver && <button>Return to lobby</button>;
+	isGameOver && <button>Return to lobby</button>;
 }
 ```
 
@@ -1750,7 +2033,7 @@ En JavaScript, `0` es falso, pero React puede terminar mostrando el propio `0` s
 
 ```tsx
 {
-  players.length && <p>Players connected</p>;
+	players.length && <p>Players connected</p>;
 }
 ```
 
@@ -1758,7 +2041,7 @@ Si `players.length` vale `0`, puede aparecer un `0` inesperado. Es más seguro c
 
 ```tsx
 {
-  players.length > 0 && <p>Players connected</p>;
+	players.length > 0 && <p>Players connected</p>;
 }
 ```
 
@@ -1809,19 +2092,19 @@ Por ejemplo, un `PlayerToken` se repetirá para cada jugador y puede encapsular 
 
 ```tsx
 type PlayerTokenProps = {
-  name: string;
-  color: string;
-  isAlive: boolean;
+	name: string;
+	color: string;
+	isAlive: boolean;
 };
 
 function PlayerToken({ name, color, isAlive }: PlayerTokenProps) {
-  const className = isAlive ? "player-token" : "player-token eliminated";
+	const className = isAlive ? "player-token" : "player-token eliminated";
 
-  return (
-    <button className={className} style={{ backgroundColor: color }}>
-      {name}
-    </button>
-  );
+	return (
+		<button className={className} style={{ backgroundColor: color }}>
+			{name}
+		</button>
+	);
 }
 ```
 
@@ -1855,11 +2138,11 @@ El componente puede recibir una función como prop:
 
 ```tsx
 type JoinButtonProps = {
-  onJoin: () => void;
+	onJoin: () => void;
 };
 
 function JoinButton({ onJoin }: JoinButtonProps) {
-  return <button onClick={onJoin}>Join match</button>;
+	return <button onClick={onJoin}>Join match</button>;
 }
 ```
 
@@ -1917,15 +2200,15 @@ En React, un input controlado tiene su valor en el estado:
 
 ```tsx
 function LoginForm() {
-  const [email, setEmail] = useState("");
+	const [email, setEmail] = useState("");
 
-  return (
-    <input
-      type="email"
-      value={email}
-      onChange={(event) => setEmail(event.target.value)}
-    />
-  );
+	return (
+		<input
+			type="email"
+			value={email}
+			onChange={(event) => setEmail(event.target.value)}
+		/>
+	);
 }
 ```
 
@@ -1977,18 +2260,6 @@ App
 El estado se guarda en `App` y se entrega a ambos mediante props.
 
 Esto se llama **elevar el estado**.
-
-### React Context
-
-Context permite compartir datos con muchos componentes sin pasar props por todos los niveles.
-
-Puede servir para:
-
-- Usuario autenticado.
-- Tema visual.
-- Idioma.
-
-No conviene utilizar Context para todos los cambios rápidos del tablero. Un estado de juego que cambia muchas veces por segundo debe diseñarse con cuidado.
 
 ### Zustand
 
@@ -2070,8 +2341,8 @@ Tipos compartidos del frontend:
 
 ```ts
 type User = {
-  id: number;
-  username: string;
+	id: number;
+	username: string;
 };
 ```
 
@@ -2151,18 +2422,18 @@ Objetivo: entender que un componente recibe datos y devuelve JSX.
 
 ```tsx
 type BombInfoProps = {
-  remaining: number;
-  blastRadius: number;
+	remaining: number;
+	blastRadius: number;
 };
 
 function BombInfo({ remaining, blastRadius }: BombInfoProps) {
-  return (
-    <section>
-      <h2>Bombs</h2>
-      <p>Available: {remaining}</p>
-      <p>Blast radius: {blastRadius}</p>
-    </section>
-  );
+	return (
+		<section>
+			<h2>Bombs</h2>
+			<p>Available: {remaining}</p>
+			<p>Blast radius: {blastRadius}</p>
+		</section>
+	);
 }
 ```
 
@@ -2196,19 +2467,19 @@ Objetivo: distinguir datos visuales de lógica del juego.
 
 ```tsx
 type PlayerCardProps = {
-  username: string;
-  score: number;
-  isAlive: boolean;
+	username: string;
+	score: number;
+	isAlive: boolean;
 };
 
 function PlayerCard({ username, score, isAlive }: PlayerCardProps) {
-  return (
-    <article className={isAlive ? "player-card" : "player-card eliminated"}>
-      <h2>{username}</h2>
-      <p>Score: {score}</p>
-      {isAlive && <span>Ready</span>}
-    </article>
-  );
+	return (
+		<article className={isAlive ? "player-card" : "player-card eliminated"}>
+			<h2>{username}</h2>
+			<p>Score: {score}</p>
+			{isAlive && <span>Ready</span>}
+		</article>
+	);
 }
 ```
 
@@ -2228,19 +2499,19 @@ Objetivo: entender que el estado cambia cuando el usuario actúa.
 
 ```tsx
 function BombButton() {
-  const [bombs, setBombs] = useState(2);
+	const [bombs, setBombs] = useState(2);
 
-  function placeBomb() {
-    if (bombs > 0) {
-      setBombs((currentBombs) => currentBombs - 1);
-    }
-  }
+	function placeBomb() {
+		if (bombs > 0) {
+			setBombs((currentBombs) => currentBombs - 1);
+		}
+	}
 
-  return (
-    <button disabled={bombs === 0} onClick={placeBomb}>
-      Place bomb ({bombs})
-    </button>
-  );
+	return (
+		<button disabled={bombs === 0} onClick={placeBomb}>
+			Place bomb ({bombs})
+		</button>
+	);
 }
 ```
 
@@ -2256,25 +2527,25 @@ Objetivo: diferenciar un evento de teclado de la posición definitiva.
 
 ```tsx
 type Position = {
-  x: number;
-  y: number;
+	x: number;
+	y: number;
 };
 
 function PracticePlayer() {
-  const [position, setPosition] = useState<Position>({ x: 1, y: 1 });
+	const [position, setPosition] = useState<Position>({ x: 1, y: 1 });
 
-  function moveRight() {
-    setPosition((current) => ({
-      ...current,
-      x: current.x + 1,
-    }));
-  }
+	function moveRight() {
+		setPosition((current) => ({
+			...current,
+			x: current.x + 1,
+		}));
+	}
 
-  return (
-    <button onClick={moveRight}>
-      Player at {position.x}, {position.y}
-    </button>
-  );
+	return (
+		<button onClick={moveRight}>
+			Player at {position.x}, {position.y}
+		</button>
+	);
 }
 ```
 
@@ -2304,7 +2575,7 @@ Para mostrar solo un mensaje:
 
 ```tsx
 {
-  isConnected && <p>Connected to the arena</p>;
+	isConnected && <p>Connected to the arena</p>;
 }
 ```
 
@@ -2312,7 +2583,7 @@ Para elegir entre dos mensajes:
 
 ```tsx
 {
-  isConnected ? <p>Connected</p> : <p>Disconnected</p>;
+	isConnected ? <p>Connected</p> : <p>Disconnected</p>;
 }
 ```
 
@@ -2320,13 +2591,13 @@ Para un estado de partida:
 
 ```tsx
 {
-  gameStatus === "waiting" && <LobbyWaiting />;
+	gameStatus === "waiting" && <LobbyWaiting />;
 }
 {
-  gameStatus === "playing" && <GameBoard />;
+	gameStatus === "playing" && <GameBoard />;
 }
 {
-  gameStatus === "finished" && <MatchResult />;
+	gameStatus === "finished" && <MatchResult />;
 }
 ```
 
@@ -2340,21 +2611,21 @@ Objetivo: representar jugadores dinámicos.
 
 ```tsx
 type Player = {
-  id: number;
-  username: string;
-  score: number;
+	id: number;
+	username: string;
+	score: number;
 };
 
 function PlayerList({ players }: { players: Player[] }) {
-  return (
-    <ul>
-      {players.map((player) => (
-        <li key={player.id}>
-          {player.username}: {player.score}
-        </li>
-      ))}
-    </ul>
-  );
+	return (
+		<ul>
+			{players.map((player) => (
+				<li key={player.id}>
+					{player.username}: {player.score}
+				</li>
+			))}
+		</ul>
+	);
 }
 ```
 
@@ -2368,28 +2639,28 @@ Objetivo: entender inputs controlados y estados de carga.
 
 ```tsx
 function LoginForm() {
-  const [username, setUsername] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+	const [username, setUsername] = useState("");
+	const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setIsSubmitting(true);
-  }
+	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		setIsSubmitting(true);
+	}
 
-  return (
-    <form onSubmit={handleSubmit}>
-      <label>
-        Username
-        <input
-          value={username}
-          onChange={(event) => setUsername(event.target.value)}
-        />
-      </label>
-      <button disabled={isSubmitting || username.length === 0}>
-        {isSubmitting ? "Signing in..." : "Sign in"}
-      </button>
-    </form>
-  );
+	return (
+		<form onSubmit={handleSubmit}>
+			<label>
+				Username
+				<input
+					value={username}
+					onChange={(event) => setUsername(event.target.value)}
+				/>
+			</label>
+			<button disabled={isSubmitting || username.length === 0}>
+				{isSubmitting ? "Signing in..." : "Sign in"}
+			</button>
+		</form>
+	);
 }
 ```
 
@@ -2472,11 +2743,11 @@ También comprobaremos:
 - El frontend será primero una aplicación web funcional y después incorporará el juego en tiempo real.
 - `wiki/` está ignorado por Git a propósito; el equipo copiará manualmente este documento a su repositorio de wiki.
 - No se implementarán varias fases de la ruta en una sola modificación de código si eso impide explicar y comprobar cada concepto.
-- No se utilizarán Props, Estado, Context, Zustand, WebSockets o un motor 2D en ejemplos prácticos antes de explicar su función.
+- No se utilizarán Props, Estado, Zustand, WebSockets o un motor 2D en ejemplos prácticos antes de explicar su función.
 - No se presentará una biblioteca opcional como una decisión tomada.
 - No se añadirá TailwindCSS si no existe una decisión explícita de abandonar el CSS actual.
-- No se instalarán Phaser y Pixi.js simultáneamente sin una justificación técnica.
 - No se añadirá un gestor de Estado global mientras el Estado local y la elevación de Estado sean suficientes.
+- No se instalarán dependencias fuera del Bloque indicado por `MAIN_PLAN.md` aunque el código pudiera funcionar antes.
 - No se mezclará la lógica de colisiones, bombas o victorias dentro de componentes visuales.
 - El cliente no será la autoridad de una partida multijugador.
 - No se confiará en coordenadas, puntuaciones o resultados enviados por el cliente sin confirmación del backend.
@@ -2488,6 +2759,11 @@ También comprobaremos:
 - Las respuestas de las prácticas permanecerán junto al ejercicio correspondiente.
 - El índice se actualizará cuando se añada, quite o renombre una sección.
 - Las futuras IA deberán comprobar el estado real de los archivos porque el usuario puede deshacer cambios.
+- No se implementará navegación real entre vistas durante FE-01, FE-02, FEM y FE-03.
+- No se añadirá un componente nuevo al design system fuera de los diez definidos sin una nueva decisión.
+- No se mezclará la configuración de Tailwind con una configuración antigua incompatible con la versión instalada.
+- La elección actual del motor 2D es Pixi.js.
+- Zustand se instalará y utilizará para Estado compartido solo después de distinguirlo del Estado local de React.
 
 ## Decisiones De La Conversación
 
@@ -2514,10 +2790,17 @@ También comprobaremos:
 - El servidor será autoritativo para movimiento válido, colisiones, bombas, explosiones, puntuación y resultado.
 - El frontend representará el Estado recibido y enviará intenciones o acciones, no resultados inventados.
 - Se empezará con componentes simples y Props antes de introducir Estado compartido.
-- La elección entre DOM, Canvas, Phaser y Pixi.js se tomará después de comparar necesidades del tablero.
+- La elección de Pixi.js queda tomada para M13; su instalación y uso se bloquean hasta el Bloque 3 y GAME-F-01.
 - Cada dependencia nueva deberá justificar su problema, alternativa y coste de mantenimiento.
 - Cada bloque de implementación deberá terminar con `typecheck`, `lint` y `build` cuando afecte al código.
 - Las decisiones nuevas se añadirán a este documento antes de convertirse en dependencias o arquitectura.
+- TailwindCSS, PostCSS y Autoprefixer se instalarán en el Bloque 1 para FE-01.
+- Zustand se instalará en el Bloque 2 mediante AUTH-F-01 como gestor de Estado compartido, no como sustituto de `useState`.
+- Pixi.js se instalará en el Bloque 3 mediante GAME-F-01 como biblioteca de renderizado 2D para la fase del tablero.
+- El design system inicial tendrá exactamente diez componentes: `Button`, `Input`, `Card`, `Modal`, `Toast`, `Badge`, `Spinner`, `Avatar`, `Tabs` y `Table`.
+- FE-03 tendrá `Navbar`, `Footer`, enlaces legales y contenedor responsive, pero no navegación real todavía.
+- `MAIN_PLAN.md` es la fuente de verdad para dependencias, Bloques y criterios del tablero; este documento añade la ruta didáctica.
+- Los componentes existentes se consideran suficientes como base; no se hará una expansión arbitraria del design system en esta fase.
 
 ## Instrucciones Para Futuras IA
 
