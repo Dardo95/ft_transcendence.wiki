@@ -42,13 +42,13 @@ Navigate through the wiki pages below to understand our technical decisions and 
 - [[FRONTEND_ARQUITECTURE]] - Overview of frontend architecture, state management, and rendering pipeline.
 - [[FRONTEND_PLAN]] - Detailed plan for frontend architecture, state management, and rendering.
 - [[GUIDE_GHPROJECTS]] - Guide for GithubProject
-- [[MAIN_PLAN]] - High-level roadmap and feature prioritization for the project.
+- [[MAIN_PLAN]] - ✨ High-level roadmap and feature prioritization for the project. ✨
 - [[SET-UP]] - Initial setup instructions and environment configuration.
 - [[STACK_DECISIONS]] - Rationale behind choosing specific libraries, frameworks, and tools.
 - [[STACK_UNDERSTAND]] - Overview of the tech stack, architecture, and interaction diagrams.
 - [[SUBJECT]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
 - [[SUGGESTIONS]] - Suggestions for improvements, refactoring, and best practices.
-- [[TO-DO]] - To do list based on MAIN_PLAN
+- [[TO-DO]] - ✨ To do list based on MAIN_PLAN ✨
 
 Old Documentation
 - [[FASE1]] - Previous version of the initial setup and project structure.
