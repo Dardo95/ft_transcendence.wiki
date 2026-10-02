@@ -17,7 +17,7 @@
 | ---------------- | -------- |
 | Oliver Zamora    | ozamora- |
 | Brenda Rivera    | brivera  |
-| Raul Perez       | raperz-  |
+| Raul Perez       | raperez-  |
 | Eduardo Nogueira | enogueir |
 
 ## Index
