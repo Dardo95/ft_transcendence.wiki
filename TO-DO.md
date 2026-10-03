@@ -268,7 +268,7 @@ _Bonus, pulido y evaluación._
 | GAME-B-17 | ⬜    | —     | Power-ups / bloques especiales (bonus)                                                 | BE    | M    | Recogibles con efecto real                                  |
 | STAT-F-04 | ⬜    | —     | Vista de logros (bloqueado/desbloqueado) y toast al desbloquear en partida             | FE    | M    | Toast + perfil actualizado                                  |
 | STAT-F-05 | ⬜    | —     | Indicador de nivel y progreso de XP en perfil y navbar                                 | FE    | S    | Barra de progreso visible                                   |
-| FE-06     | ⬜    | —     | `locales/{es,en,fr}.ts` + `useLanguageStore` + selector de idioma                      | FE    | M    | Tres idiomas cambiables en caliente                         |
+| FE-06     |  🟡   | ozamora-, brivera     | `locales/{es,en,fr}.ts` + `useLanguageStore` + selector de idioma                      | FE    | M    | Tres idiomas cambiables en caliente                         |
 | FE-07     | ⬜    | —     | Accesibilidad básica: foco visible, labels, contraste y teclado en menús y modales     | FE    | M    | Se navega todo con teclado                                  |
 | QA-05     | ⬜    | —     | Prueba multiusuario: 4 navegadores, partida completa, sin desync ni corrupción         | QA    | L    | Grabado y documentado (**requisito 42**)                    |
 | QA-06     | ⬜    | —     | Prueba de reconexión: cortar backend, reconectar y recuperar la partida                | QA    | M    | El jugador vuelve a su partida                              |
