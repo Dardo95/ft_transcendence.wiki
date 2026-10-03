@@ -155,40 +155,40 @@ As this is a group project, proper team organization is crucial for success. You
 Your team **must assign** the following roles (one person can have multiple roles if the team has 4 members):
 
 - **Product Owner (PO):** Defines the product vision, prioritizes features, and ensures the project meets user needs.
-  - Maintains the product backlog.
+    - Maintains the product backlog.
 
-  - Makes decisions on features and priorities.
+    - Makes decisions on features and priorities.
 
-  - Validates completed work.
+    - Validates completed work.
 
-  - Communicates with stakeholders (evaluators, peers).
+    - Communicates with stakeholders (evaluators, peers).
 
 - **Project Manager (PM) / Scrum Master:** Facilitates team coordination and removes obstacles.
-  - Organizes team meetings and planning sessions.
+    - Organizes team meetings and planning sessions.
 
-  - Tracks progress and deadlines.
+    - Tracks progress and deadlines.
 
-  - Ensures team communication.
+    - Ensures team communication.
 
-  - Manages risks and blockers.
+    - Manages risks and blockers.
 
 - **Technical Lead / Architect:** Oversees technical decisions and architecture.
-  - Defines technical architecture.
+    - Defines technical architecture.
 
-  - Makes technology stack decisions.
+    - Makes technology stack decisions.
 
-  - Ensures code quality and best practices.
+    - Ensures code quality and best practices.
 
-  - Reviews critical code changes.
+    - Reviews critical code changes.
 
 - **Developers (all team members):** Implement features and modules.
-  - Write code for assigned features.
+    - Write code for assigned features.
 
-  - Participate in code reviews.
+    - Participate in code reviews.
 
-  - Test their implementations.
+    - Test their implementations.
 
-  - Document their work.
+    - Document their work.
 
 > **Team Size:**
 >
@@ -342,32 +342,29 @@ You will need to earn **14 points** in total to complete your project. Each majo
 ### IV.1 Web
 
 - **Major (2 pts):** Use a framework for both the frontend and backend.
+    - Frontend framework (React, Vue, Angular, Svelte, etc.).
 
-- Frontend framework (React, Vue, Angular, Svelte, etc.).
+    - Backend framework (Express, NestJS, Django, Flask, Ruby on Rails, etc.).
 
-- Backend framework (Express, NestJS, Django, Flask, Ruby on Rails, etc.).
-
-- Full-stack frameworks (Next.js, Nuxt.js, SvelteKit) count as both if you use both their frontend and backend capabilities.
+    - Full-stack frameworks (Next.js, Nuxt.js, SvelteKit) count as both if you use both their frontend and backend capabilities.
 
 - **Minor (1 pt):** Use a frontend framework (React, Vue, Angular, Svelte, etc.).
 
 - **Minor (1 pt):** Use a backend framework (Express, Fastify, NestJS, Django, etc.).
 
 - **Major (2 pts):** Implement real-time features using WebSockets or similar technology.
+    - Real-time updates across clients.
 
-- Real-time updates across clients.
+    - Handle connection/disconnection gracefully.
 
-- Handle connection/disconnection gracefully.
-
-- Efficient message broadcasting.
+    - Efficient message broadcasting.
 
 - **Major (2 pts):** Allow users to interact with other users. Minimum requirements:
+    - A basic chat system (send/receive messages between users).
 
-- A basic chat system (send/receive messages between users).
+    - A profile system (view user information).
 
-- A profile system (view user information).
-
-- A friends system (add/remove friends, see friends list).
+    - A friends system (add/remove friends, see friends list).
 
 - **Major (2 pts):** A public API to interact with the database with a secured API key, rate limiting, documentation, and at least 5 endpoints (`GET`, `POST`, `PUT`, `DELETE /api/{something}`).
 
@@ -589,7 +586,7 @@ A `README.md` file must be provided at the root of your Git repository. It must 
 
 1. **Mandatory Header:** The very first line must be italicized:
 
-   > _This project has been created as part of the 42 curriculum by <login1>[, <login2>[, <login3>[...]]]._
+    > _This project has been created as part of the 42 curriculum by <login1>[, <login2>[, <login3>[...]]]._
 
 2. **Description:** Clear project name, goals, overview, and key features.
 

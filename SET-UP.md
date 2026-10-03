@@ -122,8 +122,8 @@ _Modules that add excessive architectural friction, are disproportionate to a ga
 
 - **UI Framework:** React (Vite template for fast builds)
 - **Styling Solution:** TailwindCSS
-- **Game Canvas Renderer:** Pixi.js (Alternative: Phaser.js)
-- **State Management:** Zustand or React Context (for lobby/chat state)
+- **Game Canvas Renderer:** Pixi.js
+- **State Management:** Zustand (for lobby/chat state)
 
 ### Backend
 
@@ -143,4 +143,4 @@ _Modules that add excessive architectural friction, are disproportionate to a ga
 - **Container Orchestration:** Docker Compose
 - **Reverse Proxy:** Nginx (acting as SSL termination for HTTPS and WebSocket reverse proxy)
 - **Authentication Flow:** JWT stored in HTTP-only, SameSite Cookies
-- **Password Encryption:** Argon2id or Bcrypt
+- **Password Encryption:** Argon2id
