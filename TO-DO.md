@@ -35,11 +35,11 @@
 
 _Fuente de verdad: `SET-UP.md` §2. Total **19 = 14 mandatory + 5 bonus**._
 
-| Tipo  | Módulos                                                                                                                                      | Puntos |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| Major | Frameworks · WebSockets · User interaction · User management · Complete game · Remote players · Multiplayer 3+                               | **14** |
-| Minor | ORM · i18n (3+ idiomas) · Design system (10+) · Game stats & match history · Spectator mode                                                  | **5**  |
-| Extra | Torneos · AI Bot (Practice Mode) · 2FA · OAuth · Gamification · RBAC · Public API · Chat avanzado · Game customization — **no suman puntos** | **0**  |
+| Tipo  | Módulos                                                                                                                           | Puntos |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Major | Frameworks · WebSockets · User interaction · User management · Complete game · Remote players · Multiplayer 3+                    | **14** |
+| Minor | ORM · i18n (3+ idiomas) · Design system (10+) · Game stats & match history · Spectator mode                                       | **5**  |
+| Extra | Torneos · AI Bot (no modulo) · 2FA · OAuth · Gamification · Public API · Chat avanzado · Game customization — **no suman puntos** | **0**  |
 
 **Los bloques 0–4 construyen los 14 mandatory. El bloque 5 cierra los 5 bonus.** Los extras están al final del bloque 5 y no se listan en el README como módulos.
 

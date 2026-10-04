@@ -39,6 +39,7 @@ In charge of:
 Navigate through the wiki pages below to understand our technical decisions and workflows:
 
 - [[BACKEND_UNDERSTAND]] - Comprehensive guide to backend architecture, game loop, and WebSocket events.
+- [[EVAL]] - Evaluation criteria and scoring for the project.
 - [[FRONTEND_ARQUITECTURE]] - Overview of frontend architecture, state management, and rendering pipeline.
 - [[FRONTEND_PLAN]] - Detailed plan for frontend architecture, state management, and rendering.
 - [[GUIDE_GHPROJECTS]] - Guide for GithubProject
@@ -54,6 +55,7 @@ Old Documentation
 - [[FASE1]] - Previous version of the initial setup and project structure.
 - [[PHASE1]] - Previous version of the initial setup and project structure.
 - [[ROADMAP]] - Previous version of the project roadmap and feature prioritization.
+- [[trascendance-bomberman]] - Previous version of the project roadmap and feature prioritization. DO NOT USE. 
 
 ---
 
