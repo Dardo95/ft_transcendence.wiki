@@ -108,21 +108,37 @@ Cada módulo se divide en **capas**: `DB` (datos) · `BE` (API REST) · `RT` (ti
 | :------ | :------------------------------------- | :--------- | :-----: | :-------------------------------------------- | :-------- |
 | **M0**  | Infraestructura & DevOps               | INFRA, QA  |   13    | — (obligatorio)                               | 0–2       |
 | **M1**  | Contratos compartidos & base de código | BE, FE     |    9    | —                                             | 0–1       |
-| **M2**  | Prisma / Datos                         | DB         |   12    | ORM (1)                                       | 0–1       |
-| **M3**  | Auth & Sesión                          | BE, FE     |   22    | User Management (2)                           | 0–2       |
-| **M4**  | Users, Perfil, Amigos                  | BE, FE     |   19    | User Mgmt (2)                                 | 0–4       |
-| **M5**  | Realtime Gateway                       | RT, FE     |   16    | WebSockets (2)                                | 1–2       |
-| **M6**  | Game Engine (server-authoritative)     | BE, RT     |   17    | Juego (2) + Remotos (2) + 3+ jugadores (2)    | 3–5       |
-| **M7**  | Lobby & Matchmaking                    | BE, RT, FE |   12    | 3+ jugadores (2)                              | 3–4       |
-| **M8**  | Chat & Social                          | BE, RT, FE |   13    | User Interaction (2)                          | 4         |
-| **M9**  | Estadísticas, Logros, Leaderboard      | BE, FE     |   12    | Game Stats (1) + Gamificación (1)             | 4–5       |
-| **M10** | Torneos                                | BE, FE     |    8    | Torneo (1)                                    | 5         |
-| **M11** | AI Bot                                 | BE         |    8    | AI Opponent (2)                               | 4–5       |
-| **M12** | Frontend Shell, UI, i18n               | FE         |   10    | Frameworks (2) + Design System (1) + i18n (1) | 1–2 · 5   |
+| **M2**  | Prisma / Datos                         | DB         |   12    | **ORM (1)** — bonus                            | 0–1       |
+| **M3**  | Auth & Sesión                          | BE, FE     |   22    | parte de User Management (2)                   | 0–2       |
+| **M4**  | Users, Perfil, Amigos                  | BE, FE     |   19    | **User Management (2)**                        | 0–4       |
+| **M5**  | Realtime Gateway                       | RT, FE     |   16    | **WebSockets (2)**                             | 1–2       |
+| **M6**  | Game Engine (server-authoritative)     | BE, RT     |   17    | **Juego (2) + Remotos (2)** + parte 3+ (2)   | 3–5       |
+| **M7**  | Lobby & Matchmaking                    | BE, RT, FE |   12    | **3+ jugadores (2)**                           | 3–4       |
+| **M8**  | Chat & Social                          | BE, RT, FE |   13    | **User Interaction (2)**                       | 4         |
+| **M9**  | Estadísticas & Match History           | BE, FE     |   12    | **Game Stats (1)** — bonus                     | 4–5       |
+| **M12** | Frontend Shell, UI, i18n               | FE         |   10    | **Frameworks (2)** + Design System (1) + i18n (1) | 1–2 · 5   |
 | **M13** | Frontend Game Client (Pixi)            | FE         |   12    | parte de Juego (2)                            | 3         |
 | **M14** | Legal, README & Wiki                   | DOC, FE    |    9    | — (obligatorio)                               | 0 · 2 · 5 |
-| **M15** | QA & Verificación                      | QA         |   10    | — (obligatorio)                               | 0–5       |
-|         | **TOTAL**                              |            | **202** | **objetivo 16–19**                            |           |
+| **M15** | QA & Verificación                      | QA         |   11    | — (obligatorio)                               | 0–5       |
+| **M16** | Spectador                             | RT, FE     |    7    | **Spectator mode (1)** — bonus                 | 5         |
+|         | **TOTAL plan principal**               |            | **191** | **19 = 14 mandatory + 5 bonus**               |           |
+
+_Fuente de verdad: `SET-UP.md` §2. Los **logros** (`STAT-B-05`…`STAT-B-07`, `STAT-F-04`) son gamificación y quedan fuera del plan principal; el *XP / progression* (`STAT-B-04`, `STAT-F-05`) sí forma parte del minor de estadísticas._
+
+### Extras — fuera del plan principal (0 puntos)
+
+_El bonus ya está completo con 5 minors, así que **ningún extra puede sumar puntos**. No viven en los bloques 0–5 ni cuentan para el objetivo de 19: se planifican aparte (§4.1) y solo se contratan si un bonus falla en la evaluación y el extra ya está **funcional**._
+
+| ID      | Extra                      | Capas          | Tareas | Puntos | Depende de               |
+| :------ | :------------------------- | :------------- | :-----: | :----: | :----------------------- |
+| **M10** | Torneos                    | BE, DB, RT, FE |    8    | **0** | M6, DB-04                |
+| **M11** | AI Bot / Practice Mode     | BE             |    8    | **0** | GAME-B-05, GAME-B-03     |
+| —      | Game customization options | BE             |    2    | **0** | LOBBY-B-01               |
+| —      | Advanced chat features     | BE, FE         |    3    | **0** | CHAT-B-01                |
+| —      | Gamificación (logros)      | DB, BE, FE     |    4    | **0** | GAME-B-13                |
+|        | **TOTAL extras**           |                | **25** | **0** |                          |
+
+> **Hard rule — Practice Mode:** el bot es un **input producer** que emite los mismos eventos `move`/`drop_bomb` que un humano y vive en una **cola y sala propias**. Los lobbies humanos **nunca** se rellenan con bots: hacerlo haría parecer falsos los módulos *Remote players* y *Multiplayer 3+*, y costaría 4 puntos. Sus partidas se marcan `vs Bot` para no contaminar el leaderboard humano.
 
 **Reparto orientativo de carga por capa** (aproximado; algunas tareas tocan varias capas):
 
@@ -152,25 +168,29 @@ graph TD
   M3 --> M5
   M3 --> M4
   M3 --> M6
+  M3 --> M12[M12 Frontend Shell]
   M4 --> M7[M7 Lobby]
   M5 --> M7
+  M5 --> M12
   M6 --> M7
   M6 --> M9[M9 Estadísticas]
-  M7 --> M8[M8 Chat & Social]
-  M8 --> M9
-  M6 --> M10[M10 Torneos]
-  M6 --> M11[M11 AI Bot]
   M6 --> M13[M13 Cliente Pixi]
+  M6 --> M16[M16 Spectador]
+  M7 --> M8[M8 Chat & Social]
   M7 --> M13
+  M7 --> M16
+  M8 --> M9
   M8 --> M13
-  M3 --> M12[M12 Frontend Shell]
-  M5 --> M12
-  M14[M14 Legal & Docs] -.-> M15[M15 QA]
-  M12 --> M15
+  M12 --> M15[M15 QA]
   M13 --> M15
+  M14[M14 Legal & Docs] -.-> M15
 ```
 
 **Regla de oro:** _M3, M5 y M12 son la vía crítica._ Si el tablero tiene todo _In progress_ y nada _Done_, es que se empezó por M6/M8/M13 en vez de por M3/M5/M12.
+
+**M16 (Spectador)** depende de **M6** (estado de partida) y de **M7** (sala y slots), y **nunca** de M3/M4: no toca autenticación ni datos de usuario, solo el rol de socket. Por eso puede construirse en paralelo a M8/M9 sin bloquear nada.
+
+**Extras fuera del grafo:** M10 (Torneos) y M11 (AI Bot) dependen de M6, pero **no se planifican ni se puntúan**. Si algún día se añade a un extra, se añade a su bloque propio en §4.1 y no altera estas dependencias.
 
 ---
 
@@ -210,15 +230,39 @@ _Objetivo: entrar a una sala, empezar una partida, moverse, poner bombas, explot
 
 ### ⚫ Bloque 4 — Producto social y persistencia de partida
 
-_Objetivo: chat, amigos, perfiles, guardado de partida, estadísticas y logros._
+_Objetivo: chat básico, amigos, perfiles, guardado de partida y las estadísticas **que puntúan**. Los logros y el chat avanzado van a §4.1 (extras)._
 
-`CHAT-B-01` `CHAT-B-02` `CHAT-B-03` `CHAT-B-04` `CHAT-B-05` `CHAT-B-06` `CHAT-B-07` `CHAT-F-01` `CHAT-F-02` `CHAT-F-03` `CHAT-F-04` `CHAT-F-05` `CHAT-F-06` `USER-B-04` `USER-B-05` `USER-B-06` `USER-B-07` `USER-B-08` `USER-B-09` `USER-B-10` `USER-F-01` `USER-F-02` `USER-F-03` `USER-F-04` `USER-F-05` `USER-F-06` `USER-F-07` `LOBBY-B-04` `LOBBY-B-05` `LOBBY-B-06` `LOBBY-B-07` `LOBBY-B-08` `LOBBY-F-03` `LOBBY-F-04` `GAME-B-13` `GAME-B-14` `GAME-B-15` `STAT-B-01` `STAT-B-02` `STAT-B-03` `STAT-B-04` `STAT-B-05` `STAT-B-06` `STAT-B-07` `STAT-F-01` `STAT-F-02` `STAT-F-03` `AI-01` `AI-02` `QA-03` `QA-04`
+`CHAT-B-01` `CHAT-B-02` `CHAT-B-03` `CHAT-B-06` `CHAT-F-01` `CHAT-F-02` `CHAT-F-03` `CHAT-F-04` `CHAT-F-06` `USER-B-04` `USER-B-05` `USER-B-06` `USER-B-07` `USER-B-08` `USER-B-09` `USER-B-10` `USER-F-01` `USER-F-02` `USER-F-03` `USER-F-04` `USER-F-05` `USER-F-06` `USER-F-07` `LOBBY-B-04` `LOBBY-B-05` `LOBBY-B-06` `LOBBY-B-07` `LOBBY-B-08` `LOBBY-F-03` `LOBBY-F-04` `GAME-B-13` `GAME-B-14` `GAME-B-15` `STAT-B-01` `STAT-B-02` `STAT-B-03` `STAT-B-04` `STAT-F-01` `STAT-F-02` `STAT-F-03` `QA-03` `QA-04`
 
-### ⚫ Bloque 5 — Bonus, pulido y evaluación
+### ⚫ Bloque 5 — Bonus reclamado, pulido y evaluación
 
-_Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluación._
+_Objetivo: cerrar los **5 minors de bonus**, validar los 7 Major y dejar el README de evaluación. **Aquí no hay tareas extra**: si aparece una, pertenece a §4.1._
 
-`AI-03` `AI-04` `AI-05` `AI-06` `AI-07` `AI-08` `TRN-B-01` `TRN-B-02` `TRN-B-03` `TRN-B-04` `TRN-B-05` `TRN-F-01` `TRN-F-02` `TRN-F-03` `GAME-B-16` `GAME-B-17` `STAT-F-04` `STAT-F-05` `FE-06` `FE-07` `QA-05` `QA-06` `QA-07` `QA-08` `QA-09` `QA-10` `DOC-03` `DOC-04` `DOC-05` `DOC-06` `DOC-07` `DOC-08` `DOC-09`
+**Bonus spectator (1 pt):** `SPEC-B-01` `SPEC-B-02` `SPEC-B-03` `SPEC-B-04` `SPEC-F-01` `SPEC-F-02` `SPEC-F-03`
+
+**Bonus i18n (1 pt):** `FE-06`
+
+**Bonus stats — capa de presentación (1 pt):** `STAT-F-05`
+
+_Los otros dos puntos (ORM y design system) ya se cerraron en los bloques 1 y 2: `DB-*` completa M2 y `FE-02` da los 10 componentes. Se validan en `QA-10`, no se reconstruyen._
+
+**Pulido y requisitos que no son módulos:** `FE-07` `GAME-B-16`
+
+**Cierre y evaluación:** `QA-05` `QA-06` `QA-07` `QA-08` `QA-09` `QA-10` `QA-11` `QA-12` `DOC-03` `DOC-04` `DOC-05` `DOC-06` `DOC-07` `DOC-08` `DOC-09`
+
+### ⚫⚫ §4.1 Extras — fuera del plan principal (0 puntos)
+
+_Estas tareas **no son bloques** del camino crítico: no bloquean nada, no se puntúan y no entran en el objetivo de 19. Se cogen **solo** si los 14 mandatory y los 5 bonus están validados y un bonus falla en la evaluación. Todas dependen de trabajo ya cerrado en los bloques 0–5._
+
+| Grupo | IDs | Depende de |
+| :--- | :--- | :--- |
+| **Practice Mode (bot)** | `AI-01` `AI-02` `AI-03` `AI-04` `AI-05` `AI-06` `AI-07` `AI-08` | GAME-B-03, GAME-B-05 |
+| **Torneos** | `TRN-B-01` `TRN-B-02` `TRN-B-03` `TRN-B-04` `TRN-B-05` `TRN-F-01` `TRN-F-02` `TRN-F-03` | DB-04, USER-B-01, LOBBY-B-01 |
+| **Customización** | `GAME-B-17` | LOBBY-B-01 |
+| **Chat avanzado** | `CHAT-B-04` `CHAT-B-05` `CHAT-B-07` `CHAT-F-05` | CHAT-B-01, CHAT-B-03 |
+| **Gamificación** | `STAT-B-05` `STAT-B-06` `STAT-B-07` `STAT-F-04` | DB-11, GAME-B-13 |
+
+> Los extras **no se listan en el README como módulos**, solo en Features. `GAME-B-16` (blast radius, velocidad de tick) permanece en el bloque 5 porque es una capacidad de configuración del motor de juego y el subject la nombra como requisito de _clear rules_.
 
 ---
 
@@ -379,7 +423,6 @@ _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluació
 | GAME-B-14 | Reconexión a partida en curso con tiempo de gracia                                      | RT     | M    | RT-08, GAME-B-04     | El jugador vuelve a su partida                         |
 | GAME-B-15 | Limpieza de partidas terminadas/abandonadas y liberación de memoria                     | BE     | S    | GAME-B-09            | Sin fuga de memoria tras 100 partidas                  |
 | GAME-B-16 | Personalización: blast radius, nº de bombas, velocidad y velocidad de tick por partida  | BE     | M    | GAME-B-06            | Configuración aplica en partida                        |
-| GAME-B-17 | Power-ups / bloques especiales (bonus)                                                  | BE     | M    | GAME-B-16            | Recogibles con efecto real                             |
 
 ### 🚪 M7 — Lobby & Matchmaking
 
@@ -414,10 +457,7 @@ _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluació
 | CHAT-B-01 | `ChatService` + persistencia de `ChatMessage` (REST + eventos) | BE, DB | M    | DB-09                | Mensajes sobreviven a recargar           |
 | CHAT-B-02 | Chat global por broadcast con validación de longitud y saneado | RT     | S    | CHAT-B-01            | Límite aplicado y texto saneado          |
 | CHAT-B-03 | Mensajes privados 1-a-1 por socket con confirmación de entrega | RT     | M    | CHAT-B-01, RT-05     | Solo los dos extremos reciben el mensaje |
-| CHAT-B-04 | Historial de conversación paginado (global y privado)          | BE     | S    | CHAT-B-01            | Scroll hacia arriba carga más            |
-| CHAT-B-05 | Indicador de "escribiendo…" con throttle en servidor           | RT     | S    | CHAT-B-03            | No se inunda por escribir rápido         |
 | CHAT-B-06 | Anti-spam: rate limit por usuario y longitud máxima            | BE     | S    | CHAT-B-02            | 429 y mensaje de espera                  |
-| CHAT-B-07 | Bloquear usuario impide recibir/enviar mensajes                | BE     | S    | USER-B-05, CHAT-B-03 | Bloqueo efectivo en ambos sentidos       |
 
 **Frontend**
 
@@ -427,7 +467,6 @@ _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluació
 | CHAT-F-02 | Chat global con autoscroll y estado vacío                                   | FE   | M    | CHAT-B-02  | Mensajes nuevos sin recargar             |
 | CHAT-F-03 | Chat privado con lista de conversaciones y contador de no leídas            | FE   | M    | CHAT-B-03  | No se mezclan conversaciones             |
 | CHAT-F-04 | Chat integrado dentro de la vista de partida y de la sala                   | FE   | S    | CHAT-F-02  | Se usa durante la partida                |
-| CHAT-F-05 | Indicador de escribiendo y badge de no leídas (bonus)                       | FE   | S    | CHAT-B-05  | Señal visible en la lista                |
 | CHAT-F-06 | Renderizado seguro (sin `dangerouslySetInnerHTML` sin sanear) + test de XSS | QA   | S    | CHAT-F-02  | Un `<script>` enviado aparece como texto |
 
 ### 📊 M9 — Estadísticas, Logros & Leaderboard
@@ -440,9 +479,6 @@ _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluació
 | STAT-B-02 | `GET /api/users/:username/stats` y `GET /api/users/me/matches` (historial paginado)    | BE     | S    | STAT-B-01            | Endpoints responden y paginan        |
 | STAT-B-03 | `GET /api/leaderboard` con orden por XP o victorias y filtros                          | BE     | S    | STAT-B-01            | Ranking correcto con paginación      |
 | STAT-B-04 | Recompensa de XP y subida de nivel al ganar                                            | BE     | S    | STAT-B-01            | XP sube solo al ganar                |
-| STAT-B-05 | Catálogo de logros + seeding (first_blood, survivor, hat_trick, win_streak, marathon)  | DB     | M    | DB-11                | 5+ logros definidos                  |
-| STAT-B-06 | Evaluación de logros al terminar partida + evento de logro desbloqueado                | BE, RT | M    | STAT-B-05, GAME-B-13 | Logro llega al cliente en vivo       |
-| STAT-B-07 | `GET /api/users/:username/achievements` y propias                                      | BE     | S    | STAT-B-05            | Logros con fecha de obtención        |
 
 **Frontend**
 
@@ -451,34 +487,17 @@ _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluació
 | STAT-F-01 | Vista de estadísticas con gráficos ligeros (CSS o librería pequeña)        | FE   | M    | STAT-B-02            | Gráficos con datos reales     |
 | STAT-F-02 | Tabla de historial de partidas con paginación                              | FE   | S    | STAT-B-02            | Se puede paginar el historial |
 | STAT-F-03 | Leaderboard con el usuario actual resaltado                                | FE   | M    | STAT-B-03            | Destaca tu fila               |
-| STAT-F-04 | Vista de logros (bloqueado/desbloqueado) y toast al desbloquear en partida | FE   | M    | STAT-B-07, STAT-B-06 | Toast + perfil actualizado    |
 | STAT-F-05 | Indicador de nivel y progreso de XP en perfil y navbar                     | FE   | S    | STAT-B-04            | Barra de progreso visible     |
 
-### 🏆 M10 — Torneos (bonus)
+### 🏆 M10 — Torneos (extra)
 
 | ID       | Tarea                                                                        | Capa | Est. | Depende de       | Hecho cuando                      |
 | :------- | :--------------------------------------------------------------------------- | :--- | :--- | :--------------- | :-------------------------------- |
-| TRN-B-01 | Servicio de torneo: crear, unirse, estados (`OPEN`/`IN_PROGRESS`/`FINISHED`) | BE   | M    | DB-04, USER-B-01 | Ciclo de vida del torneo completo |
-| TRN-B-02 | Inscripción (8 jugadores) y emparejamientos de primera ronda (4 partidas)    | BE   | M    | TRN-B-01         | Ronda 1 generada automáticamente  |
-| TRN-B-03 | Progresión de rondas hasta la final y campeón                                | BE   | L    | TRN-B-02         | Un ganador tras todas las rondas  |
-| TRN-B-04 | Persistencia de rondas y resultados + consulta de historial                  | DB   | M    | TRN-B-03         | Historial consultable             |
-| TRN-B-05 | Notificación de "tu turno" y arranque automático al terminar cada ronda      | RT   | S    | TRN-B-03         | Los jugadores saber que les toca  |
-| TRN-F-01 | Lista de torneos, crear/unirse y contador de participantes                   | FE   | M    | TRN-B-01         | Visible y usable                  |
-| TRN-F-02 | Vista del bracket (rondas, cruces, ganadores)                                | FE   | M    | TRN-B-03         | Se entiende de un vistazo         |
-| TRN-F-03 | Pantalla de espera/turno y resultado final del torneo                        | FE   | M    | TRN-B-05         | Flujo completo visible            |
 
-### 🤖 M11 — AI Bot
+### 🤖 M11 — AI Bot (extra)
 
 | ID    | Tarea                                                                           | Capa | Est. | Depende de        | Hecho cuando                                                |
 | :---- | :------------------------------------------------------------------------------ | :--- | :--- | :---------------- | :---------------------------------------------------------- |
-| AI-01 | Interfaz de bot con el mismo contrato de jugador (entrada y salida)             | BE   | M    | GAME-B-05         | Bot se mueve con las mismas reglas que un humano            |
-| AI-02 | Pathfinding A\* o BFS sobre la cuadrícula con obstáculos dinámicos              | BE   | M    | GAME-B-03         | Encuentra rutas válidas                                     |
-| AI-03 | Evaluación de peligro: matriz de zonas de explosión con temporizadores de bomba | BE   | L    | GAME-B-07, AI-02  | El bot no muere por no esquivar                             |
-| AI-04 | Selección de objetivo: bloque rompi­ble más cercano, jugador o huida            | BE   | M    | AI-02, AI-03      | Decisiones con sentido                                      |
-| AI-05 | Política de decisión (huir > colocar bomba > moverse) con algo de aleatoriedad  | BE   | M    | AI-04             | Comportamiento no determinista pero competente              |
-| AI-06 | Relleno automático de slots con bots y dificultad configurable                  | BE   | S    | LOBBY-B-01, AI-01 | Se puede arrancar una partida solo con bots                 |
-| AI-07 | Tests: el bot no se atasca y sobrevive N ticks en mapa dado                     | QA   | M    | AI-05             | Tests en verde, sin flakiness                               |
-| AI-08 | Métricas "human-like": tiempo de reacción y registro de la decisión tomada      | BE   | S    | AI-05             | El bot se puede "explicar" en logs (módulo pide explicable) |
 
 ### 🎨 M12 — Frontend Shell, UI & i18n
 
@@ -489,7 +508,7 @@ _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluació
 | FE-03 | Layout shell: Navbar + Footer con enlaces legales + contenedor responsive                                        | FE   | M    | FE-02, AUTH-F-03 | Navegación real en todas las vistas         |
 | FE-04 | Router con rutas y pantalla 404 / error boundary                                                                 | FE   | M    | SHR-05           | URL desconocida muestra 404                 |
 | FE-05 | Estados de carga (skeletons) y manejo global de errores                                                          | FE   | S    | FE-04            | Ninguna acción deja la UI colgada           |
-| FE-06 | `locales/{es,en,fr}.ts` + `useLanguageStore` + selector de idioma                                                | FE   | M    | FE-02            | Tres idiomas cambiables en caliente         |
+| FE-06 | `locales/{en,es,it}.ts` (EN/ES/IT) + `useLanguageStore` + switcher de idioma en el header                         | FE   | M    | FE-02            | Tres idiomas cambiables en caliente y la preferencia persiste |
 | FE-07 | Accesibilidad básica: foco visible, labels, contraste y teclado en menús y modales                               | FE   | M    | FE-02            | Se navega todo con teclado                  |
 | FE-08 | Responsive: revisión en móvil y tablet de todas las vistas                                                       | FE   | S    | FE-03            | Sin desbordes horizontales                  |
 | FE-09 | Sustituir el starter de Vite (`App.tsx`) por el shell real y borrar assets del scaffold                          | FE   | S    | FE-03            | No queda rastro de "Get started"            |
@@ -540,6 +559,88 @@ _Objetivo: cerrar los 14+ puntos, los bonuses elegidos y el README de evaluació
 | QA-08 | Rendimiento: 4 clientes, latencia media, tamaño de mensajes y FPS                     | QA   | M    | GAME-F-09             | Números medidos y documentados           |
 | QA-09 | Accesibilidad básica: navegación por teclado y reader + revisión de contraste         | QA   | S    | FE-07                 | Sin bloqueos para teclado                |
 | QA-10 | Checklist final de Definition of Done con evidencia por punto del subject             | QA   | S    | —                     | Cada punto tiene captura o log           |
+| QA-11 | Demo de spectator: entrar a una partida en curso y ver el tablero completo             | QA   | M    | SPEC-F-01             | El espectador ve la partida sin input y sin desync |
+| QA-12 | Demo de Practice Mode: jugar 1 vs 1 vs bot en su cola propia, sin tocar lobbies humanos | QA | M   | AI-06                 | Se juega solo y los lobbies humanos quedan vacíos |
+
+### 👁️ M16 — Spectador (bonus)
+
+_ Cubre los dos casos que implica el requisito: un jugador eliminado que sigue viendo su partida, y un usuario que entra a un juego ya en curso. Este último caso **exige un snapshot completo al entrar**, no solo deltas por tick, o el espectador ve un tablero vacío._
+
+| ID       | Tarea                                                                                                          | Capa | Est. | Depende de            | Hecho cuando                                                 |
+| :------- | :------------------------------------------------------------------------------------------------------------- | :--- | :--- | :-------------------- | :----------------------------------------------------------- |
+| SPEC-B-01 | Rol `spectator` en el socket: mismo handshake autenticado, pero sin permiso para emitir input de juego          | RT   | M    | RT-03, GAME-B-13      | Un socket spectator no puede ejecutar `move` ni `drop_bomb`   |
+| SPEC-B-02 | Endpoint/evento `get_full_state` y emisión del snapshot completo al entrar en una partida en curso            | RT   | M    | SPEC-B-01, RT-08      | Un espectador que entra tarde ve el tablero completo de golpe |
+| SPEC-B-03 | Entrar como espectador a una partida en curso desde el lobby (sin ocupar slot de jugador)                     | RT   | S    | SPEC-B-01, LOBBY-B-02 | El espectador no cuenta como jugador ni altera el max de 4   |
+| SPEC-B-04 | Conversión de jugador eliminado a espectador de su propia partida                                            | RT   | S    | SPEC-B-01, GAME-B-09  | Al morir, el cliente pasa a modo espectador sin salir         |
+| SPEC-F-01 | Vista de espectador reutilizando el `GameViewport` de Pixi, con input deshabilitado                           | FE   | M    | SPEC-B-02, GAME-F-01 | La partida se ve igual que como jugador, pero sin controles  |
+| SPEC-F-02 | Botón "espectar" en la lista de partidas en curso y en la pantalla de muerte                                | FE   | S    | SPEC-F-01, LOBBY-F-01 | Un usuario autenticado puede ver una partida ajena en un clic |
+| SPEC-F-03 | Indicador visual de "espectador" y contador de espectadores en el HUD                                        | FE   | XS   | SPEC-F-01             | El cliente distingue espectador de jugador                      |
+
+
+### 🟢 §5.1 Tablero de extras (0 puntos, fuera del plan)
+
+
+#### 🤖 Practice Mode — M11 (0 pts)
+
+_1 vs 1 vs bot en **cola y sala propias**. Nunca rellena lobbies humanos._
+
+| ID | Tarea | Capa | Est. | Depende de | Hecho cuando |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| AI-01 | Interfaz de bot con el mismo contrato de jugador (entrada y salida) | BE | M | GAME-B-05 | Bot se mueve con las mismas reglas que un humano |
+| AI-02 | Pathfinding A\* o BFS sobre la cuadrícula con obstáculos dinámicos | BE | M | GAME-B-03 | Encuentra rutas válidas |
+| AI-03 | Evaluación de peligro: matriz de zonas de explosión con temporizadores de bomba | BE | L | GAME-B-07, AI-02 | El bot no muere por no esquivar |
+| AI-04 | Selección de objetivo: bloque rompible más cercano, jugador o huida | BE | M | AI-02, AI-03 | Decisiones con sentido |
+| AI-05 | Política de decisión (huir > colocar bomba > moverse) con algo de aleatoriedad | BE | M | AI-04 | Comportamiento no determinista pero competente |
+| AI-06 | Modo práctica: cola y sala separadas para 1 vs 1 vs bot — los lobbies humanos nunca se rellenan con bots | BE | S | LOBBY-B-01, AI-01 | Se puede jugar solo vs bot; los lobbies humanos quedan intactos |
+| AI-07 | Tests: el bot no se atasca y sobrevive N ticks en mapa dado | QA | M | AI-05 | Tests en verde, sin flakiness |
+| AI-08 | Registro de la decisión tomada (motivo + peligro detectado) para poder explicar el comportamiento | BE | S | AI-05 | Cada movimiento del bot se registra con su razón |
+
+#### 🏆 Torneos — M10 (0 pts)
+
+_Bracket de 8 jugadores reutilizando el matchmaking existente._
+
+| ID | Tarea | Capa | Est. | Depende de | Hecho cuando |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| TRN-B-01 | Servicio de torneo: crear, unirse, estados (`OPEN`/`IN_PROGRESS`/`FINISHED`) | BE | M | DB-04, USER-B-01 | Ciclo de vida del torneo completo |
+| TRN-B-02 | Inscripción (8 jugadores) y emparejamientos de primera ronda (4 partidas) | BE | M | TRN-B-01 | Ronda 1 generada automáticamente |
+| TRN-B-03 | Progresión de rondas hasta la final y campeón | BE | L | TRN-B-02 | Un ganador tras todas las rondas |
+| TRN-B-04 | Persistencia de rondas y resultados + consulta de historial | DB | M | TRN-B-03 | Historial consultable |
+| TRN-B-05 | Notificación de "tu turno" y arranque automático al terminar cada ronda | RT | S | TRN-B-03 | Los jugadores saben que les toca |
+| TRN-F-01 | Lista de torneos, crear/unirse y contador de participantes | FE | M | TRN-B-01 | Visible y usable |
+| TRN-F-02 | Vista del bracket (rondas, cruces, ganadores) | FE | M | TRN-B-03 | Se entiende de un vistazo |
+| TRN-F-03 | Pantalla de espera/turno y resultado final del torneo | FE | M | TRN-B-05 | Flujo completo visible |
+
+#### 📊 Gamificación — logros (0 pts)
+
+_Logros y catálogo. El XP / progression ya puntúa dentro del minor de estadísticas._
+
+| ID | Tarea | Capa | Est. | Depende de | Hecho cuando |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| STAT-B-05 | Catálogo de logros + seeding (first_blood, survivor, hat_trick, win_streak, marathon) | DB | M | DB-11 | 5+ logros definidos |
+| STAT-B-06 | Evaluación de logros al terminar partida + evento de logro desbloqueado | BE, RT | M | STAT-B-05, GAME-B-13 | Logro llega al cliente en vivo |
+| STAT-B-07 | `GET /api/users/:username/achievements` y propias | BE | S | STAT-B-05 | Logros con fecha de obtención |
+| STAT-F-04 | Vista de logros (bloqueado/desbloqueado) y toast al desbloquear en partida | FE | M | STAT-B-07, STAT-B-06 | Toast + perfil actualizado |
+
+#### 💬 Chat avanzado (0 pts)
+
+_Typing indicators, historial paginado y bloqueo de usuarios._
+
+| ID | Tarea | Capa | Est. | Depende de | Hecho cuando |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| CHAT-B-04 | Historial de conversación paginado (global y privado) | BE | S | CHAT-B-01 | Scroll hacia arriba carga más |
+| CHAT-B-05 | Indicador de "escribiendo…" con throttle en servidor | RT | S | CHAT-B-03 | No se inunda por escribir rápido |
+| CHAT-B-07 | Bloquear usuario impide recibir/enviar mensajes | BE | S | CHAT-B-03 | Bloqueo efectivo en ambos sentidos |
+| CHAT-F-05 | Indicador de escribiendo y badge de no leídas | FE | S | CHAT-B-05, CHAT-B-07 | Señal visible en la lista |
+
+#### 🎮 Customización — power-ups (0 pts)
+
+_Recogibles con efecto real en partida. `GAME-B-16` (blast radius, velocidad de tick) **sí** se mantiene en el bloque 5 porque el subject lo nombra como requisito de *clear rules*._
+
+| ID | Tarea | Capa | Est. | Depende de | Hecho cuando |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| GAME-B-17 | Power-ups / bloques especiales | BE | M | GAME-B-16 | Recogibles con efecto real |
+
+> **Regla de los extras:** si una de estas tareas no está **completamente funcional**, no puede reclamar un punto substitute. El subject solo cuenta módulos plenos: _non-functional or incomplete modules = 0 points_.
 
 ---
 
@@ -575,36 +676,74 @@ Estos archivos se tocan **una persona a la vez**, avisando en el canal del equip
 
 ## 7. Mapa de puntos del subject 42 → tareas
 
-| Módulo del subject                        | Tipo  |  Pts   | Tareas que lo hacen posible                                        |
-| :---------------------------------------- | :---- | :----: | :----------------------------------------------------------------- |
-| Frameworks (frontend + backend)           | Major |   2    | FE-01…FE-05, SHR-04, SHR-05                                        |
-| Real-time con WebSockets                  | Major |   2    | RT-01…RT-11, RT-F-01…RT-F-05                                       |
-| User Interaction (chat + perfil + amigos) | Major |   2    | M8 completo + USER-B-03, USER-B-05, USER-B-06                      |
-| User Management estándar                  | Major |   2    | M3 completo + USER-B-02, USER-B-03, USER-B-08                      |
-| Web-based game                            | Major |   2    | M6 + M13                                                           |
-| Remote players                            | Major |   2    | GAME-B-10…GAME-B-15, GAME-F-11, QA-05                              |
-| Multiplayer 3+                            | Major |   2    | M7 + GAME-B-05 (colisiones), QA-03, QA-05                          |
-| AI Opponent                               | Major |   2    | M11 completo                                                       |
-| ORM                                       | Minor |   1    | M2 completo                                                        |
-| Game statistics & match history           | Minor |   1    | STAT-B-01…STAT-B-04, STAT-F-01, STAT-F-02                          |
-| OAuth 2.0                                 | Minor |   1    | AUTH-B-01, DB-02 + flujo OAuth (**sin planificar**: añadir módulo) |
-| **Total objetivo**                        |       | **19** | Mandatory 14 cubiertos con margen                                  |
+_Fuente de verdad: `SET-UP.md` §2. Esta tabla es su reflejo task a task._
 
-**Bonus (máx. 5, solo si los 14 anteriores están validados):**
+### Mandatory — 14 puntos (7 Major)
 
-| Bonus                          | Tipo  | Pts | Tareas                                                                                            |
-| :----------------------------- | :---- | :-: | :------------------------------------------------------------------------------------------------ |
-| Game statistics / leaderboard  | Minor |  1  | M9                                                                                                |
-| Torneo                         | Minor |  1  | M10                                                                                               |
-| AI Opponent                    | Major |  2  | M11                                                                                               |
-| 2FA (TOTP)                     | Minor |  1  | Columnas `twoFaSecret`/`twoFaEnabled` ya existem en el schema (**sin planificar**: añadir módulo) |
-| Multi-idioma                   | Minor |  1  | FE-06                                                                                             |
-| Design system (10 componentes) | Minor |  1  | FE-02                                                                                             |
-| Chat avanzado                  | Minor |  1  | CHAT-B-05, CHAT-B-07, CHAT-F-05                                                                   |
+| #   | Módulo (wording del subject)                     | Tipo  |  Pts | Tareas que lo hacen posible                                                     |
+| :-- | :---------------------------------------------- | :---- | --: | :--------------------------------------------------------------------------- |
+| 1   | Use a framework for both the frontend and backend | Major |   2 | FE-01…FE-05, SHR-04, SHR-05 · backend NestJS + frontend React                |
+| 2   | Implement real-time features using WebSockets     | Major |   2 | RT-01…RT-11, RT-F-01…RT-F-05                                                    |
+| 3   | Allow users to interact with other users          | Major |   2 | M8 completo + USER-B-03, USER-B-05, USER-B-06                                  |
+| 4   | Standard user management and authentication       | Major |   2 | M3 + M4 completos + USER-B-02, USER-B-03, USER-B-08                            |
+| 5   | Implement a complete web-based game               | Major |   2 | M6 + M13 (motor autoritativo, HUD, condiciones de victoria)                    |
+| 6   | Remote players                                   | Major |   2 | RT-08, GAME-B-14, GAME-F-05, GAME-F-11, QA-06                                  |
+| 7   | Multiplayer game with 3 or more players           | Major |   2 | M7 + GAME-B-05, GAME-F-09, QA-03, QA-05                                        |
+|     | **Subtotal**                                     |       | **14** | |
 
-> **Decisión pendiente del PO:** elegir un máximo de 5 puntos de bonus (los que caben). Los que no se elijan salen del tablero.
+### Bonus — 5 puntos (5 Minor)
 
----
+_Solo se puntúan si los 14 mandatory están validados._
+
+| #   | Módulo (wording del subject)          | Tipo  | Pts | Tareas que lo hacen posible                                                      |
+| :-- | :----------------------------------- | :---- | --: | :---------------------------------------------------------------------------- |
+| 1   | Use an ORM for the database           | Minor |   1 | M2 completo (Prisma + `migrate dev` + `migrate deploy`)                      |
+| 2   | Support for multiple languages (3+)   | Minor |   1 | FE-06 (EN/ES/IT + switcher en el header + preferencia persistente)             |
+| 3   | Custom-made design system (10+ comp.) | Minor |   1 | FE-02 (10 componentes) + FE-01 (tokens Tailwind documentados)                 |
+| 4   | Game statistics and match history     | Minor |   1 | STAT-B-01…STAT-B-04, STAT-F-01, STAT-F-02, STAT-F-03, GAME-B-13               |
+| 5   | Implement spectator mode for games    | Minor |   1 | M16 completo (SPEC-B-01…SPEC-B-04, SPEC-F-01…SPEC-F-03)                      |
+|     | **Subtotal**                          |       | **5** | |
+
+| Componente            | Puntos |
+| :-------------------- | -----: |
+| Mandatory (7 Major)   |     14 |
+| Bonus (5 Minor)       |      5 |
+| **Total**             | **19** |
+
+### Extras — 0 puntos, no reclamados
+
+_El bonus ya está tope. Estos extras **no** se listan en el README como módulos; solo se documentan en Features. Sirven como seguro: si un minor de bonus falla en la evaluación, un extra ya construido y **funcional** puede reclamarse en su lugar._
+
+| Extra                                        | Tipo  | Pts si se reclama | Tareas                                          |
+| :------------------------------------------- | :---- | ---------------: | :---------------------------------------------- |
+| Practice Mode — 1 vs 1 vs bot                 | —     |        **0 (nunca)** | AI-01…AI-05, AI-07 · **cola y sala separadas**   |
+| Game customization options                    | Minor |                 1 | GAME-B-16, GAME-B-17                             |
+| Advanced chat features                        | Minor |                 1 | CHAT-B-05, CHAT-B-07, CHAT-F-05                 |
+| Complete 2FA (TOTP)                           | Minor |                 1 | AUTH-B-01 + módulo TOTP (sin planificar)         |
+| Remote authentication with OAuth 2.0          | Minor |                 1 | DB-02 + flujo OAuth (sin planificar)             |
+| Gamification (achievements, XP, badges)       | Minor |                 1 | STAT-B-05…STAT-B-07, STAT-F-04, STAT-F-05       |
+| Advanced permissions system (RBAC)            | Major |                 2 | AUTH-B-10 + `RolesGuard` (sin planificar)        |
+| Public API with secured API key               | Major |                 2 | Módulo API aparte (sin planificar)               |
+
+> **Hard rule — Practice Mode:** el bot es un **input producer** que emite los mismos eventos `move`/`drop_bomb` que un humano, y vive en una **cola y sala propias**. Los lobbies humanos **nunca** se rellenan con bots: hacerlo haría parecer falsos los módulos *Remote players* y *Multiplayer 3+*, y costaría 4 puntos. Sus partidas se marcan `vs Bot` para no contaminar el leaderboard humano.
+
+### Requisitos de evaluación que NO son módulos
+
+_Puntuados por separado en `EVAL.md`. Un módulo no los cubre por arrastre._
+
+| Requisito                                     | Tareas                                                    |
+| :-------------------------------------------- | :-------------------------------------------------------- |
+| Styling solution (CSS framework, no CSS solo) | FE-01                                                      |
+| Database design (esquema claro y explicable)  | DB-01, DB-03, DB-12 (ERD en el README)                    |
+| Environment variables (`.env` gitignored)      | INF-08, INF-09, CFG-01                                     |
+| Secure connections (HTTPS + WSS)               | INF-05, INF-07, INF-12                                     |
+| Form validation (ambos lados)                  | AUTH-B-02, AUTH-B-03, CHAT-F-06                            |
+| Browser compatibility (sin errores ni warnings) | QA-04                                                      |
+| Privacy Policy y Terms of Service              | DOC-01                                                     |
+| Deployment con un solo comando                 | INF-04, INF-06                                             |
+| Git history (commits de los 4)                 | SHR-06                                                      |
+| README completo (11 secciones)                 | DOC-02, DOC-03, DOC-04, DOC-05, DOC-06                     |
+| Contribuciones individuales y live modification | DOC-06, DOC-09                                              |
 
 ## 8. Riesgos y mitigaciones
 
@@ -637,10 +776,17 @@ Estos archivos se tocan **una persona a la vez**, avisando en el canal del equip
 - [ ] Partida de 4 jugadores en 4 navegadores, sin desync, con reconexión (`QA-05`, `QA-06`).
 - [ ] Chat, amigos y perfiles funcionando (`M8`, `USER-B-05`).
 - [ ] Estadísticas y leaderboard alimentados por partidas reales (`M9`).
-- [ ] Páginas legales accesibles desde el footer (`DOC-01`).
+- [ ] **Bonus 1 — ORM:** esquema aplicado con migraciones versionadas y `migrate deploy` en producción (`DB-05`, `DB-06`).
+- [ ] **Bonus 2 — i18n:** EN/ES/IT cambiables en caliente con el switcher en el header y la preferencia persistente (`FE-06`).
+- [ ] **Bonus 3 — Design system:** ≥10 componentes reutilizables y tokens documentados en el README (`FE-01`, `FE-02`).
+- [ ] **Bonus 4 — Stats:** W/L, historial paginado, progresión de XP y leaderboard con datos reales (`STAT-F-01`, `STAT-F-02`, `STAT-F-03`, `STAT-F-05`).
+- [ ] **Bonus 5 — Spectator:** entrar a una partida en curso y ver el tablero completo sin input (`QA-11`).
+- Páginas legales accesibles desde el footer (`DOC-01`).
 - [ ] `README.md` con los 11 apartados que pide el subject (`DOC-02`…`DOC-06`).
 - [ ] Wiki al día y coherente con el código (`DOC-07`).
 - [ ] Cada persona sabe explicar su parte y el conjunto (`DOC-09`).
+
+**Fuera de esta lista:** ninguna tarea extra (`AI-*`, `TRN-*`, `CHAT-B-04/05/07`, `CHAT-F-05`, `STAT-B-05/06/07`, `STAT-F-04`, `GAME-B-17`) es requisito para el Done del proyecto. Viven en §4.1 / §5.1 y no se demuestran en la evaluación salvo que un bonus falle.
 
 ---
 
@@ -655,6 +801,5 @@ Estos archivos se tocan **una persona a la vez**, avisando en el canal del equip
 
 ---
 
-_Documento generado a partir del estado real del repositorio en `main` @ `92889e5`, del schema de Prisma, del compose/Makefile y de la wiki del proyecto (HOME, ROADMAP, FASE1, SET-UP, STACK_DECISIONS, FRONTEND_UNDERSTAND, SUBJECT)._
-_Última actualización: tras integrar el commit `92889e5` (módulos `health`/`users`/`auth`, argon2 y `class-validator`). Ver §1.3 para la deuda que dejó._
+_Documento generado a partir, del schema de Prisma, del compose/Makefile y de la wiki del proyecto (EVAL, MAIN_PLAN,SET_UP, SUBJECT)._
 _Nota de vocabulario: los antiguos "rangos/ondas" se llaman ahora **bloques**. No confundirlos con las "fases" de `FASE1.md`, que son otra cosa._
