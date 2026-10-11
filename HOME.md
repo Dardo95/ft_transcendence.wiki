@@ -42,6 +42,7 @@ Navigate through the wiki pages below to understand our technical decisions and 
 - [[EVAL]] - Evaluation criteria and scoring for the project.
 - [[FRONTEND_ARQUITECTURE]] - Overview of frontend architecture, state management, and rendering pipeline.
 - [[FRONTEND_PLAN]] - Detailed plan for frontend architecture, state management, and rendering.
+- [[FRONTEND_STYLE]] - Styling plan, structure of pages, colors, etc.
 - [[GUIDE_GHPROJECTS]] - Guide for GithubProject
 - [[MAIN_PLAN]] - ✨ High-level roadmap and feature prioritization for the project. ✨
 - [[SET-UP]] - Initial setup instructions and environment configuration.
