@@ -39,9 +39,9 @@ _Fuente de verdad: `SET-UP.md` §2. Total **19 = 14 mandatory + 5 bonus**._
 | ----- | ---------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | Major | Frameworks · WebSockets · User interaction · User management · Complete game · Remote players · Multiplayer 3+                     | **14** |
 | Minor | ORM · i18n (3+ idiomas) · Game customization · Game stats & match history · Spectator mode                                         | **5**  |
-| Extra | Torneos · AI Bot (no modulo) · 2FA · OAuth · Gamification · Public API · Chat avanzado · Design system (10+) — **no suman puntos** | **0**  |
+| Extra | Torneos · AI Opponent (Major 2) · 2FA · OAuth · Gamification · Public API · Chat avanzado · Design system (13 primitivas) — **módulos reales; no suman al total por el tope de 5 bonus** | **0**  |
 
-**Los bloques 0–4 construyen los 14 mandatory. El bloque 5 cierra los 5 bonus.** Los extras están al final del bloque 5 y no se listan en el README como módulos.
+**Los bloques 0–4 construyen los 14 mandatory. Los 5 bonus son ORM, i18n, game customization, game stats y spectator.** Design system queda como sexto minor/seguro: vale 1 pt como módulo, pero no suma sobre 19. Los extras están al final del bloque 5 y no se listan en el README como módulos.
 
 ## Bloque 0
 
@@ -78,8 +78,8 @@ _Núcleo compartido._
 
 | ID        | Check | Login              | Tarea                                                                                                                                                  | Capas  | Est. | Depende de | Hecho cuando                                             |
 | :-------- | :---- | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :--- | :--------- | :------------------------------------------------------- |
-| SHR-02    | ⬜    | —                  | Implementar los tipos base: `UserPublic`, `AuthUser`, `PlayerDTO`, `BombDTO`, `TileDTO`, `GameState`, `ClientToServerEvents`, `ServerToClientEvents`   | BE, FE | M    | SHR-01     | El mismo tipo compila en ambos proyectos                 |
-| SHR-05    | ✅    | ozamora-, brivera  | Crear estructura frontend `src/{api,components,pages,stores,game,locales,types}`                                                                       | FE     | S    | SHR-03     | Carpetas creadas + README de cada una                    |
+| SHR-02    | 🟡    | —                  | Implementar los tipos base: `UserPublic`, `AuthUser`, `PlayerDTO`, `BombDTO`, `TileDTO`, `GameState`, `ClientToServerEvents`, `ServerToClientEvents` — ya existen `UserPublic`, `AuthCredentials`, `AuthResponse`, `PlayerDTO`, `BombDTO` y `GameState`; faltan `AuthUser`, `TileDTO` y los eventos | BE, FE | M    | SHR-01     | El mismo tipo compila en ambos proyectos                 |
+| SHR-05    | 🟡    | ozamora-, brivera  | Estructura real frontend `src/{api,components,pages,stores,locales,features/game}`; faltan `src/types`, `src/game` y README por carpeta (`frontend/README.md` sigue siendo el de Vite) | FE     | S    | SHR-03     | Carpetas creadas + README de cada una                    |
 | SHR-07    | ⬜    | —                  | Checklist de revisión por capa (qué debe mirar el revisor en DB / BE / FE / INFRA)                                                                     | —      | XS   | SHR-06     | Checklist usada en 3 reviews reales                      |
 | SHR-08    | ⬜    | —                  | Cargar todas las IDs de este documento al tablero (GitHub Projects) con columnas y etiquetas                                                           | —      | XS   | SHR-06     | Enlace al tablero en la wiki                             |
 | DB-02     | ✅    | raperez-           | Decidir el modelado de OAuth (`oauthProvider`/`oauthId` con índice único compuesto o tabla propia)                                                     | DB     | S    | DB-01      | Decisión documentada + aplicada                          |
@@ -119,20 +119,20 @@ _Auth end-to-end + shell de la app._
 | AUTH-B-11 | ⬜    | —                 | Hardening: helmet, límite de tamaño de body, rate limit en `/auth/login` y `/auth/register`                      | BE      | S    | AUTH-B-05            | 429 tras N intentos; headers de helmet presentes                 |
 | AUTH-B-12 | ⬜    | —                 | Tests unitarios (hash/verify, expiración, DTOs) y e2e del flujo completo con cookies                             | QA      | M    | AUTH-B-08            | Suite e2e en verde                                               |
 | AUTH-B-13 | ⬜    | —                 | Código de error estable para sesión expirada (p. ej. `SESSION_EXPIRED`) que el front pueda diferenciar           | BE      | XS   | AUTH-B-08            | Front distingue "expirada" de "sin sesión"                       |
-| AUTH-F-01 | ✅    | ozamora-, brivera | Instalar `axios`, `zustand`, `react-router-dom`, `socket.io-client`                                              | FE      | S    | —                    | Deps instaladas y `pnpm run build` en verde                      |
-| AUTH-F-02 | ✅    | brivera, ozamora  | `src/api/client.ts`: `baseURL` desde `VITE_API_URL`, `withCredentials:true`, interceptor de 401                  | FE      | S    | SHR-05               | Ningún componente hace `fetch` a pelo                            |
-| AUTH-F-03 | 🟡    | —                 | `useAuthStore` (user, isLoading, error) + `checkAuth()` en el arranque de la app                                 | FE      | M    | AUTH-F-02            | F5 mantiene la sesión si la cookie es válida                     |
+| AUTH-F-01 | ✅    | ozamora-, brivera | Instalar `zustand`, `react-router-dom`, `socket.io-client` (HTTP con `fetch` nativo; `axios` descartado)          | FE      | S    | —                    | Deps instaladas y `pnpm run build` en verde                      |
+| AUTH-F-02 | ✅    | brivera, ozamora  | `src/api/api.ts`: `baseURL` desde `VITE_API_URL`, `credentials:'include'`, manejo de 401 en `apiFetch` (sin interceptor) | FE      | S    | SHR-05               | Ningún componente hace `fetch` a pelo                            |
+| AUTH-F-03 | ✅    | —                 | `useAuthStore` (user, isLoading, error) + `checkAuth()` en el arranque de la app                                 | FE      | M    | AUTH-F-02            | F5 mantiene la sesión si la cookie es válida                     |
 | AUTH-F-04 | 🟡    | —                 | Página de login: validación de formulario, estados de carga y error, foco al error                               | FE      | M    | AUTH-F-03            | Login válido → ruta de juego                                     |
 | AUTH-F-05 | 🟡    | —                 | Página de registro: validación (email, username, contraseña, confirmación) y feedback de errores del server      | FE      | M    | AUTH-B-04            | Errores del backend se muestran sin crashear                     |
 | AUTH-F-06 | 🟡    | —                 | `<ProtectedRoute>` + redirección con `?redirect=` para volver a la ruta pedida                                   | FE      | S    | AUTH-F-04            | Ruta protegida sin sesión → `/login` y vuelve al destino         |
 | AUTH-F-07 | 🟡    | —                 | Manejo de sesión expirada: limpiar store, aviso y redirección                                                    | FE      | S    | AUTH-B-13, AUTH-F-03 | Al expirar el JWT el usuario vuelve a login limpio               |
 | AUTH-F-08 | ⬜    | —                 | Test manual documentado: registro → login → F5 → sesión persistente (cookie HttpOnly no visible en JS)           | QA      | XS   | AUTH-F-06            | Checklist en verde y video/screenshot                            |
-| FE-02     | ⬜    | —                 | Design system mínimo: `Button`, `Input`, `Card`, `Modal`, `Toast`, `Badge`, `Spinner`, `Avatar`, `Tabs`, `Table` | FE      | M    | FE-01                | 10 componentes reutilizables (módulo menor)                      |
-| FE-03     | ⬜    | —                 | Layout shell: Navbar + Footer con enlaces legales + contenedor responsive                                        | FE      | M    | FE-02, AUTH-F-03     | Navegación real en todas las vistas                              |
-| FE-04     | ⬜    | —                 | Router con rutas y pantalla 404 / error boundary                                                                 | FE      | M    | SHR-05               | URL desconocida muestra 404                                      |
-| FE-05     | ⬜    | —                 | Estados de carga (skeletons) y manejo global de errores                                                          | FE      | S    | FE-04                | Ninguna acción deja la UI colgada                                |
-| FE-08     | ⬜    | —                 | Responsive: revisión en móvil y tablet de todas las vistas                                                       | FE      | S    | FE-03                | Sin desbordes horizontales                                       |
-| FE-09     | ⬜    | —                 | Sustituir el starter de Vite (`App.tsx`) por el shell real y borrar assets del scaffold                          | FE      | S    | FE-03                | No queda rastro de "Get started"                                 |
+| FE-02     | ✅    | ozamora-, brivera | Design system con las 13 primitivas existentes (`button`, `input`, `card`, `textarea`, `label`, `separator`, `dropdown-menu`, `field`, `input-group`, `bubble`, `message`, `message-scroller`, `icons`); documentar paleta, tipografía e iconos. **No se construyen** Modal/Toast/Badge/Spinner/Avatar/Tabs/Table | FE      | S    | FE-01                | 10+ componentes reutilizables (13) documentados y usados en la app |
+| FE-03     | ✅    | —                 | Layout shell: Navbar + Footer con enlaces legales + contenedor responsive                                        | FE      | M    | FE-02, AUTH-F-03     | Navegación real en todas las vistas                              |
+| FE-04     | 🟡    | —                 | Router con rutas y pantalla 404 / error boundary                                                                 | FE      | M    | SHR-05               | URL desconocida muestra 404                                      |
+| FE-05     | 🟡    | —                 | Estados de carga (skeletons) y manejo global de errores                                                          | FE      | S    | FE-04                | Ninguna acción deja la UI colgada                                |
+| FE-08     | 🟡    | —                 | Responsive: revisión en móvil y tablet de todas las vistas                                                       | FE      | S    | FE-03                | Sin desbordes horizontales                                       |
+| FE-09     | ✅    | —                 | Sustituir el starter de Vite (`App.tsx`) por el shell real y borrar assets del scaffold                          | FE      | S    | FE-03                | No queda rastro de "Get started"                                 |
 | FE-10     | 🟡    | ozamora-, brivera | Branding: favicon, título y textos de cabecera propios                                                           | FE      | XS   | FE-03                | Identidad del proyecto en el navegador                           |
 | RT-02     | 🟡    | raperez-          | `EventsGateway` base con `handleConnection` / `handleDisconnect` y namespace                                     | RT      | M    | RT-01                | Reconexión y cierre sin fugas                                    |
 | RT-03     | 🟡    | raperez-          | Autenticar el handshake: parsear cookie del handshake, validar JWT, rechazar con `next(error)`                   | RT      | M    | AUTH-B-07            | Socket sin cookie válida no entra                                |
@@ -155,7 +155,7 @@ _Auth end-to-end + shell de la app._
 | INF-05    | ⬜    | —                 | Verificar HTTPS y WSS a través de Nginx (8443) con curl y navegador                                              | INFRA   | S    | INF-04               | `curl -k https://localhost:8443/api/health` → 200                |
 | INF-10    | ⬜    | —                 | Script de seed ejecutable en dev (usuarios demo, logros base)                                                    | INFRA   | M    | DB-11                | `make seed` deja datos de prueba                                 |
 | QA-02     | ⬜    | —                 | Tests e2e del flujo de auth: registro → login → cookie → `/me` → logout                                          | QA      | M    | AUTH-B-12            | Suite e2e en verde                                               |
-| DOC-01    | ⬜    | —                 | Páginas `/terms-of-service` y `/privacy-policy` con contenido real y enlaces en el footer (**obligatorio 42**)   | FE, DOC | M    | FE-03                | Ambas visibles desde el footer, con texto propio                 |
+| DOC-01    | 🟡    | —                 | Páginas `/terms-of-service` y `/privacy-policy` con contenido real y enlaces en el footer (**obligatorio 42**) — rutas y links listos; contenido sigue en "Vista en construcción" | FE, DOC | M    | FE-03                | Ambas visibles desde el footer, con texto propio                 |
 
 _Al cerrar este bloque ya debe existir la base de autenticación completa, el arranque de la app con shell real, la navegación protegida, la sesión persistente por cookie y la base del gateway real-time. Es el punto en el que el proyecto deja de ser starter y empieza a parecer una app conectada de verdad._
 
@@ -192,8 +192,8 @@ _Vertical jugable mínima._
 | LOBBY-B-01 | ⬜    | —     | Sala en memoria: id, jugadores, slots, estado y configuración                           | BE    | M    | RT-02                | Estructura probable y con TTL                          |
 | LOBBY-B-02 | ⬜    | —     | Eventos de sala: crear, unirse, salir, listar (con límite de 4)                         | RT    | M    | LOBBY-B-01           | 5º jugador rechazado con error claro                   |
 | LOBBY-B-03 | ⬜    | —     | Ready/unready + arranque cuando hay mínimo de jugadores                                 | RT    | S    | LOBBY-B-02           | Cuenta atrás y arranque                                |
-| LOBBY-F-01 | ⬜    | —     | Vista de salas: listar, crear, unirse, con estado en vivo                               | FE    | M    | LOBBY-B-02           | Refleja cambios sin recargar                           |
-| LOBBY-F-02 | ⬜    | —     | Sala de espera: slots, ready, countdown y chat rápido                                   | FE    | M    | LOBBY-B-03           | Se ve quién está listo y cuántos faltan                |
+| LOBBY-F-01 | 🟡    | —     | Vista de salas: listar, crear, unirse, con estado en vivo — hoy el lobby se autocrea en `lobby:sync`; `createLobby` existe en el store pero no se usa | FE    | M    | LOBBY-B-02           | Refleja cambios sin recargar                           |
+| LOBBY-F-02 | 🟡    | —     | Sala de espera: slots, ready, countdown y chat rápido — slots y host visibles; faltan ready, countdown y chat rápido | FE    | M    | LOBBY-B-03           | Se ve quién está listo y cuántos faltan                |
 
 _Cuando este bloque esté cerrado ya debería existir una vertical jugable mínima: salas, entrada a partida, mapa reproducible, movimiento, bombas, explosiones, muerte, victoria, cliente visual y una base de lobby suficiente para empezar a probar el juego en serio._
 
@@ -210,8 +210,8 @@ _Chat básico, amigos, perfiles, guardado de partida y las estadísticas **que p
 | CHAT-F-01  | 🟡    | raperez- | `useChatStore` + `chatApi`                                                               | FE     | S    | AUTH-F-02                    | Estado accesible desde cualquier vista           |
 | CHAT-F-02  | 🟡    | raperez- | Chat global con autoscroll y estado vacío                                                | FE     | M    | CHAT-B-02                    | Mensajes nuevos sin recargar                     |
 | CHAT-F-03  | ⬜    | —        | Chat privado con lista de conversaciones y contador de no leídas                         | FE     | M    | CHAT-B-03                    | No se mezclan conversaciones                     |
-| CHAT-F-04  | ⬜    | —        | Chat integrado dentro de la vista de partida y de la sala                                | FE     | S    | CHAT-F-02                    | Se usa durante la partida                        |
-| CHAT-F-06  | ⬜    | —        | Renderizado seguro (sin `dangerouslySetInnerHTML` sin sanear) + test de XSS              | QA     | S    | CHAT-F-02                    | Un `<script>` enviado aparece como texto         |
+| CHAT-F-04  | 🟡    | —        | Chat integrado dentro de la vista de partida y de la sala — integrado en el lobby, no en `GamePage` | FE     | S    | CHAT-F-02                    | Se usa durante la partida                        |
+| CHAT-F-06  | 🟡    | —        | Renderizado seguro (sin `dangerouslySetInnerHTML` sin sanear) + test de XSS — React escapa por defecto; falta el test | QA     | S    | CHAT-F-02                    | Un `<script>` enviado aparece como texto         |
 | USER-B-04  | ⬜    | —        | Buscar usuarios con paginación y filtro                                                  | BE     | S    | USER-B-01                    | `?q=&page=&limit=` responde paginado             |
 | USER-B-05  | ⬜    | —        | `FriendshipService`: solicitar, aceptar, rechazar, eliminar, bloquear                    | BE     | M    | DB-03                        | Máquina de estados completa                      |
 | USER-B-06  | ⬜    | —        | `GET /api/users/me/friends` con estado online de cada amigo                              | BE     | S    | USER-B-05, RT-05             | Lista con online/offline real                    |
@@ -254,6 +254,8 @@ _Los **5 minors de bonus**, el pulido y el README de evaluación. **Aquí no hay
 
 **⚠️ Orden dentro del bloque:** `SPEC-*` y `FE-06` dan puntos; el resto es pulido y documentación. No dejes los extras por delante.
 
+**⚠️ `SPEC-*`, `GAME-B-16` y `STAT-*` requieren una partida jugable (`GAME-B-01..15`, `GAME-F-*`). Sin eso valen 0.**
+
 ### Bonus spectator (1 pt) — módulo M16
 
 | ID        | Check | Login | Tarea                                                                                                  | Capas | Est. | Depende de            | Hecho cuando                                                                    |
@@ -278,13 +280,13 @@ _Los **5 minors de bonus**, el pulido y el README de evaluación. **Aquí no hay
 | :-------- | :---- | :---- | :------------------------------------------------------------------------------------------------- | :---- | :--: | :--------- | :------------------------ |
 | STAT-F-05 | ⬜    | —     | Indicador de nivel y progreso de XP en perfil y navbar (**progression**, parte del minor de stats) | FE    |  S   | STAT-B-04  | Barra de progreso visible |
 
-_Los otros dos puntos (ORM y design system) ya se cerraron en los bloques 1 y 2: `DB-*` completa M2 y `FE-02` da los 10 componentes. Se validan en `QA-10`, no se reconstruyen._
+_Los 5 minors son ORM, i18n, game customization, game stats y spectator. Design system (`FE-02`) es el sexto minor/seguro: vale 1 pt como módulo, pero no suma sobre 19 por el tope de 5 bonus. Se valida en `QA-10`, no se reconstruye._
 
 ### Pulido y requisitos que no son módulos
 
 | ID        | Check | Login | Tarea                                                                                            | Capas | Est. | Depende de | Hecho cuando                    |
 | :-------- | :---- | :---- | :----------------------------------------------------------------------------------------------- | :---- | :--: | :--------- | :------------------------------ |
-| FE-07     | ⬜    | —     | Accesibilidad básica: foco visible, labels, contraste y teclado en menús y modales               | FE    |  M   | FE-02      | Se navega todo con teclado      |
+| FE-07     | 🟡    | —     | Accesibilidad básica: foco visible, labels, contraste y teclado en menús y modales — hay `aria-label`, roles y foco visible; falta teclado completo en drawer/dropdown | FE    |  M   | FE-02      | Se navega todo con teclado      |
 | GAME-B-16 | ⬜    | —     | Personalización del motor: blast radius, nº de bombas, velocidad y velocidad de tick por partida | BE    |  M   | GAME-B-06  | Configuración aplica en partida |
 
 ### Cierre y evaluación
@@ -311,7 +313,7 @@ _Al cerrar este bloque: los 7 Major validados en demo, los 5 Minor de bonus func
 
 ## Extras — fuera del plan (0 puntos)
 
-_Estas **no son un bloque** y no se puntúan. No bloquean nada. Se cogen solo si los 14 mandatory y los 5 bonus están validados y un bonus falla en la evaluación. Todas dependen de trabajo ya cerrado en los bloques 0–5. Ver `MAIN_PLAN.md` §4.1 y §5.1._
+_No suman al total de 19 por el tope de 5 bonus. Son módulos reales del subject (**Minor 1 pt**; AI Opponent es **Major 2 pts**) y sirven como reemplazo/seguro si uno de los 5 bonus falla. No bloquean nada. Se cogen solo si los 14 mandatory y los 5 bonus están validados y un bonus falla en la evaluación. Todas dependen de trabajo ya cerrado en los bloques 0–5. Ver `MAIN_PLAN.md` §4.1 y §5.1._
 
 ### Practice Mode — 1 vs 1 vs bot
 
