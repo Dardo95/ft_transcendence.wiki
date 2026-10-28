@@ -532,7 +532,7 @@ Para cumplir con el requerimiento de soporte multi-idioma (mínimo 3 idiomas: ES
 // frontend/src/locales/en.ts
 export const en = {
   app: {
-    title: "Kitchen Mayhem — Bomberman",
+    title: "ft_bomberman",
     connecting: "Connecting to server...",
   },
   auth: {
@@ -551,7 +551,7 @@ export const en = {
 // frontend/src/locales/es.ts
 export const es: typeof en = {
   app: {
-    title: "Kitchen Mayhem — Bomberman",
+    title: "ft_bomberman",
     connecting: "Conectando al servidor...",
   },
   auth: {
@@ -570,7 +570,7 @@ export const es: typeof en = {
 // frontend/src/locales/it.ts
 export const it: typeof en = {
   app: {
-    title: "Kitchen Mayhem — Bomberman",
+    title: "ft_bomberman",
     connecting: "Connessione al server...",
   },
   auth: {

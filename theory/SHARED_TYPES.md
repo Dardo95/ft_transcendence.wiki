@@ -1,6 +1,6 @@
 # Especificación de Tipos Compartidos (`@transcendence/shared`)
 
-Este documento define la frontera de datos para **ft_transcendence: Bomberman (Kitchen Mayhem)**. Establece qué modelos e interfaces deben residir en la librería compartida y cuáles deben permanecer aislados en el Backend o en el Frontend para prevenir fugas de seguridad, acoplamientos innecesarios o sobrecarga de dependencias.
+Este documento define la frontera de datos para **ft_transcendence: ft_bomberman**. Establece qué modelos e interfaces deben residir en la librería compartida y cuáles deben permanecer aislados en el Backend o en el Frontend para prevenir fugas de seguridad, acoplamientos innecesarios o sobrecarga de dependencias.
 
 ---
 
@@ -56,7 +56,7 @@ Este documento define la frontera de datos para **ft_transcendence: Bomberman (K
 
 ---
 
-### 2.4. Kitchen Lobby y Matchmaking (`lobby`)
+### 2.4. Lobby y Matchmaking (`lobby`)
 
 | Dato / Modelo                    | ¿En `shared/`? | Ubicación Recomendada | Razón Técnica                                                               |
 | :------------------------------- | :------------: | :-------------------- | :-------------------------------------------------------------------------- |

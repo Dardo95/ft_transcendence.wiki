@@ -1,4 +1,4 @@
-# KITCHEN MAYHEM
+# FT_BOMBERMAN
 
 # Version 1: Markdown
 
@@ -31,7 +31,7 @@ Aparece en todas las páginas como Home, Reglas, etc.
 
 - **Header:**
   - Botón a la izquierda que abre el panel lateral (Drawer).
-  - Título central metálico "Kitchen Mayhem".
+  - Título central metálico "ft_bomberman".
   - Selector de idioma en píldora `[ ES | EN | IT ]` a la derecha, al lado del avatar.
   - Avatar en círculo, que al pulsar abre un panel dropdown con link al Perfil o Cerrar sesión (que te lleva a `/login`).
 
@@ -198,7 +198,7 @@ Aparece en todas las páginas como Home, Reglas, etc.
 # Version 2: Text Format
 
 ```text
-*KITCHEN MAYHEM / CAOS EN LA COCINA*
+*FT_BOMBERMAN*
 
 Juego web tipo Bomberman con tematica de cocina industrial. Los chefs compiten usando ollas a presion que sueltan vapor. El mapa tiene mesas de acero inoxidables (irrompibles) y cajas de provisiones (rompibles) que sueltan cafe espresso (velocidad), fuego (alcance de vapor) y ollas extra.
 
@@ -230,7 +230,7 @@ Aparece en todos las paginas como Home, Reglas, etc.
 
 - Header:
 	- Boton a la izquierda que abre el panel lateral (Drawer).
-	- Titulo central metalico "Kitchen Mayhem".
+	- Titulo central metalico "ft_bomberman".
 	- Selector de idioma en pildora [ ES | EN | IT ] a la derecha, al lado del avatar.
 	- Avatar en circulo, que al pulsar abre un panel dropdown con link al Perfil o Cerrar sesion (que te lleva a /login).
 
