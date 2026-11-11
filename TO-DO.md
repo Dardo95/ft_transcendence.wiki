@@ -181,10 +181,10 @@ _Vertical jugable mínima._
 | GAME-F-02  | 🟡    | —     | Escena del mapa: capas de tiles, carga de assets yplaceholders                                                                                        | FE    | M    | GAME-F-01            | Mapa visible y escalable                               |
 | GAME-F-03  | 🟡     | —     | Render de jugadores (posición interpolada, color e id)                                                                                                | FE    | M    | GAME-F-01            | Los 4 jugadores se distinguen                          |
 | GAME-F-04  | 🟡     | —     | Render de bombas con temporizador y animación de explosión                                                                                            | FE    | M    | GAME-F-03            | Animaciones sincronizadas con el server                |
-| GAME-F-05  | ⬜     | —     | Interpolación de posiciones entre estados para evitar tirones                                                                                         | FE    | M    | GAME-F-03            | Movimiento fluido con latencia                         |
-| GAME-F-06  | ⬜     | —     | Input de teclado → `player_move` / `drop_bomb` (con `preventDefault`)                                                                                 | FE    | M    | GAME-F-01            | Se controla sin scroll ni repeat espurio               |
-| GAME-F-07  | ⬜     | —     | HUD: vida, bombas, alcance, tiempo y jugadores restantes                                                                                              | FE    | M    | GAME-F-03            | HUD refleja el estado real                             |
-| GAME-F-08  | ⬜     | —     | Pantallas de muerte, victoria y derrota, y vuelta al lobby                                                                                            | FE    | S    | GAME-F-07            | Flujo de fin de partida completo                       |
+| GAME-F-05  | 🟡     | —     | Interpolación de posiciones entre estados para evitar tirones                                                                                         | FE    | M    | GAME-F-03            | Movimiento fluido con latencia                         |
+| GAME-F-06  | 🟡     | —     | Input de teclado → `player_move` / `drop_bomb` (con `preventDefault`)                                                                                 | FE    | M    | GAME-F-01            | Se controla sin scroll ni repeat espurio               |
+| GAME-F-07  | 🟡     | —     | HUD: vida, bombas, alcance, tiempo y jugadores restantes                                                                                              | FE    | M    | GAME-F-03            | HUD refleja el estado real                             |
+| GAME-F-08  | 🟡     | —     | Pantallas de muerte, victoria y derrota, y vuelta al lobby                                                                                            | FE    | S    | GAME-F-07            | Flujo de fin de partida completo                       |
 | GAME-F-09  | ⬜     | —     | Rendimiento: medir FPS, pooling de objetos y sin recrear texturas por frame                                                                           | FE    | M    | GAME-F-04            | 60 FPS estables con 4 jugadores                        |
 | GAME-F-10  | ⬜     | —     | Escala del canvas y assets de mejor calidad (opcional)                                                                                                | FE    | S    | GAME-F-02            | Se ve bien a distintos tamaños                         |
 | GAME-F-11  | ⬜     | —     | Overlay de reconexión durante una caída de red                                                                                                        | FE    | S    | RT-08                | El jugador no pierde la partida en silencio            |
@@ -363,7 +363,7 @@ _No suman al total de 19 por el tope de 5 bonus. Son módulos reales del subject
 
 | ID        | Check | Login | Tarea                          | Capas | Est.  | Depende de | Hecho cuando               |
 | :-------- | :---- | :---- | :----------------------------- | :---- | :---: | :--------- | :------------------------- |
-| GAME-B-17 | ⬜     | —     | Power-ups / bloques especiales | BE    |   M   | GAME-B-16  | Recogibles con efecto real |
+| GAME-B-17 | 🟡     | —     | Power-ups / bloques especiales | BE    |   M   | GAME-B-16  | Recogibles con efecto real |
 
 > **Regla de los extras:** si una de estas no está **completamente funcional**, no puede reclamar un punto. El subject solo cuenta módulos plenos: _non-functional or incomplete modules = 0 points_. En el README van en Features, **nunca** en Modules.
 
