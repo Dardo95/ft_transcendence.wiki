@@ -144,7 +144,29 @@ const api = async (path, method = 'GET', body) => {
 };
 ```
 
-With it, every example below becomes a one-liner, e.g. `await api('/users/me')` or `await api('/users/me/blocked', 'POST', { username: 'ozamora-' })`.
+**Usage:** `api(path, method, body)`
+
+- `path`: the route **without** `/api` (the helper adds it), e.g. `'/users/me'`.
+- `method`: `'GET'` by default, so it can be omitted for reads.
+- `body`: only for endpoints that receive JSON (register, login, friend requests, blocking).
+- Each call prints the status code and the response, e.g. `200 { id: 1, username: 'brivera', … }`.
+
+Pick the line you need; pasting the whole block runs every call.
+
+```js
+await api('/health');
+await api('/users/me');
+await api('/users?q=bri&limit=5');
+await api('/users/me/friend-requests', 'POST', { username: 'ozamora-' });
+await api('/users/me/friend-requests/7/accept', 'POST');
+await api('/users/me/blocked/ozamora-', 'DELETE');
+```
+
+**Limitations:**
+
+- Reloading the page removes the helper: paste it again.
+- It only works on the app's own page (otherwise the session cookie is not sent).
+- It cannot upload the avatar (that sends a file, not JSON) nor start Google login (that is a page navigation): use their own examples below.
 
 ### Health
 
