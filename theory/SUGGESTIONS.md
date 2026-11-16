@@ -2,7 +2,7 @@
 
 - **Verdict: Fully Recommended (and standard practice)**
 - **Why:** Avoid scattering raw `fetch()` or Axios calls with hardcoded URLs across React components.
-- **Pending implementation:** Create `src/api/client.ts` with `baseURL: '/api'` and `withCredentials: true`, then group domain functions such as `authApi.login()`, `authApi.register()`, and `usersApi.getProfile()`.
+- **Status: Implemented.** `frontend/src/api/api.ts` exposes `apiFetch()` (native `fetch`, base URL from `VITE_API_URL` or `/api`, `credentials: 'include'`, shared error handling). Domain calls live in each feature's `service/` folder (e.g. `features/auth/service/authService.ts`).
 
 ### Suggestion 2: "Use TypeORM if you use TypeScript (instead of Prisma)."
 
@@ -13,5 +13,5 @@
 
 - **Status: Implemented.** Backend and frontend use `pnpm install --frozen-lockfile`.
 - Obsolete npm lockfiles were removed and ignored.
-- Docker build manifests include the pnpm workspace configuration required by pnpm 10.
+- Docker build manifests include the pnpm workspace configuration required by pnpm (the project uses pnpm 12.5.1).
 - Local `.env`, certificates, dependencies, and build output are excluded from the repository.

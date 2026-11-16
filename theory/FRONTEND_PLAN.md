@@ -137,6 +137,8 @@ Estos acrónimos se explican aquí antes de utilizarlos en el resto del document
 
 ## Estado Actual
 
+> ⚠️ **Sección histórica:** describe el frontend al principio del Bloque 2. Hoy en `main` ya hay Zustand, router, Pixi (`src/game/`), sockets `/chat` y `/game`, lobby, perfil, amigos, chat global e i18n EN/ES/IT. El estado real de cada tarea está en [[TO-DO]].
+
 - `src/App.tsx` ya monta `AppLayout` y `LoginForm`; la demo visual de Vite fue retirada.
 - `src/index.css` conserva el tema Tailwind y los estilos globales mínimos del proyecto.
 - `src/assets/` ya no contiene los assets del starter de Vite.
@@ -196,6 +198,8 @@ Crear y actualizar este documento no consume una cantidad significativa de token
 
 ### Situación Del Código
 
+> ⚠️ Histórico, igual que "Estado Actual".
+
 - El frontend conserva la base de Vite + React + TypeScript, con `AppLayout` y `LoginForm` como primera estructura propia.
 - Se retiró el contenido visual y los assets por defecto de React/Vite.
 - TailwindCSS `4.3.3`, `@tailwindcss/postcss`, PostCSS y Autoprefixer aparecen instalados en `frontend/package.json`.
@@ -207,6 +211,8 @@ Crear y actualizar este documento no consume una cantidad significativa de token
 - `wiki/` está ignorado por Git intencionadamente; el equipo copiará manualmente este archivo a su repositorio de wiki.
 
 ### Siguiente Paso Exacto
+
+> ⚠️ Histórico: estos pasos ya se hicieron. Para saber qué coger ahora, mira [[TO-DO]].
 
 El siguiente paso desbloqueado por `MAIN_PLAN.md` es `FE-02`, dentro del Bloque 2, después de `AUTH-F-01/02/03`:
 
@@ -226,10 +232,10 @@ No se implementará navegación real entre vistas en este bloque.
 FE-01 no aparece aquí porque ya está completada y validada localmente.
 
 1. **AUTH-F-01 — Dependencias de autenticación frontend**
-    - Instalar Axios, Zustand, `react-router-dom` y `socket.io-client` según `MAIN_PLAN.md`.
+    - Instalar Zustand, `react-router-dom` y `socket.io-client` según `MAIN_PLAN.md` (Axios se descartó: se usa `fetch`).
     - Validar que el build sigue funcionando.
 2. **AUTH-F-02 — Cliente HTTP**
-    - Crear el cliente común para base URL, cookies, errores e interceptores.
+    - Crear el cliente común para base URL, cookies y errores (hecho: `src/api/api.ts`, `apiFetch` con `fetch`, sin interceptores).
 3. **AUTH-F-03 — Estado de autenticación**
     - Crear el store de sesión.
     - Comprobar la sesión al iniciar la aplicación.

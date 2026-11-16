@@ -1,5 +1,13 @@
 # Guia de Desarrollo Frontend: React, Zustand, Pixi.js & Tailwind CSS
 
+> ⚠️ **Los ejemplos de código de esta guía son didácticos** y se escribieron antes de montar el frontend. En `main`:
+> - la sesión se consulta con `GET /api/auth/session`, que siempre responde 200 con `{ user }` o `{ user: null }` (no existe `/api/auth/me`);
+> - el store de auth es `src/features/auth/store/useAuthStore.ts`; los de socket e idioma, `src/stores/useSocketStore.ts` y `src/locales/useLanguageStore.ts`;
+> - los textos están en carpetas por idioma: `src/locales/{en,es,it}/{app,auth,legal,profile,project}.ts`;
+> - los componentes UI van en minúsculas (`src/components/ui/button.tsx`) y el juego vive en `src/game/` (`src/game/GameViewport.tsx`).
+>
+> Endpoints reales: [[API]]. Eventos reales: [[SOCKET_EVENTS]].
+
 **Stack Principal:** React 19, TypeScript 5+, Vite, Tailwind CSS v4, Zustand 5, Pixi.js v8, Socket.IO Client.
 
 ---
@@ -58,7 +66,7 @@ En una Single Page Application (SPA) para un juego multijugador en tiempo real c
 El frontend nunca debe inventar o duplicar las interfaces de los paquetes de red ni de los modelos de base de datos. Se consumen desde el workspace compartido:
 
 ```typescript
-// frontend/src/features/game/types/viewport.ts
+// ejemplo (no existe este archivo; los tipos del juego están en src/game/ y en @transcendence/shared)
 import type {
   GameStateDTO,
   PlayerDTO,
@@ -82,7 +90,7 @@ export type MovementIntent = Direction;
 - **Contenedores y Wrappers Visuales (`Card`, `Modal`):** **No** deben heredar de `HTMLAttributes<HTMLDivElement>`. Se define una interfaz cerrada (`{ children: React.ReactNode; className?: string }`). Esto previene malas prácticas de accesibilidad (como colocar eventos de click en un `div` en lugar de un botón interactivo).
 
 ```tsx
-// frontend/src/components/ui/Button.tsx
+// frontend/src/components/ui/button.tsx (versión real basada en shadcn)
 import React from "react";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -321,7 +329,7 @@ export const useSocketStore = create<SocketState>((set, get) => ({
 El motor gráfico WebGL debe instanciarse de manera asíncrona, sincronizarse con un contenedor del DOM mediante `ResizeObserver` y garantizar su destrucción total al desmontarse el componente.
 
 ```tsx
-// frontend/src/features/game/components/GameViewport.tsx
+// real: frontend/src/game/GameViewport.tsx
 import { useEffect, useRef } from "react";
 import { Application, Container, Graphics } from "pixi.js";
 import { useSocketStore } from "../../../stores/useSocketStore";
@@ -529,7 +537,7 @@ Para cumplir con el requerimiento de soporte multi-idioma (mínimo 3 idiomas: ES
 ### A. Diccionarios de Idioma Tipados
 
 ```typescript
-// frontend/src/locales/en.ts
+// real: frontend/src/locales/en/*.ts
 export const en = {
   app: {
     title: "ft_bomberman",
@@ -548,7 +556,7 @@ export const en = {
   },
 };
 
-// frontend/src/locales/es.ts
+// real: frontend/src/locales/es/*.ts
 export const es: typeof en = {
   app: {
     title: "ft_bomberman",
@@ -567,7 +575,7 @@ export const es: typeof en = {
   },
 };
 
-// frontend/src/locales/it.ts
+// real: frontend/src/locales/it/*.ts
 export const it: typeof en = {
   app: {
     title: "ft_bomberman",

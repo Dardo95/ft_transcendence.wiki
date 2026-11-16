@@ -1,5 +1,13 @@
 # 🎨 Arquitectura y Guía Exhaustiva del Frontend (ft_transcendence: Bomberman)
 
+> ⚠️ **Los ejemplos de código de esta guía son didácticos** y se escribieron antes de montar el frontend. En `main`:
+> - la sesión se consulta con `GET /api/auth/session`, que siempre responde 200 con `{ user }` o `{ user: null }` (no existe `/api/auth/me`);
+> - el store de auth es `src/features/auth/store/useAuthStore.ts`; los de socket e idioma, `src/stores/useSocketStore.ts` y `src/locales/useLanguageStore.ts`;
+> - los textos están en carpetas por idioma: `src/locales/{en,es,it}/{app,auth,legal,profile,project}.ts`;
+> - los componentes UI van en minúsculas (`src/components/ui/button.tsx`) y el juego vive en `src/game/` (`src/game/GameViewport.tsx`).
+>
+> Endpoints reales: [[API]]. Eventos reales: [[SOCKET_EVENTS]].
+
 Este documento centraliza toda la documentación técnica, arquitectónica y formativa del **Frontend** para el proyecto `ft_transcendence`. Está diseñado específicamente para el sub-equipo de cliente visual y motor de renderizado (`brivera` y `ozamora-`).
 
 ---
@@ -137,7 +145,7 @@ El proyecto implementa autenticación sin almacenamiento de tokens en `localStor
 3. **`credentials: 'include'` / `withCredentials: true`:** Obligatorio en cada llamada `fetch` y conexión de `Socket.io` para que el navegador adjunte automáticamente la cookie en cada petición.
 4. **`JwtAuthGuard`:** Clase guardiana en NestJS que intercepta las peticiones. Si la cookie contiene un JWT válido, permite el acceso; si no, devuelve error `401 Unauthorized`.
 
-### El Endpoint Vital: `GET /api/auth/me`
+### El Endpoint Vital: `GET /api/auth/me` (real: `GET /api/auth/session`)
 
 Cuando un usuario recarga la página con **F5**, toda la memoria de React y Zustand se destruye. Sin embargo, las cookies del navegador persisten.
 
@@ -205,7 +213,7 @@ frontend/src/
 
 ## 6. Gestión de Estado Global con Zustand
 
-### Implementación del Store de Autenticación (`stores/useAuthStore.ts`)
+### Implementación del Store de Autenticación (real: `features/auth/store/useAuthStore.ts`)
 
 ```typescript
 import { create } from "zustand";
@@ -313,7 +321,7 @@ export const useSocketStore = create<SocketStore>((set, get) => ({
 
 Para evitar conflictos en Git y textos desordenados, cada idioma se separa en un archivo `.ts` propio. TypeScript valida que ningún idioma carezca de traducciones.
 
-### Diccionario Base (`locales/es.ts`)
+### Diccionario Base (real: `locales/es/*.ts`)
 
 ```typescript
 export const es = {
@@ -337,7 +345,7 @@ export const es = {
 export type TranslationKeys = typeof es;
 ```
 
-### Diccionario en Inglés tipado estrictamente (`locales/en.ts`)
+### Diccionario en Inglés tipado estrictamente (real: `locales/en/*.ts`)
 
 ```typescript
 import { TranslationKeys } from "./es";
@@ -361,7 +369,7 @@ export const en: TranslationKeys = {
 };
 ```
 
-### Store de Idioma (`stores/useLanguageStore.ts`)
+### Store de Idioma (real: `locales/useLanguageStore.ts`)
 
 ```typescript
 import { create } from "zustand";

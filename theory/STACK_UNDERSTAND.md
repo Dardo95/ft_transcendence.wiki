@@ -146,7 +146,7 @@
 [ Jugador A (Pixi) ]          [ Nginx ]          [ NestJS (Loop) ]         [ Jugador B (Pixi) ]
          │                        │                      │                         │
    1. Pulsa "Espacio"             │                      │                         │
-      emit('drop_bomb') ─────────►│                      │                         │
+      emit('game:input') ────────►│                      │                         │
                             2. Redirige                  │                         │
                                paquete ─────────────────►│                         │
                                                          │ 3. Valida:              │
@@ -157,9 +157,11 @@
                                                          │                         │
                                   │◄─────────────────────┤                         │
                             5. Difusión global           │                         │
-                               emit('game_state')        │                         │
+                               emit('game:state')        │                         │
          │◄───────────────────────┤                      │                         │
          │                        ├───────────────────────────────────────────────►│
    6. Pixi dibuja la bomba        │                      │         6. Pixi dibuja la bomba
       en coordenada (X, Y)        │                      │            en coordenada (X, Y)
 ```
+
+> El cliente manda `game:input` con `{ action: 'place-bomb' }` y el servidor difunde `game:state` 20 veces por segundo a la sala `match:<gameId>`. La cookie solo lleva `Secure` en producción. Detalle de todos los eventos: [[SOCKET_EVENTS]].
