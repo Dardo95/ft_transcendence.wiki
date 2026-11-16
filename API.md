@@ -1,7 +1,7 @@
 # 🔌 REST API
 
 Reference of every HTTP endpoint exposed by the backend (`backend/src/**/*.controller.ts`).
-Real-time events (chat, lobby, game) go through Socket.IO and are documented in [GUIDE_SOCKET](theory/GUIDE_SOCKET.md).
+Real-time events (chat, lobby, game) go through Socket.IO and are documented in [[SOCKET_EVENTS]]. How Socket.IO is set up is explained in [[GUIDE_SOCKET]].
 
 ## General rules
 
@@ -20,7 +20,11 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 ```json
 { "id": 1, "username": "brivera", "xp": 0, "isOnline": true, "avatarUrl": null, "createdAt": "2026-11-12T18:00:00.000Z" }
 ```
-**`UserMe`** = `UserPublic` + `"email"` (only ever returned for your own account).
+**`UserPrivate`** = `UserPublic` + private fields (only ever returned for your own account):
+```json
+{ "...UserPublic": "...", "email": "brivera@example.com", "twoFaEnabled": false, "oauthProvider": null, "hasPassword": true }
+```
+`hasPassword` is `false` for Google-only accounts. `oauthProvider` is `"google"` or `null`.
 
 **`Friendship`** (raw row)
 ```json
@@ -45,6 +49,7 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 | POST | `/api/auth/register` | — | `{ email, username, password }` | **201** `{ "message": "Registration successful" }` + cookie · **400** invalid data · **409** email or username taken |
 | POST | `/api/auth/login` | — | `{ email, password }` | **200** `{ "message": "Login successful" }` + cookie · **401** `Invalid credentials` |
 | POST | `/api/auth/logout` | 🔒 | — | **200** `{ "message": "Logout successful" }`, clears the cookie |
+| GET | `/api/auth/session` | — | — | **200** always: `{ "user": UserPrivate }` with a valid cookie, `{ "user": null }` without one or if it expired |
 | GET | `/api/auth/google` | — | — | **302** redirect to Google |
 | GET | `/api/auth/google/callback` | — | query `code` (set by Google) | Sets the cookie and **302** to `/lobby` |
 
@@ -57,12 +62,18 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 
 | Method | Route | Body / Query | Response |
 |---|---|---|---|
-| GET | `/api/users/me` | — | **200** `UserMe` |
-| POST | `/api/users/me/avatar` | `multipart/form-data`, field `avatar` (PNG, JPEG or WebP, max 2 MB) | **200** `UserMe` with the new `avatarUrl` · **400** missing file or wrong type · **413** too large |
+| GET | `/api/users/me` | — | **200** `UserPrivate` |
+| PATCH | `/api/users/me` | `{ username?, email?, currentPassword? }` | **200** always, with `{ "outcome": ..., "user"?: UserPrivate }` (see below) · **400** wrong current password · **403** email of a Google-only account |
+| PATCH | `/api/users/me/password` | `{ currentPassword, newPassword }` | **200** `{ "message": "Password updated" }` · **400** wrong current password, or new = current · **403** Google-only account (no password) |
+| POST | `/api/users/me/avatar` | `multipart/form-data`, field `avatar` (PNG, JPEG or WebP, max 2 MB) | **200** `UserPrivate` with the new `avatarUrl` · **400** missing file or wrong type · **413** too large |
 | GET | `/api/users` | `?q=` (max 20, case-insensitive) `&page=` (default 1) `&limit=` (default 20, max 50) | **200** `{ "data": UserPublic[], "total": 42, "page": 1, "limit": 20 }` |
 | GET | `/api/users/:username` | — | **200** `UserPublic` · **404** |
 
 - Avatars are served at `/api/uploads/avatars/<file>` (that is the value of `avatarUrl`).
+- `PATCH /api/users/me` `outcome` values: `updated` (comes with `user`), `username_taken`, `email_taken`, `invalid_username`, `invalid_email`. Only the fields you send are changed.
+- Changing the **email** requires `currentPassword`. Sending the same email as now needs no password.
+- Changing the **username** re-issues the `access_token` cookie and updates the name on your live sockets, so chat, lobby and friends see the new name without logging in again.
+- `newPassword` follows the register rule: 8–128 chars.
 
 ---
 
@@ -70,13 +81,19 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 
 | Method | Route | Body / Query | Response | Socket event (`/chat`) |
 |---|---|---|---|---|
-| POST | `/api/users/me/friend-requests` | `{ username }` | **201** `Friendship` (`PENDING`) · **404** user · **409** yourself / already exists · **403** blocked | `friend:incoming_request` → addressee |
+| POST | `/api/users/me/friend-requests` | `{ username }` | **200** always, with an `outcome` (see below) | `friend:incoming_request` → addressee (only on `created`) |
 | GET | `/api/users/me/friend-requests` | `?type=incoming` (default) or `outgoing` | **200** `[{ id, createdAt, from: UserPublic }]` (incoming) or `[{ id, createdAt, to: UserPublic }]` (outgoing) · **400** other `type` | — |
 | POST | `/api/users/me/friend-requests/:id/accept` | — | **201** `Friendship` (`ACCEPTED`) · **404** | `friend:accepted` → requester, `friend:updated` → you |
 | POST | `/api/users/me/friend-requests/:id/reject` | — | **201** `{ message, requesterId, addresseeId }` · **404** | `friend:rejected` → requester |
 | GET | `/api/users/me/friends` | — | **200** `UserPublic[]`, each with `status` (`online` / `offline` / `in_game`) and `currentGameId` (`string` or `null`) | — |
 | DELETE | `/api/users/me/friends/:username` | — | **200** `{ message, requesterId, addresseeId }` · **404** | `friend:removed` → the other user |
 
+- Sending a request never fails with an error code. The `outcome` tells what happened:
+  - `created`: the request was made; the body also has the `Friendship` fields (`PENDING`).
+  - `not_found`: no user with that username.
+  - `self`: you tried to add yourself.
+  - `already_exists`: there is already a request or friendship; it comes with its `status`.
+  - `blocked`: one of you blocked the other.
 - Only the addressee can accept or reject a request.
 - Online status changes are pushed as `friend:status` `{ userId, isOnline }` on the `/chat` namespace.
 
@@ -86,8 +103,15 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 
 | Method | Route | Body | Response |
 |---|---|---|---|
+| GET | `/api/users/me/blocked` | — | **200** `BlockedUser[]`, newest first |
 | POST | `/api/users/me/blocked` | `{ username }` | **201** `Friendship` (`BLOCKED`) · **404** · **409** yourself |
 | DELETE | `/api/users/me/blocked/:username` | — | **200** `{ "message": "User unblocked" }` · **404** if there is no block made by you |
+
+**`BlockedUser`**
+```json
+{ "id": 12, "createdAt": "...", "user": UserPublic }
+```
+`id` is the block's row id. The list only has the blocks **you** made: users who blocked you are not shown.
 
 - Blocking replaces any existing friendship or request between both users.
 - After PR #85: blocking someone who already blocked you answers **403** and does not touch their block.
@@ -201,6 +225,11 @@ await fetch('/api/auth/logout', { method: 'POST' }).then((r) => r.json());
 ```
 
 ```js
+// Am I logged in? ({ user: null } if not)
+await fetch('/api/auth/session').then((r) => r.json());
+```
+
+```js
 // Google login (it is a page navigation, not a fetch)
 window.location.href = '/api/auth/google';
 ```
@@ -219,6 +248,33 @@ await fetch('/api/auth/register', {
 ```js
 // Who am I? (includes your email)
 await fetch('/api/users/me').then((r) => r.json());
+```
+
+```js
+// Change your username (check "outcome" in the answer)
+await fetch('/api/users/me', {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ username: 'new_name' }),
+}).then((r) => r.json());
+```
+
+```js
+// Change your email (needs your current password)
+await fetch('/api/users/me', {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 'new@example.com', currentPassword: 'a-long-password' }),
+}).then((r) => r.json());
+```
+
+```js
+// Change your password
+await fetch('/api/users/me/password', {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ currentPassword: 'a-long-password', newPassword: 'another-long-password' }),
+}).then((r) => r.json());
 ```
 
 ```js
@@ -253,12 +309,12 @@ input.click();
 ### Friends
 
 ```js
-// Send a friend request (201 if it worked)
+// Send a friend request (always 200: look at "outcome", "created" means it worked)
 await fetch('/api/users/me/friend-requests', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ username: 'ozamora-' }),
-}).then((r) => r.status);
+}).then((r) => r.json());
 ```
 
 ```js
@@ -292,6 +348,11 @@ await fetch('/api/users/me/friends/ozamora-', { method: 'DELETE' }).then((r) => 
 ```
 
 ### Blocking
+
+```js
+// Users you blocked
+await fetch('/api/users/me/blocked').then((r) => r.json());
+```
 
 ```js
 // Block a user (201 if it worked)

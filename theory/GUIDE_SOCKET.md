@@ -2,6 +2,8 @@
 
 Esta guía detalla el funcionamiento de Socket.IO, su comparativa con WebSocket nativo y los pasos necesarios para implementarlo de forma profesional y segura en un entorno Fullstack (NestJS en backend y React en frontend con proxy Nginx/Vite).
 
+Las secciones 2 a 5 describen cómo está montado **en este proyecto** (`main`). Los eventos concretos están en [[SOCKET_EVENTS]].
+
 ---
 
 ## 1. Socket.IO vs. WebSocket Nativo: ¿Cuál es la diferencia?
@@ -37,368 +39,236 @@ Una confusión común es asumir que Socket.IO es simplemente una implementación
 
 ---
 
-## 2. Lo que necesitas para implementar Socket.IO
+## 2. Cómo está montado en este proyecto
 
-### En el Backend (NestJS / Node.js)
+> La lista completa de eventos (qué se emite, con qué payload y a quién llega) está en [[SOCKET_EVENTS]]. Esta guía explica **cómo** está montado.
 
-1. **Librerías principales:**
-   ```bash
-   pnpm add @nestjs/websockets @nestjs/platform-socket.io socket.io
-   pnpm add -D @types/socket.io
-   ```
-2. **Dependencias de soporte (Auth & Cookies):**
-   ```bash
-   pnpm add cookie @nestjs/jwt passport-jwt
-   pnpm add -D @types/cookie
-   ```
+```text
+Navegador                         Nginx :8443                 Backend (NestJS :3000)
+─────────                         ───────────                 ──────────────────────
+chatSocket  ── wss /socket.io/ ──►  location /socket.io/  ──►  namespace /chat  → ChatGateway
+gameSocket  ── wss /socket.io/ ──►  (Upgrade + Connection) ──►  namespace /game  → GameGateway
+                cookie access_token                             WsJwtAuthService (middleware)
+```
 
-### En el Frontend (React / Vite)
+- **Dos namespaces**, cada uno con su gateway y su socket en el cliente:
+  - `/chat` (`backend/src/chat/chat.gateway.ts`): presencia, amigos, lobby y chat global.
+  - `/game` (`backend/src/game/game.gateway.ts`): matchmaking y partida.
+- Los dos comparten la misma conexión física (`/socket.io/`): Socket.IO multiplexa los namespaces.
+- **Autenticación** con la cookie `access_token` del login, leída en el handshake. No se manda ningún token a mano.
 
-1. **Librería cliente:**
-   ```bash
-   pnpm add socket.io-client
-   ```
-2. **Gestión de estado global (opcional pero recomendada):** `zustand` para desacoplar los eventos del ciclo de vida de los componentes React.
+### Dependencias reales
 
-### En la Red (Nginx / Vite Proxy)
+**Backend** (`backend/package.json`):
+```bash
+pnpm add @nestjs/websockets @nestjs/platform-socket.io socket.io @nestjs/jwt cookie
+```
+- `socket.io` y `cookie` (v2) ya traen sus tipos: no hacen falta `@types/socket.io` ni `@types/cookie`.
+- No se usa `passport-jwt`: la verificación la hace `JwtService` directamente.
 
-Configurar el reenvío de las cabeceras HTTP de actualización (`Upgrade` y `Connection`) hacia la ruta `/socket.io/`.
+**Frontend** (`frontend/package.json`):
+```bash
+pnpm add socket.io-client zustand
+```
 
 ---
 
-## 3. Implementación en Backend (NestJS)
+## 3. Backend (NestJS)
 
-NestJS abstrae Socket.IO usando el concepto de **Gateways** (`@WebSocketGateway`).
+### Archivos
 
-### A. Estructura de un Gateway Autenticado
+| Archivo | Qué hace |
+| :--- | :--- |
+| `backend/src/auth/ws-jwt-auth.service.ts` | Middleware de handshake: lee la cookie, verifica el JWT y guarda `{ id, username }` en `socket.data.user` |
+| `backend/src/realtime/websocket-options.ts` | Opciones CORS compartidas por los dos gateways (orígenes desde `FRONTEND_URL`) |
+| `backend/src/realtime/socket-registry.service.ts` | Registro `userId → socket activo` por namespace; reemplaza el socket anterior (`session:replaced`) |
+| `backend/src/chat/chat.gateway.ts` | Namespace `/chat` |
+| `backend/src/game/game.gateway.ts` | Namespace `/game` |
 
-El siguiente gateway extrae y valida la cookie JWT en el handshake de la conexión, administra salas y maneja desconexiones.
+### A. Autenticación en el handshake
+
+El JWT se valida **antes** de aceptar la conexión, con un middleware del namespace. Si falla, el cliente recibe `connect_error` con `Unauthorized` y la conexión nunca llega a `handleConnection`:
 
 ```typescript
-// backend/src/modules/events/events.gateway.ts
-import {
-  WebSocketGateway,
-  WebSocketServer,
-  SubscribeMessage,
-  OnGatewayConnection,
-  OnGatewayDisconnect,
-  ConnectedSocket,
-  MessageBody,
-} from "@nestjs/websockets";
-import { Server, Socket } from "socket.io";
-import { JwtService } from "@nestjs/jwt";
-import * as cookie from "cookie";
+// backend/src/auth/ws-jwt-auth.service.ts (resumido)
+attach(namespace: Namespace): void {
+  namespace.use((socket, next) => {
+    void this.authenticate(socket, next);
+  });
+}
 
-@WebSocketGateway({
-  cors: {
-    origin: ["https://localhost:8443", "http://localhost:5173"],
-    credentials: true,
-  },
-  namespace: "/", // Namespace raíz
-})
-export class EventsGateway implements OnGatewayConnection, OnGatewayDisconnect {
+private async authenticate(socket: Socket, next: (err?: Error) => void) {
+  try {
+    const cookieHeader = socket.handshake.headers.cookie ?? '';
+    const token = parseCookie(cookieHeader).access_token; // de 'cookie' v2
+    if (!token) return next(new Error('Unauthorized'));
+
+    // El secreto viene del JwtModule global (AuthModule), sin fallback.
+    const payload = await this.jwtService.verifyAsync<AccessTokenPayload>(token);
+    socket.data.user = { id: payload.sub, username: payload.username };
+    next();
+  } catch {
+    next(new Error('Unauthorized'));
+  }
+}
+```
+
+Cada gateway lo engancha en `afterInit`:
+
+```typescript
+afterInit(server: Namespace): void {
+  this.wsAuth.attach(server);
+}
+```
+
+### B. Estructura de un gateway
+
+```typescript
+// backend/src/chat/chat.gateway.ts (resumido)
+@WebSocketGateway({ namespace: '/chat', ...websocketOptions })
+export class ChatGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
   @WebSocketServer()
-  server: Server;
+  server!: Namespace; // con namespace, es un Namespace, no un Server
 
-  constructor(private readonly jwtService: JwtService) {}
-
-  // 1. Validar conexión y autenticar mediante cookie
   async handleConnection(client: Socket) {
-    try {
-      const rawCookie = client.handshake.headers.cookie;
-      if (!rawCookie) {
-        throw new Error("No cookie found");
-      }
-
-      const parsedCookies = cookie.parse(rawCookie);
-      const token = parsedCookies["access_token"]; // Nombre de vuestra cookie HttpOnly
-
-      if (!token) {
-        throw new Error("Token missing");
-      }
-
-      // Validar JWT
-      const payload = await this.jwtService.verifyAsync(token, {
-        secret: process.env.JWT_SECRET || "secretKey",
-      });
-
-      // Guardamos la información del usuario en el socket para reutilizarla
-      client.data.user = payload;
-      console.log(
-        `[Socket Connected] User: ${payload.username} (${client.id})`,
-      );
-    } catch (err) {
-      console.warn(`[Socket Rejected] Unauthorized connection: ${client.id}`);
-      client.disconnect(true);
-    }
+    const user = client.data.user as WsUser; // ya verificado por el middleware
+    this.registry.register('chat', user.id, client); // expulsa el socket anterior
+    await client.join(`user:${user.id}`);            // sala personal
+    // ... presencia online y aviso a amigos
   }
 
-  // 2. Gestionar la desconexión
-  handleDisconnect(client: Socket) {
-    const user = client.data.user;
-    if (user) {
-      console.log(
-        `[Socket Disconnected] User: ${user.username} (${client.id})`,
-      );
-    }
-  }
-
-  // 3. Manejar evento básico (Ping / Pong)
-  @SubscribeMessage("ping")
-  handlePing(@ConnectedSocket() client: Socket): void {
-    client.emit("pong", { serverTime: Date.now() });
-  }
-
-  // 4. Unirse a una sala específica (ej. Partida de Bomberman)
-  @SubscribeMessage("join_room")
-  handleJoinRoom(
-    @ConnectedSocket() client: Socket,
-    @MessageBody() roomId: string,
-  ): void {
-    client.join(roomId);
-    console.log(`User ${client.data.user?.username} joined room: ${roomId}`);
-
-    // Notificar a los demás miembros de la sala
-    this.server.to(roomId).emit("user_joined", {
-      userId: client.data.user?.id,
-      username: client.data.user?.username,
-    });
-  }
-
-  // 5. Salir de una sala
-  @SubscribeMessage("leave_room")
-  handleLeaveRoom(
-    @ConnectedSocket() client: Socket,
-    @MessageBody() roomId: string,
-  ): void {
-    client.leave(roomId);
-    this.server.to(roomId).emit("user_left", {
-      userId: client.data.user?.id,
-    });
+  @SubscribeMessage('chat:send')
+  async handleSend(@ConnectedSocket() client: Socket, @MessageBody() body: unknown) {
+    // El payload llega como unknown y se valida a mano (readString, longitud...).
+    // La identidad sale de client.data.user, nunca del payload.
+    this.server.emit('chat:message', message);
   }
 }
 ```
 
-### B. Registrar el Gateway en el Módulo
+- **Salas** que usa el servidor: `user:<userId>`, `lobby:<lobbyId>` y `match:<gameId>`.
+- **Errores:**
+  - En `/chat` se capturan y se mandan como `lobby:error` `{ message }`.
+  - En `/game` se lanza `WsException` y Nest la entrega como el evento `exception`.
+- **Emitir desde fuera de un gateway:** `UsersController` inyecta `ChatGateway` y usa su `server` para avisar a `user:<id>` (por ejemplo `friend:incoming_request` tras una llamada REST).
+
+### C. Registro en módulos
 
 ```typescript
-// backend/src/modules/events/events.module.ts
-import { Module } from "@nestjs/common";
-import { EventsGateway } from "./events.gateway";
-import { JwtModule } from "@nestjs/jwt";
-
+// backend/src/chat/chat.module.ts
 @Module({
-  imports: [
-    JwtModule.register({
-      secret: process.env.JWT_SECRET || "secretKey",
-    }),
-  ],
-  providers: [EventsGateway],
-  exports: [EventsGateway],
+  imports: [AuthModule, LobbyModule, PrismaModule, RealtimeModule],
+  providers: [ChatGateway],
+  exports: [ChatGateway],
 })
-export class EventsModule {}
+export class ChatModule {}
 ```
+
+`AuthModule` exporta `JwtModule` y `WsJwtAuthService`. `RealtimeModule` exporta `SocketRegistryService`. `GameModule` importa `ChatModule` para avisar a los amigos al empezar y acabar una partida.
+
+### D. Un socket por usuario en `/chat`
+
+`SocketRegistryService` guarda un único socket activo por usuario en `/chat`. Si el mismo usuario abre otra conexión (otra pestaña u otro navegador), el socket anterior recibe `session:replaced` y se desconecta. `/game` no usa el registro.
+
+> ⚠️ El equipo decidió permitir **varias pestañas** pero **un solo navegador**. Esto todavía no está implementado (`RT-05` / `AUTH-B-15` en el [[TO-DO]]).
 
 ---
 
-## 4. Implementación en Frontend (React + TypeScript)
+## 4. Frontend (React + TypeScript)
 
-En aplicaciones React, inicializar sockets dentro de un `useEffect` tradicional puede provocar múltiples conexiones indeseadas debido a los dobles re-renders de `React.StrictMode`. La mejor arquitectura es crear un **Singleton/Store con Zustand**.
+### A. Los sockets: `frontend/src/lib/socket.ts`
 
-### A. Store Global de Socket (`useSocketStore.ts`)
-
-```typescript
-// frontend/src/stores/useSocketStore.ts
-import { create } from "zustand";
-import { io, Socket } from "socket.io-client";
-
-interface SocketState {
-  socket: Socket | null;
-  isConnected: boolean;
-  connect: () => void;
-  disconnect: () => void;
-}
-
-export const useSocketStore = create<SocketState>((set, get) => ({
-  socket: null,
-  isConnected: false,
-
-  connect: () => {
-    // Si ya existe una instancia activa, no reconectar
-    if (get().socket) return;
-
-    // Al dejar vacío o usar rutas relativas, Socket.io usa window.location.origin
-    // permitiendo que Nginx o el proxy de Vite manejen el tráfico sin colisiones de puerto
-    const socketInstance: Socket = io({
-      path: "/socket.io/",
-      withCredentials: true, // Envía cookies HttpOnly automáticamente
-      transports: ["websocket", "polling"], // Prioriza WebSocket
-      autoConnect: true,
-      reconnectionAttempts: 5,
-      reconnectionDelay: 1000,
-    });
-
-    socketInstance.on("connect", () => {
-      console.log("✅ Socket connected:", socketInstance.id);
-      set({ isConnected: true });
-    });
-
-    socketInstance.on("disconnect", (reason) => {
-      console.warn("❌ Socket disconnected:", reason);
-      set({ isConnected: false });
-    });
-
-    socketInstance.on("connect_error", (err) => {
-      console.error("Socket connection error:", err.message);
-      set({ isConnected: false });
-    });
-
-    set({ socket: socketInstance });
-  },
-
-  disconnect: () => {
-    const { socket } = get();
-    if (socket) {
-      socket.disconnect();
-      set({ socket: null, isConnected: false });
-    }
-  },
-}));
-```
-
-### B. Hook personalizado para escuchar eventos sin fugas de memoria
+Los dos sockets se crean **una sola vez** al cargar el módulo, así `React.StrictMode` no puede duplicar conexiones:
 
 ```typescript
-// frontend/src/hooks/useSocketEvent.ts
-import { useEffect } from "react";
-import { useSocketStore } from "../stores/useSocketStore";
+const SOCKET_URL = import.meta.env.VITE_WS_URL || window.location.origin;
 
-export function useSocketEvent<T>(
-  eventName: string,
-  handler: (data: T) => void,
-) {
-  const socket = useSocketStore((state) => state.socket);
+const options = {
+  withCredentials: true, // manda la cookie HttpOnly en el handshake
+  autoConnect: false,    // se conectan solo cuando hay sesión
+  transports: ['websocket', 'polling'],
+};
 
-  useEffect(() => {
-    if (!socket) return;
-
-    socket.on(eventName, handler);
-
-    // Limpieza obligatoria al desmontar el componente
-    return () => {
-      socket.off(eventName, handler);
-    };
-  }, [socket, eventName, handler]);
-}
+export const chatSocket = io(`${SOCKET_URL}/chat`, options);
+export const gameSocket = io(`${SOCKET_URL}/game`, options);
 ```
 
-### C. Uso en un Componente React (Lobby / Chat)
+La reconexión es la de Socket.IO por defecto (reintentos con backoff exponencial).
+
+### B. Estado de conexión: `frontend/src/stores/useSocketStore.ts`
+
+El store **no crea** los sockets; los conecta, los desconecta y expone el estado:
+
+- `isConnected`: sigue a `chatSocket` (`connect`, `disconnect`, `connect_error`).
+- `sessionReplaced`: pasa a `true` con `session:replaced`. Entonces `connect()` ya no reconecta y `SessionReplacedOverlay` tapa la página con un botón de recargar.
+- `connect()` / `disconnect()`: abren y cierran los dos sockets. Los llama `AppLayout` cuando cambia `isAuthenticated`.
+
+### C. Escuchar eventos sin fugas
+
+Cada store registra sus listeners y devuelve la función que los quita, para usarla como limpieza de un `useEffect`:
+
+```typescript
+// frontend/src/features/chat/store/useChatStore.ts (resumido)
+initChatListeners: () => {
+  const handleIncoming = (msg: ChatMessage) =>
+    set((state) => ({ messages: [...state.messages, msg] }));
+
+  chatSocket.on('chat:message', handleIncoming);
+  return () => chatSocket.off('chat:message', handleIncoming);
+},
+```
 
 ```tsx
-// frontend/src/features/lobby/LobbyPage.tsx
-import React, { useState, useCallback } from "react";
-import { useSocketStore } from "../../stores/useSocketStore";
-import { useSocketEvent } from "../../hooks/useSocketEvent";
-
-interface UserJoinedPayload {
-  userId: number;
-  username: string;
-}
-
-export function LobbyPage() {
-  const { socket, isConnected } = useSocketStore();
-  const [logs, setLogs] = useState<string[]>([]);
-
-  // Escuchar cuando entra un usuario
-  const handleUserJoined = useCallback((data: UserJoinedPayload) => {
-    setLogs((prev) => [...prev, `Chef ${data.username} ha entrado a la sala`]);
-  }, []);
-
-  useSocketEvent<UserJoinedPayload>("user_joined", handleUserJoined);
-
-  // Emitir evento para unirse a una sala
-  const joinMatchRoom = () => {
-    if (socket && isConnected) {
-      socket.emit("join_room", "room_arena_1");
-    }
-  };
-
-  return (
-    <div className="p-6 bg-slate-900 text-white rounded-lg">
-      <div className="flex items-center gap-2 mb-4">
-        <span
-          className={`h-3 w-3 rounded-full ${
-            isConnected ? "bg-green-500" : "bg-red-500"
-          }`}
-        />
-        <span>{isConnected ? "Conectado a la cocina" : "Desconectado"}</span>
-      </div>
-
-      <button
-        onClick={joinMatchRoom}
-        className="px-4 py-2 bg-orange-600 hover:bg-orange-700 rounded font-bold"
-      >
-        Unirse a Sala Arena 1
-      </button>
-
-      <div className="mt-4 bg-slate-950 p-4 rounded h-40 overflow-y-auto">
-        <h4 className="text-xs text-slate-400 font-mono mb-2">EVENTOS:</h4>
-        {logs.map((log, index) => (
-          <p key={index} className="text-sm text-slate-300 font-mono">
-            {log}
-          </p>
-        ))}
-      </div>
-    </div>
-  );
-}
+// En el componente
+useEffect(() => initChatListeners(), [initChatListeners]);
 ```
+
+> No existe todavía un hook genérico `useSocketEvent` (`RT-F-04`): cada feature hace su `on` / `off`.
+
+El protocolo de la partida (unirse, reconectar, enviar input) está aislado en `frontend/src/game/net/gameConnection.ts`.
 
 ---
 
-## 5. Configuración de Red e Infraestructura (Proxying)
+## 5. Red e infraestructura
 
-Para que los WebSockets no fallen por CORS ni problemas de certificado SSL, el tráfico debe pasar por el proxy inverso.
-
-### Nginx (`nginx.conf`)
-
-Es fundamental definir los encabezados `Upgrade` y `Connection`:
+### Nginx (`nginx/nginx.conf`)
 
 ```nginx
 location /socket.io/ {
-    proxy_pass http://backend:3000; # Nombre del servicio interno en Docker
+    proxy_pass http://backend:3000;
     proxy_http_version 1.1;
-
-    # Cabeceras requeridas para WebSockets
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
-
     proxy_set_header Host $host;
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+    proxy_buffering off;
     proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-
-    # Evita que Nginx cierre conexiones largas sin actividad
-    proxy_read_timeout 86400s;
-    proxy_send_timeout 86400s;
 }
 ```
 
-### Vite Dev Server (`vite.config.ts`)
+- `Upgrade` y `Connection` son imprescindibles para pasar de HTTP a WebSocket.
+- Los timeouts de 1 h evitan que Nginx corte una partida larga; `proxy_buffering off` evita retrasos en los mensajes.
 
-Durante el desarrollo local con `make dev`:
+### Vite en desarrollo (`frontend/vite.config.ts`, `make dev`)
 
 ```typescript
-server: {
-  proxy: {
-    '/socket.io': {
-      target: 'http://localhost:3000',
-      ws: true, // Habilita proxying de WebSockets
-      changeOrigin: true,
-    },
+proxy: {
+  '/socket.io': {
+    target: apiProxyTarget, // el backend
+    ws: true,               // proxy de WebSockets
+    xfwd: true,             // manda X-Forwarded-*
   },
-}
+},
 ```
+
+### CORS
+
+Los gateways aceptan los orígenes de `FRONTEND_URL` (separados por comas). Sin esa variable:
+- **desarrollo:** `http://localhost:5173` y `https://localhost:8443`;
+- **producción:** solo `https://localhost:8443`.
+
+Lo define `backend/src/realtime/websocket-options.ts`.
 
 ---
 
