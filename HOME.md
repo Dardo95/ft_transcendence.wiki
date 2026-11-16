@@ -39,16 +39,19 @@ In charge of:
 Navigate through the wiki pages below to understand our technical decisions and workflows:
 
 Main pages
+- [[API]] - Every REST endpoint with its body and responses.
 - [[EVAL]] - Evaluation criteria and scoring for the project.
 - [[FRONTEND_STYLE]] - Styling plan, structure of pages, colors, etc.
 - [[MAIN_PLAN]] - ✨ High-level roadmap and feature prioritization for the project. ✨
 - [[SET-UP]] - Initial setup instructions and environment configuration.
+- [[SOCKET_EVENTS]] - Every Socket.IO event (chat, lobby, game) with its payload.
 - [[SUBJECT]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
 - [[TO-DO]] - ✨ To do list based on MAIN_PLAN ✨
 
 Theory
 - [[BACKEND_UNDERSTAND]] - Comprehensive guide to backend architecture, game loop, and WebSocket events.
 - [[FRONTEND_ARQUITECTURE]] - Overview of frontend architecture, state management, and rendering pipeline.
+- [[GUIDE_SOCKET]] - How Socket.IO is set up in this project (namespaces, auth, client sockets, Nginx).
 - [[FRONTEND_PLAN]] - Detailed plan for frontend architecture, state management, and rendering.
 - [[GUIDE_GHPROJECTS]] - Guide for GithubProject
 - [[STACK_DECISIONS]] - Rationale behind choosing specific libraries, frameworks, and tools.

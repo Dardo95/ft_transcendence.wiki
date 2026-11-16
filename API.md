@@ -1,7 +1,7 @@
 # 🔌 REST API
 
 Reference of every HTTP endpoint exposed by the backend (`backend/src/**/*.controller.ts`).
-Real-time events (chat, lobby, game) go through Socket.IO and are documented in [GUIDE_SOCKET](theory/GUIDE_SOCKET.md).
+Real-time events (chat, lobby, game) go through Socket.IO and are documented in [[SOCKET_EVENTS]]. How Socket.IO is set up is explained in [[GUIDE_SOCKET]].
 
 ## General rules
 
