@@ -300,7 +300,7 @@ _Los **5 minors de bonus**, el pulido y el README de evaluación. **Aquí no hay
 
 | ID        | Check | Login | Tarea                                                                                              | Capas | Est.  | Depende de | Hecho cuando              |
 | :-------- | :---- | :---- | :------------------------------------------------------------------------------------------------- | :---- | :---: | :--------- | :------------------------ |
-| STAT-F-05 | 🟡     | —     | Indicador de nivel y progreso de XP en perfil y navbar (**progression**, parte del minor de stats) — `LevelProgress` en el perfil propio y en el público; falta en la navbar | FE    |   S   | STAT-B-04  | Barra de progreso visible |
+| STAT-F-05 |   ✅   | ozamora-     | Indicador de nivel y progreso de XP en perfil y navbar (**progression**, parte del minor de stats) — `LevelProgress` en el perfil propio y en el público; decidido no ponerlo en la navbar | FE    |   S   | STAT-B-04  | Barra de progreso visible |
 
 _Los 5 minors son ORM, i18n, game customization, game stats y spectator. Design system (`FE-02`) es el sexto minor/seguro: vale 1 pt como módulo, pero no suma sobre 19 por el tope de 5 bonus. Se valida en `QA-10`, no se reconstruye._
 
