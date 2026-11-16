@@ -56,6 +56,8 @@ Una tarea está lista para cogerla si:
 
 ## 1. Estado actual del repositorio (verificado en `main` @ `92889e5`)
 
+> ⚠️ **Sección histórica.** Es la foto del repo en el commit `92889e5`, antes de empezar los bloques. Desde entonces ya existen login, JWT, gateways, motor de juego, lobby, chat global, Zustand, Pixi y más. El estado real de cada tarea está en [[TO-DO]].
+
 ### Ya existe (no rehacer)
 
 | Área                    | Estado                                                                                                                                                |
@@ -267,6 +269,13 @@ _Estas tareas **no son bloques** del camino crítico: no bloquean nada, no se pu
 ---
 
 ## 5. Tablero de tareas
+
+> ⚠️ **La fuente de verdad es [[TO-DO]].** Este tablero es el plan original y no se mantiene al día:
+> - no incluye las decisiones del equipo (ver la sección "Decisiones tomadas" del TO-DO);
+> - no recoge el estado de las tareas;
+> - no tiene las tareas añadidas después (`AUTH-B-15`, `AUTH-B-16`, `AUTH-B-17`, `DB-13`, `GAME-F-13`, `LOBBY-B-09`, `STAT-B-08`).
+>
+> Si la redacción de una tarea no coincide, manda la del TO-DO.
 
 ### 🔧 M0 — Infraestructura & DevOps
 

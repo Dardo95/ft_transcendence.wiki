@@ -41,7 +41,7 @@ _Every member is a Developer; assign the 3 mandatory organizational roles across
 
 - **Communication Platform:** WhatsApp / Slack
 - **Task Tracking:** GitHub Projects
-- **Meeting Cadence:** Daily coordination (15 min) + Try-weekly sprint review
+- **Meeting Cadence:** Daily coordination (15 min) + Tri-weekly sprint review
 
 ---
 
@@ -73,7 +73,7 @@ _Only evaluated if all 14 mandatory points are validated. These are the five low
 | 5    | **Implement spectator mode for games**            | Gaming & UX | Minor | 1 pt      |
 |      | **Subtotal**                                      |             |       | **5 pts** |
 
-# Extra for redundancy
+### Extra for redundancy
 
 | #    | Module Choice (SUBJECT wording)                    | Category  | Type  | Points |
 | :--- | :------------------------------------------------- | :-------- | :---- | :----- |
@@ -117,7 +117,7 @@ EVAL.md scores around 30 separate checklist items worth 1 point each, and most o
   - Handle connection/disconnection gracefully.
   - Efficient message broadcasting.
     - **Subject and Evaluation requirements:** The evaluation has no dedicated WebSocket item, so it is graded as a Major and demonstrated on its own.
-    - **Implementation:** Socket.io over a server-authoritative tick loop. Broadcasting efficiency has no numeric threshold in the subject, so this reading is ours and needs explaining in the README: per-room emissions instead of global ones, tick deltas instead of full snapshots, client-side interpolation, heartbeat, and full resync on reconnect. One demo can serve this module and Remote players, but they are counted separately.
+    - **Implementation:** Socket.io over a server-authoritative tick loop (20 ticks/s). Broadcasting efficiency has no numeric threshold in the subject, so this reading is ours and needs explaining in the README: per-room emissions (`match:<gameId>`) instead of global ones, client-side interpolation, Socket.io's built-in heartbeat, and a full snapshot on (re)join. Today every tick sends the **full** `GameSnapshot`; sending deltas instead is an optional optimisation, not done. One demo can serve this module and Remote players, but they are counted separately.
 
 - **Major (2 pts): Allow users to interact with other users.** The minimum requirements are:
   - A basic chat system (send/receive messages between users).
@@ -132,7 +132,7 @@ EVAL.md scores around 30 separate checklist items worth 1 point each, and most o
   - Users can add other users as friends and see their online status.
   - Users have a profile page displaying their information.
     - **Subject and Evaluation requirements:** profile updates, avatar upload with default fallback, friends with online status, and a public profile page, on top of the global minimum of email and password with hashed, salted credentials, validated on both sides and served over HTTPS. The evaluation asks the team to explain the hashing approach and treats any credential in the repo as an immediate failure.
-    - **Implementation:** Argon2id (salted by construction) with a JWT in an HTTP-only SameSite cookie, a global `AuthGuard` + `JwtStrategy`, and an explicit `@Public()` decorator for register, login and the public profile. JWT and guards are the mechanism, never a module of their own — the points come from the four features above. Two traps: 2FA is a separate Minor we do not claim, and the standalone frontend/backend framework Minors are not claimed either, since that would re-count the same React and NestJS.
+    - **Implementation:** Argon2id (salted by construction) with a JWT in an HTTP-only SameSite cookie, checked by our own `JwtAuthGuard` (no Passport) applied per controller; the same JWT is verified in the Socket.IO handshake. A global guard with a `@Public()` decorator is planned (`AUTH-B-10`) but not done. JWT and guards are the mechanism, never a module of their own — the points come from the four features above. Two traps: 2FA is a separate Minor we do not claim, and the standalone frontend/backend framework Minors are not claimed either, since that would re-count the same React and NestJS.
 
 - **Major (2 pts): Implement a complete web-based game where users can play against each other.**
   - The game can be real-time multiplayer (e.g., Pong, Chess, Tic-Tac-Toe, Card games, etc.).
@@ -176,8 +176,8 @@ EVAL.md scores around 30 separate checklist items worth 1 point each, and most o
   - Customizable game settings.
   - Default options must be available.
     - **Subject and Evaluation requirements:** power-ups, special abilities, themes/maps or customizable settings, with a base game required first. The subject asks for one of those categories, not all four.
-    - **Implementation:** a lobby settings screen (bomb timer, blast radius, movement speed...) plus a small power-up set.
-- 
+    - **Implementation:** a lobby settings screen (initial bombs 1–3, initial speed 1–3, bomb fuse 2–5 s, plus map selection), three maps, and a small power-up set (extra bomb, blast radius, speed). Blast radius is not a lobby setting; it only grows with power-ups.
+
 - **Minor (1 pt): Game statistics and match history.**
   - Track user game statistics (wins, losses, ranking, level, etc.).
   - Display match history (1v1 games, dates, results, opponents).
@@ -195,7 +195,8 @@ EVAL.md scores around 30 separate checklist items worth 1 point each, and most o
 
 ### Extras - Already Built
 - **Minor (1 pt):** Implement remote authentication with OAuth 2.0 (Google, GitHub, 42, etc.).
-  - **Subject and Evaluation requirements:** a complete Two-Factor Authentication system. "Complete" implies enrolment, verification, recovery codes and the ability to disable it, not just a code box at login.
+  - **Subject and Evaluation requirements:** remote login through an OAuth 2.0 provider.
+  - **Implementation:** Google login (`GET /api/auth/google` + callback) with a `state` check against CSRF, verified email required, and linking to an existing account with the same email. It sets the same session cookie as a normal login. Only works on the machine running the project (Google only accepts `localhost` redirects).
 
 ### Extras — Built If Time Allows (0 points claimed) - DO NOT INCLUDE IN PLAN
 
@@ -206,7 +207,6 @@ _These are **not** claimed as modules. The bonus is already capped at 5 points, 
 | **Practice Mode — solo 1 vs 1 vs bot**         | —       | **0 (not claimed)** | 1–2 days  |
 | Tournament system                              | IV.6    | 1                   | 2–3 days  |
 | Advanced chat features                         | IV.6    | 1                   | 2–3 days  |
-| Complete 2FA (TOTP)                            | IV.3    | 1                   | ~1 day    |
 | Gamification (subject requires ≥3 sub-systems) | IV.6    | 1                   | ~1 week   |
 | Advanced permissions system (RBAC)             | IV.3    | 2                   | 1–2 weeks |
 | Public API with secured API key                | IV.1    | 2                   | ~1 week   |
@@ -232,8 +232,7 @@ Each extra below follows the same template as the claimed modules, so the cost i
   - Typing indicators and read receipts.
     - **Subject and Evaluation requirements:** blocking, direct game invites, notifications, profile links, history persistence and typing indicators, and it explicitly requires basic chat first. The list is illustrative rather than a six-item checklist.
 
-- **Minor (1 pt):** Implement a complete 2FA (Two-Factor Authentication) system for the users.
-  - **Subject and Evaluation requirements:** a complete Two-Factor Authentication system. "Complete" implies enrolment, verification, recovery codes and the ability to disable it, not just a code box at login.
+- ~~**Minor (1 pt):** Implement a complete 2FA (Two-Factor Authentication) system for the users.~~ **Discarded by the team for now** (see the "Decisiones tomadas" section in [[TO-DO]]).
 
 - **Minor (1 pt):** A gamification system to reward users for their actions.
   - Implement at least 3 of the following: achievements, badges, leaderboards, XP/level system, daily challenges, rewards.
@@ -290,7 +289,7 @@ _Modules that add excessive architectural friction, are disproportionate to a ga
 
 - **Database Engine:** PostgreSQL 16
 - **ORM Layer:** Prisma ORM
-- **Migration Workflow:** `prisma migrate dev`
+- **Migration Workflow:** `prisma migrate dev` (planned: `DB-05` / `DB-06`). Today there are no versioned migrations and the backend starts with `prisma db push`.
 
 ### Infrastructure & Security
 

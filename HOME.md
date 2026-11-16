@@ -6,7 +6,7 @@ Welcome to the official documentation wiki for our `ft_transcendence` project. T
 
 This project fulfills the 42 curriculum requirements by delivering a fully functional Single Page Application (SPA) with a monolithic, server-authoritative backend. Our core gameplay revolves around a 60 FPS 2D grid where up to 4 players compete in real-time.
 
-- **Target Score:** 14+ Points (Mandatory modules met)
+- **Target Score:** 19 Points (14 mandatory + 5 bonus, see [[SET-UP]])
 - **Architecture:** React + Pixi.js (Client) / NestJS + Socket.io (Server) / PostgreSQL + Prisma (Data)
 
 ---
@@ -49,20 +49,22 @@ Main pages
 - [[TO-DO]] - ✨ To do list based on MAIN_PLAN ✨
 
 Theory
-- [[BACKEND_UNDERSTAND]] - Comprehensive guide to backend architecture, game loop, and WebSocket events.
 - [[FRONTEND_ARQUITECTURE]] - Overview of frontend architecture, state management, and rendering pipeline.
 - [[GUIDE_SOCKET]] - How Socket.IO is set up in this project (namespaces, auth, client sockets, Nginx).
 - [[FRONTEND_PLAN]] - Detailed plan for frontend architecture, state management, and rendering.
+- [[GUIDE_FRONTEND]] - Frontend development guide: React hooks, Zustand, Pixi.js and Tailwind patterns.
 - [[GUIDE_GHPROJECTS]] - Guide for GithubProject
+- [[SHARED_TYPES]] - What goes in the `@transcendence/shared` package and what stays in backend or frontend.
 - [[STACK_DECISIONS]] - Rationale behind choosing specific libraries, frameworks, and tools.
 - [[STACK_UNDERSTAND]] - Overview of the tech stack, architecture, and interaction diagrams.
 - [[SUGGESTIONS]] - Suggestions for improvements, refactoring, and best practices.
 
 Old Documentation
+- [[BACKEND_UNDERSTAND]] - Transcript of an early AI-assisted review of the backend (September 2026). Not a guide: describes code that no longer exists.
 - [[FASE1]] - Previous version of the initial setup and project structure.
 - [[PHASE1]] - Previous version of the initial setup and project structure.
 - [[ROADMAP]] - Previous version of the project roadmap and feature prioritization.
-- [[trascendance-bomberman]] - Previous version of the project roadmap and feature prioritization. DO NOT USE. 
+- [[transcendence-bomberman]] - Previous version of the project roadmap and feature prioritization. DO NOT USE. 
 
 ---
 
