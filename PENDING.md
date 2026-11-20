@@ -17,23 +17,23 @@
 
 ## ◆ Decisiones de equipo
 
-| Tema | Decisión |
-| :--- | :--- |
-| **Chat (Major *User interaction*)** | Chat global, sin guardar en BD, solo en la sala (no en la partida). Bloquear no oculta los mensajes del chat global: es público. |
-| **Fin de partida por tiempo** | **Muerte súbita:** al llegar a `0` los muros se cierran hacia el centro, anillo a anillo, uno cada 3–4 s. Si mueren todos a la vez, empate. |
-| **Movimiento** | Sin diagonales; gana la última tecla pulsada. **Hecho (`#107`).** |
-| **Sesiones** | *En discusión:* varias pestañas sí, pero no dos navegadores/PCs a la vez. |
-| **2FA** | **Descartado.** Se borra el código comentado, las traducciones y las columnas. |
-| **Rate limit y cabeceras de seguridad** | En **Nginx**, no en NestJS. |
-| **Errores de login/registro** | Se queda como está: `409` (duplicado) y `401` genérico. |
-| **Migraciones** | No se usan: seguimos con `db push`. Tras borrar columnas o tablas: `make fclean && make`. |
-| **Bonus** | **OAuth** sustituye a *Game stats* como 5.º minor. No queda módulo de reserva: si falla un bonus, bajamos a 18. |
-| **OAuth en la corrección** | Se enseña en el PC que corre el servidor, por `localhost` (Google no acepta IPs como *redirect URI*). |
-| **Estadísticas** | No se reclaman. Se oculta el enlace a la página. |
-| **Práctica** | El bot se queda quieto: se presenta como *"muñeco de entrenamiento"*. |
-| **Logros** | Se eliminan del schema y del seed. |
-| **Contraseña** | 8–128 caracteres, al menos una letra y un número, en back y en front. |
-| **Design system** | No se reclama (está hecho sobre `shadcn`). |
+| Tema                                    | Decisión                                                                                                                                    |
+| :-------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Chat (Major *User interaction*)**     | Chat global, sin guardar en BD, solo en la sala (no en la partida). Bloquear no oculta los mensajes del chat global: es público.            |
+| **Fin de partida por tiempo**           | **Muerte súbita:** al llegar a `0` los muros se cierran hacia el centro, anillo a anillo, uno cada 3–4 s. Si mueren todos a la vez, empate. |
+| **Movimiento**                          | Sin diagonales; gana la última tecla pulsada. **Hecho (`#107`).**                                                                           |
+| **Sesiones**                            | *En discusión:* varias pestañas sí, pero no dos navegadores/PCs a la vez.                                                                   |
+| **2FA**                                 | **Descartado.** Se borra el código comentado, las traducciones y las columnas.                                                              |
+| **Rate limit y cabeceras de seguridad** | En **Nginx**, no en NestJS.                                                                                                                 |
+| **Errores de login/registro**           | Se queda como está: `409` (duplicado) y `401` genérico.                                                                                     |
+| **Migraciones**                         | No se usan: seguimos con `db push`. Tras borrar columnas o tablas: `make fclean && make`.                                                   |
+| **Bonus**                               | **OAuth** sustituye a *Game stats* como 5.º minor. No queda módulo de reserva: si falla un bonus, bajamos a 18.                             |
+| **OAuth en la corrección**              | Se enseña en el PC que corre el servidor, por `localhost` (Google no acepta IPs como *redirect URI*).                                       |
+| **Estadísticas**                        | No se reclaman. Se oculta el enlace a la página.                                                                                            |
+| **Práctica**                            | El bot se queda quieto: se presenta como *"muñeco de entrenamiento"*.                                                                       |
+| **Logros**                              | Se eliminan del schema y del seed.                                                                                                          |
+| **Contraseña**                          | 8–128 caracteres, al menos una letra y un número, en back y en front.                                                                       |
+| **Design system**                       | No se reclama (está hecho sobre `shadcn`).                                                                                                  |
 
 ---
 
@@ -198,21 +198,21 @@
 
 ## Estado de los módulos reclamados (14 + 5)
 
-| Módulo | Tipo | Estado | Qué falta |
-| :--- | :--- | :---: | :--- |
-| **Frameworks** | Major | ✅ | — |
-| **WebSockets** | Major | ✅ | Explicar con honestidad el snapshot completo |
-| **User interaction** | Major | ✅ | — |
-| **User management** | Major | ✅ | Bug del perfil tras renombrar (`USER-F-10`) |
-| **Complete game** | Major | ⚠️ | Muerte súbita y abandono |
-| **Remote players** | Major | ⚠️ | Tiempo de gracia y reconexión; prueba en 2+ PCs |
-| **Multiplayer 3+** | Major | ✅ | Confirmarlo en `QA-05` |
-| **ORM** | Minor | ✅ | — |
-| **i18n** | Minor | ⚠️ | Revisar textos sin traducir |
-| **Game customization** | Minor | ✅ | — |
-| **Spectator** | Minor | ⚠️ | Comprobar que el eliminado sigue viendo la partida y hacer la demo (`QA-11`) |
-| **OAuth** | Minor | ✅ | Probarlo en 42 el viernes (`QA-13`) |
-| **Game stats** | Minor | ❌ *(no se reclama)* | Pasa a extra |
+| Módulo                 | Tipo  |       Estado        | Qué falta                                                                    |
+| :--------------------- | :---- | :-----------------: | :--------------------------------------------------------------------------- |
+| **Frameworks**         | Major |          ✅          | —                                                                            |
+| **WebSockets**         | Major |          ✅          | Explicar con honestidad el snapshot completo                                 |
+| **User interaction**   | Major |          ✅          | —                                                                            |
+| **User management**    | Major |          ✅          | Bug del perfil tras renombrar (`USER-F-10`)                                  |
+| **Complete game**      | Major |          ⚠️          | Muerte súbita y abandono                                                     |
+| **Remote players**     | Major |          ⚠️          | Tiempo de gracia y reconexión; prueba en 2+ PCs                              |
+| **Multiplayer 3+**     | Major |          ✅          | Confirmarlo en `QA-05`                                                       |
+| **ORM**                | Minor |          ✅          | —                                                                            |
+| **i18n**               | Minor |          ⚠️          | Revisar textos sin traducir                                                  |
+| **Game customization** | Minor |          ✅          | —                                                                            |
+| **Spectator**          | Minor |          ⚠️          | Comprobar que el eliminado sigue viendo la partida y hacer la demo (`QA-11`) |
+| **OAuth**              | Minor |          ✅          | Probarlo en 42 el viernes (`QA-13`)                                          |
+| **Game stats**         | Minor | ❌ *(no se reclama)* | Pasa a extra                                                                 |
 
 ---
 
