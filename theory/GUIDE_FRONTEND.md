@@ -4,7 +4,8 @@
 > - la sesión se consulta con `GET /api/auth/session`, que siempre responde 200 con `{ user }` o `{ user: null }` (no existe `/api/auth/me`);
 > - el store de auth es `src/features/auth/store/useAuthStore.ts`; los de socket e idioma, `src/stores/useSocketStore.ts` y `src/locales/useLanguageStore.ts`;
 > - los textos están en carpetas por idioma: `src/locales/{en,es,it}/{app,auth,legal,profile,project}.ts`;
-> - los componentes UI van en minúsculas (`src/components/ui/button.tsx`) y el juego vive en `src/game/` (`src/game/GameViewport.tsx`).
+> - los componentes UI van en minúsculas (`src/components/ui/button.tsx`) y el juego vive en `src/features/game/` (`src/features/game/components/GameViewport.tsx`, PR #105);
+> - no hay endpoint de leaderboard: las estadísticas no se reclaman como módulo (ver [[TO-DO]]).
 >
 > Endpoints reales: [[API]]. Eventos reales: [[SOCKET_EVENTS]].
 
@@ -47,7 +48,7 @@ En una Single Page Application (SPA) para un juego multijugador en tiempo real c
 │      NestJS REST API            │               │      NestJS EventsGateway       │
 │  - /api/auth/* (Cookies HttpOnly│               │  - Handshake validado por cookie│
 │  - /api/users/* (Perfiles, Amigo│               │  - Tick Loop del juego (30 Hz)  │
-│  - /api/leaderboard (Stats)     │               │  - Broadcast por salas (Rooms)  │
+│  - /api/users/*/stats (Stats)   │               │  - Broadcast por salas (Rooms)  │
 └─────────────────────────────────┘               └─────────────────────────────────┘
 ```
 
@@ -66,7 +67,7 @@ En una Single Page Application (SPA) para un juego multijugador en tiempo real c
 El frontend nunca debe inventar o duplicar las interfaces de los paquetes de red ni de los modelos de base de datos. Se consumen desde el workspace compartido:
 
 ```typescript
-// ejemplo (no existe este archivo; los tipos del juego están en src/game/ y en @transcendence/shared)
+// ejemplo (no existe este archivo; los tipos del juego están en src/features/game/ y en @transcendence/shared)
 import type {
   GameStateDTO,
   PlayerDTO,
@@ -329,7 +330,7 @@ export const useSocketStore = create<SocketState>((set, get) => ({
 El motor gráfico WebGL debe instanciarse de manera asíncrona, sincronizarse con un contenedor del DOM mediante `ResizeObserver` y garantizar su destrucción total al desmontarse el componente.
 
 ```tsx
-// real: frontend/src/game/GameViewport.tsx
+// real: frontend/src/features/game/components/GameViewport.tsx (la lógica de Pixi está en features/game/engine/GameEngine.ts)
 import { useEffect, useRef } from "react";
 import { Application, Container, Graphics } from "pixi.js";
 import { useSocketStore } from "../../../stores/useSocketStore";

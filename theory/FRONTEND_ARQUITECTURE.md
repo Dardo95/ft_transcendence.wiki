@@ -4,7 +4,8 @@
 > - la sesión se consulta con `GET /api/auth/session`, que siempre responde 200 con `{ user }` o `{ user: null }` (no existe `/api/auth/me`);
 > - el store de auth es `src/features/auth/store/useAuthStore.ts`; los de socket e idioma, `src/stores/useSocketStore.ts` y `src/locales/useLanguageStore.ts`;
 > - los textos están en carpetas por idioma: `src/locales/{en,es,it}/{app,auth,legal,profile,project}.ts`;
-> - los componentes UI van en minúsculas (`src/components/ui/button.tsx`) y el juego vive en `src/game/` (`src/game/GameViewport.tsx`).
+> - los componentes UI van en minúsculas (`src/components/ui/button.tsx`) y el juego vive en `src/features/game/` (`src/features/game/components/GameViewport.tsx`, PR #105);
+> - el cliente HTTP es `src/api/api.ts` (`apiFetch`, con `fetch` nativo, sin axios).
 >
 > Endpoints reales: [[API]]. Eventos reales: [[SOCKET_EVENTS]].
 
@@ -172,42 +173,42 @@ Cuando un usuario recarga la página con **F5**, toda la memoria de React y Zust
 
 ## 5. Estructura Modular de Carpetas (`frontend/src`)
 
-Para garantizar escalabilidad y evitar conflictos en Git, se recomienda la siguiente estructura:
+Estructura real en `main` (organizada por _features_ desde el PR #105):
 
 ```text
 frontend/src/
-├── api/                  # Clientes HTTP (llamadas centralizadas a /api)
-│   └── client.ts
-├── assets/               # Sprites, texturas de Bomberman, iconos
-├── components/           # Componentes UI reutilizables
-│   ├── layout/           # Navbar, Footer con enlaces legales, Sidebar
-│   └── ui/               # Botones, Inputs, Modales
-├── game/                 # Lógica de renderizado Pixi.js (independiente de React)
-│   ├── GameEngine.ts     # Controlador de la instancia Pixi
-│   ├── scenes/           # Escena del mapa, bombas, explosiones
-│   └── sprites/          # Carga de hojas de sprites
-├── locales/              # Archivos de idioma para internacionalización (i18n)
-│   ├── es.ts             # Diccionario en Español
-│   ├── en.ts             # Diccionario en Inglés
-│   ├── fr.ts             # Diccionario en Francés
-│   └── index.ts
-├── pages/                # Vistas principales vinculadas a rutas
-│   ├── AuthPage.tsx      # Login y Registro
-│   ├── GamePage.tsx      # Contenedor del juego y chat
-│   ├── ProfilePage.tsx   # Perfil y estadísticas de partidas
-│   ├── TermsPage.tsx     # Términos de Servicio (OBLIGATORIO 42)
-│   └── PrivacyPage.tsx   # Política de Privacidad (OBLIGATORIO 42)
-├── stores/               # Almacenes de Zustand
-│   ├── useAuthStore.ts   # Usuario activo y sesión
-│   ├── useSocketStore.ts # Instancia de Socket.io y estado online/offline
-│   └── useLanguageStore.ts # Idioma seleccionado
-├── types/                # Tipos e interfaces TypeScript compartidos
-│   ├── user.ts
-│   └── game.ts
-├── App.tsx               # Enrutador principal y cascarón visual
-├── main.tsx              # Entrada inicial de React
-└── index.css             # Directivas de Tailwind CSS
+├── api/
+│   └── api.ts            # apiFetch: VITE_API_URL, credentials:'include', manejo de 401
+├── assets/               # Sprites, texturas, avatar por defecto
+├── components/
+│   ├── layout/           # Header, Footer, layouts público/privado, guards (ProtectedRoute, PublicOnlyRoute), layoutStyles.ts
+│   └── ui/               # Primitivas basadas en shadcn (button, input, card, alert-dialog, sonner…)
+├── features/             # Un módulo por dominio: components/ + service/ + store/
+│   ├── auth/             # Login, registro, perfil propio/público, useAuthStore
+│   ├── chat/             # GlobalChat, useChatStore, useLobbyStore
+│   ├── friends/          # Amigos, solicitudes, bloqueados, invitaciones al lobby
+│   ├── lobby/            # Modo de juego, mapa, ajustes, matchmaking
+│   ├── legal/            # Layout de Términos y Privacidad
+│   └── game/             # Juego Pixi.js (independiente de React)
+│       ├── components/   # GameViewport.tsx, EndScreenOverlay.tsx
+│       ├── engine/       # GameEngine.ts (instancia Pixi y bucle de render)
+│       ├── map/ players/ bombs/   # Capas de tiles, jugadores, bombas, explosiones y power-ups
+│       ├── hud/          # GameTopBar, GameSidebar y su modelo
+│       ├── input/        # keyboard.ts (gana la última tecla) y piloto de la demo
+│       ├── net/          # gameConnection.ts (unirse, reconectar, input)
+│       ├── demo/         # Mundo de la demo jugable de /rules
+│       └── hooks/ lib/ pixi/
+├── lib/                  # socket.ts (sockets /chat y /game), imageCrop.ts, utils.ts
+├── locales/              # {en,es,it}/{app,auth,legal,profile,project}.ts + useLanguageStore
+├── pages/                # Una página por ruta (Landing, Lobby, Game, Profile, Rules, Terms, Privacy, NotFound…)
+├── stores/
+│   └── useSocketStore.ts # Ciclo de vida de los dos sockets
+├── App.tsx               # Rutas (lazy + Suspense)
+├── main.tsx
+└── index.css             # Tailwind y tokens
 ```
+
+Los tipos compartidos con el backend vienen de `@transcendence/shared` (ver [[SHARED_TYPES]]); no hay carpeta `src/types/`.
 
 ---
 

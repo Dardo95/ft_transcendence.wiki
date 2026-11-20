@@ -69,15 +69,15 @@ _Only evaluated if all 14 mandatory points are validated. These are the five low
 | 1    | **Use an ORM for the database**                   | Web         | Minor | 1 pt      |
 | 2    | **Support for multiple languages (3+ languages)** | A11y / i18n | Minor | 1 pt      |
 | 3    | **Game customization options**                    | Gaming & UX | Minor | 1 pt      |
-| 4    | **Game statistics and match history**             | User Mgmt   | Minor | 1 pt      |
-| 5    | **Implement spectator mode for games**            | Gaming & UX | Minor | 1 pt      |
+| 4    | **Implement spectator mode for games**            | Gaming & UX | Minor | 1 pt      |
+| 5    | **Implement remote authentication with OAuth 2.0** | User Mgmt   | Minor | 1 pt      |
 |      | **Subtotal**                                      |             |       | **5 pts** |
 
-### Extra for redundancy
+_Changed on 2026-11-20: **OAuth replaces Game statistics and match history**. Matches are not saved to the database, so the stats minor (history, leaderboard, progression) cannot be validated. See "Decisiones tomadas" in [[TO-DO]]._
 
-| #    | Module Choice (SUBJECT wording)                    | Category  | Type  | Points |
-| :--- | :------------------------------------------------- | :-------- | :---- | :----- |
-| 1    | **Implement remote authentication with OAuth 2.0** | User Mgmt | Minor | 1 pt   |
+### No spare module
+
+There is **no extra module for redundancy** any more: if one of the five bonus minors fails during the evaluation, the total drops to 18. The custom design system is **not** claimed either: our components are built on shadcn, which is hard to defend as "custom-made".
 
 ### Score Summary
 
@@ -132,7 +132,7 @@ EVAL.md scores around 30 separate checklist items worth 1 point each, and most o
   - Users can add other users as friends and see their online status.
   - Users have a profile page displaying their information.
     - **Subject and Evaluation requirements:** profile updates, avatar upload with default fallback, friends with online status, and a public profile page, on top of the global minimum of email and password with hashed, salted credentials, validated on both sides and served over HTTPS. The evaluation asks the team to explain the hashing approach and treats any credential in the repo as an immediate failure.
-    - **Implementation:** Argon2id (salted by construction) with a JWT in an HTTP-only SameSite cookie, checked by our own `JwtAuthGuard` (no Passport) applied per controller; the same JWT is verified in the Socket.IO handshake. A global guard with a `@Public()` decorator is planned (`AUTH-B-10`) but not done. JWT and guards are the mechanism, never a module of their own — the points come from the four features above. Two traps: 2FA is a separate Minor we do not claim, and the standalone frontend/backend framework Minors are not claimed either, since that would re-count the same React and NestJS.
+    - **Implementation:** Argon2id (salted by construction) with a JWT in an HTTP-only SameSite cookie, checked by our own `JwtAuthGuard` (no Passport) applied per controller; the same JWT is verified in the Socket.IO handshake. A global guard with a `@Public()` decorator was considered and dropped (`AUTH-B-10`): every private controller carries `@UseGuards`. JWT and guards are the mechanism, never a module of their own — the points come from the four features above. Two traps: 2FA is a separate Minor we do not claim, and the standalone frontend/backend framework Minors are not claimed either, since that would re-count the same React and NestJS.
 
 - **Major (2 pts): Implement a complete web-based game where users can play against each other.**
   - The game can be real-time multiplayer (e.g., Pong, Chess, Tic-Tac-Toe, Card games, etc.).
@@ -140,14 +140,14 @@ EVAL.md scores around 30 separate checklist items worth 1 point each, and most o
   - The game must have clear rules and win/loss conditions.
   - The game can be 2D or 3D.
     - **Subject and Evaluation requirements:** real-time multiplayer with clear rules and clear win/loss conditions, in 2D or 3D. This game is the prerequisite for every other gaming module, and the evaluation expects no critical bugs or crashes during the demonstration.
-    - **Implementation:** Bomberman on an HTML5 canvas with Pixi.js, driven by a server-authoritative loop that owns collisions, bomb blasts and ticks. 2D is enough; the 3D Major is not claimed. Clear rules means the UI has to surface them (HUD, round timer, kill feed, winner), not just have the server enforce them.
+    - **Implementation:** Bomberman on an HTML5 canvas with Pixi.js, driven by a server-authoritative loop that owns collisions, bomb blasts and ticks. 2D is enough; the 3D Major is not claimed. Clear rules means the UI has to surface them (HUD, round timer, winner), not just have the server enforce them. Movement is cardinal only (last key pressed wins). When the 180 s timer runs out the match goes into **sudden death**: the walls close in toward the centre until one player is left, or it is a draw if the last ones die together (`GAME-B-09`, in progress). The Rules page embeds a playable offline demo.
 
 - **Major (2 pts): Remote players — Enable two players on separate computers to play the same game in real-time.**
   - Handle network latency and disconnections gracefully.
   - Provide a smooth user experience for remote gameplay.
   - Implement reconnection logic.
     - **Subject and Evaluation requirements:** The evaluation's multi-user support item is a separate point and does not replace this module.
-    - **Implementation:** the same tick loop plus client-side interpolation to hide latency, and a full state resync when a player returns. Three tabs on one laptop prove concurrency but not remote play, so the demo has to run from at least two real machines on the same network.
+    - **Implementation:** the same tick loop plus client-side interpolation to hide latency, and a full state resync when a player returns (`game:join` sends the whole snapshot). Still to do: a grace period on disconnect and an explicit "abandon" (`GAME-B-14`, `GAME-B-18`). Three tabs on one laptop prove concurrency but not remote play, so the demo has to run from at least two real machines on the same network.
 
 - **Major (2 pts): Multiplayer game (more than two players).**
   - Support for three or more players simultaneously.
@@ -178,40 +178,40 @@ EVAL.md scores around 30 separate checklist items worth 1 point each, and most o
     - **Subject and Evaluation requirements:** power-ups, special abilities, themes/maps or customizable settings, with a base game required first. The subject asks for one of those categories, not all four.
     - **Implementation:** a lobby settings screen (initial bombs 1–3, initial speed 1–3, bomb fuse 2–5 s, plus map selection), three maps, and a small power-up set (extra bomb, blast radius, speed). Blast radius is not a lobby setting; it only grows with power-ups.
 
-- **Minor (1 pt): Game statistics and match history.**
-  - Track user game statistics (wins, losses, ranking, level, etc.).
-  - Display match history (1v1 games, dates, results, opponents).
-  - Show achievements and progression.
-  - Leaderboard integration.
-  - **Subject and Evaluation requirements:** track wins/losses, match history, progression and leaderboards. Requires a game module, which we have.
-  - **Implementation:** `Match` and `MatchPlayer` already exist in the Prisma schema, so this is mostly presentation — aggregate W/L and win rate on the profile, paginated match history, an XP progression view and a leaderboard page. Those four items are the requirement; kills, self-destructs and bombs placed are our own addition. Bot matches are marked `vs Bot` so they do not pollute the human leaderboard.
-
 - **Minor (1 pt): Implement spectator mode for games.**
   - Allow users to watch ongoing games.
   - Real-time updates for spectators.
   - Optional: spectator chat.
   - **Subject and Evaluation requirements:** real-time viewing of a game, with spectator chat explicitly optional, and it requires a base game.
-  - **Implementation:** a read-only socket role plus a spectator view, covering the two implied cases — eliminated players, and users joining a match already in progress. Joining a running match requires a full snapshot on entry rather than only tick deltas, otherwise the spectator sees an empty board. Spectator chat will not be done initally, but the socket role is already in place for it.
+  - **Implementation:** a read-only socket role plus a spectator view, covering the two implied cases — eliminated players, and users joining a match already in progress. Joining a running match requires a full snapshot on entry rather than only tick deltas, otherwise the spectator sees an empty board. A user spectates a friend's match from the friends list ("spectate" button). No spectator counter and no spectator chat.
 
-### Extras - Already Built
-- **Minor (1 pt):** Implement remote authentication with OAuth 2.0 (Google, GitHub, 42, etc.).
+- **Minor (1 pt): Implement remote authentication with OAuth 2.0 (Google, GitHub, 42, etc.).**
   - **Subject and Evaluation requirements:** remote login through an OAuth 2.0 provider.
-  - **Implementation:** Google login (`GET /api/auth/google` + callback) with a `state` check against CSRF, verified email required, and linking to an existing account with the same email. It sets the same session cookie as a normal login. Only works on the machine running the project (Google only accepts `localhost` redirects).
+  - **Implementation:** Google login (`GET /api/auth/google` + callback) with a `state` check against CSRF, verified email required, and linking to an existing account with the same email. It sets the same session cookie as a normal login.
+  - **Limitation and demo plan:** Google does not accept raw IP addresses as redirect URIs (only `localhost`), and the IP of a 42 PC changes from one build to the next. So Google login is **demonstrated on the PC that runs the server, through `https://localhost:8443`**; the rest of the demo runs from the other PCs by IP. A tunnel with a fixed domain is only an extra if time allows (`INF-14`). Tested on 42 PCs in `QA-13`.
 
-### Extras — Built If Time Allows (0 points claimed) - DO NOT INCLUDE IN PLAN
+### Features built but not claimed as modules
 
-_These are **not** claimed as modules. The bonus is already capped at 5 points, so implementing an extra adds no score. Their purpose is product value, plus **insurance**: if one of the five bonus minors fails validation during peer evaluation, an already-built extra can be claimed in its place. Only extras that are fully working should ever be listed in the README Modules section._
+- **Game statistics and match history:** the endpoints exist (`/api/users/me/stats`, `/me/matches`, `/:username/stats`, with wins, losses and draws) but games are not saved to the database, so they only show seed data. The Stats page link is hidden (`FE-11`).
+- **Design system:** 13 shadcn-based primitives plus `alert-dialog` and `sonner`, customised with our own tokens (`layoutStyles.ts`).
+- **Practice Mode:** a separate queue against a static training dummy (see below).
 
-| Extra                                          | Chapter | Points if claimed   | Effort    |
-| ---------------------------------------------- | :------ | :------------------ | :-------- |
-| **Practice Mode — solo 1 vs 1 vs bot**         | —       | **0 (not claimed)** | 1–2 days  |
-| Tournament system                              | IV.6    | 1                   | 2–3 days  |
-| Advanced chat features                         | IV.6    | 1                   | 2–3 days  |
-| Gamification (subject requires ≥3 sub-systems) | IV.6    | 1                   | ~1 week   |
-| Advanced permissions system (RBAC)             | IV.3    | 2                   | 1–2 weeks |
-| Public API with secured API key                | IV.1    | 2                   | ~1 week   |
+### Extras — discarded (0 points, will not be built)
 
-Each extra below follows the same template as the claimed modules, so the cost is never guessed:
+_Decided on 2026-11-20: none of these adds score (the bonus is capped at 5) and all of them are large. Kept here only as a reference of what the subject asks for._
+
+| Extra                                          | Chapter | Points if claimed   | Status |
+| ---------------------------------------------- | :------ | :------------------ | :----- |
+| **Practice Mode — static training dummy**      | —       | **0 (not claimed)** | Built as a feature (see below) |
+| Custom design system                           | IV.1    | 1                   | Not claimed (shadcn) |
+| Tournament system                              | IV.6    | 1                   | ❌ Discarded |
+| Advanced chat features                         | IV.6    | 1                   | ❌ Discarded (global chat only) |
+| Gamification (subject requires ≥3 sub-systems) | IV.6    | 1                   | ❌ Discarded |
+| Advanced permissions system (RBAC)             | IV.3    | 2                   | ❌ Discarded |
+| Public API with secured API key                | IV.1    | 2                   | ❌ Discarded |
+| 2FA                                            | IV.3    | 1                   | ❌ Discarded |
+
+What the subject asks for in each one:
 
 - **Minor (1 pt):** Custom-made design system with reusable components, including a proper color palette, typography, and icons (minimum: 10 reusable components).
   - **Subject and Evaluation requirements:** a proper colour palette, typography and icons, with a minimum of ten reusable components. The separate styling checklist item requires a CSS framework and rejects plain CSS on its own.
@@ -241,20 +241,17 @@ Each extra below follows the same template as the claimed modules, so the cost i
   - Clear rules and progression mechanics.
     - **Subject and Evaluation requirements:** at least three of achievements, badges, leaderboards, XP/levels, daily challenges or rewards. This is the **only Minor in the subject that specifies a minimum quantity**, which makes it the worst work-per-point of the extras.
 
-#### Practice Mode — the 1 vs 1 bot (0 points, deliberately not claimed)
+#### Practice Mode — static training dummy (0 points, deliberately not claimed)
 
-The nearest entry in the subject is the _AI Opponent_ Major, which asks for a challenging, human-like and explainable opponent. A heuristic bot is none of those things, and the bonus is already full, so this is **not** claimed — not as a module, and not as a Module of Choice. It is documented in the README under Features, never under Modules.
+The nearest entry in the subject is the _AI Opponent_ Major, which asks for a challenging, human-like and explainable opponent. Our bot is a **static training dummy**: it joins the match as a player but never moves or places bombs (team decision 2026-11-20). It is **not** claimed — not as a module, and not as a Module of Choice. It is documented in the README under Features, never under Modules, and the UI calls it a training dummy, not a bot (`AI-09`).
 
-What it actually buys us:
+What it buys us:
 
-- **Evaluation insurance.** An evaluator can open the app alone and play within seconds, which demonstrates module 5 (rules and win/loss conditions) without needing three teammates or three machines.
-- **Development and demo access** for a single person, plus real gameplay screenshots and recordings for the README.
+- **Solo access.** An evaluator or a single teammate can start a match alone and try movement, bombs, crates and power-ups within seconds.
 
-> **Hard rule:** human lobbies are never auto-filled with bots. Practice Mode is a separate, explicitly labelled queue and room; in a ranked 4-human lobby, empty slots stay empty. Filling human lobbies with bots would make _Multiplayer 3+_ and _Remote players_ look untrue and cost 4 points.
+> **Hard rule:** human lobbies are never auto-filled with bots. Practice Mode is a separate, explicitly labelled queue and room; in a 4-human lobby, empty slots stay empty. Filling human lobbies with bots would make _Multiplayer 3+_ and _Remote players_ look untrue and cost 4 points.
 
-The bot is an **input producer**, not a privileged player: it emits the same `move` / `placeBomb` events as a human client and goes through the identical collision and bomb validation. It never teleports and never walks through walls — otherwise it reads as a cheating bot and undermines the "fair mechanics" claim of module 7.
-
-Synergies with the claimed bonus modules: it makes spectator mode easy to demonstrate (watch the bot play), and its matches are stored with a `vs Bot` marker so they do not pollute the human leaderboard.
+Practice matches are not saved anywhere (no match is saved to the database).
 
 ---
 
@@ -289,7 +286,7 @@ _Modules that add excessive architectural friction, are disproportionate to a ga
 
 - **Database Engine:** PostgreSQL 16
 - **ORM Layer:** Prisma ORM
-- **Migration Workflow:** `prisma migrate dev` (planned: `DB-05` / `DB-06`). Today there are no versioned migrations and the backend starts with `prisma db push`.
+- **Migration Workflow:** `prisma db push` (no versioned migrations). Team decision 2026-11-20: `DB-05` / `DB-06` are discarded. The schema is pushed on every start (Dockerfile and `docker-compose.dev.yml`). Consequence: after a change that drops columns or tables, everyone runs `make fclean && make` to start from an empty database.
 
 ### Infrastructure & Security
 

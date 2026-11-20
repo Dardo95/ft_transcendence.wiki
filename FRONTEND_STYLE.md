@@ -36,7 +36,7 @@ Aparece en todas las páginas como Home, Reglas, etc.
 
 - **Panel lateral deslizante (Left Drawer):**
   1. Kitchen Lobby (ir al inicio).
-  2. Estadísticas (victorias, derrotas, ratio, XP y Leaderboard).
+  2. ~~Estadísticas (victorias, derrotas, ratio, XP y Leaderboard).~~ _Oculto (`FE-11`): las estadísticas no se reclaman y la página es estática._
   3. Acerca del Juego (mecánicas, tipos de bloques y catálogo de power-ups).
   4. Acerca del Proyecto (desglose de módulos técnicos de 42 Madrid ft_transcendence).
   5. Acerca de Nosotros (tarjetas de los 4 devs: con foto, rol, GitHub y LinkedIn).
@@ -54,11 +54,12 @@ Aparece en todas las páginas como Home, Reglas, etc.
   - Botón "Personalizar cocina / Settings": opciones de partida (ollas iniciales, velocidad inicial, selector de mapa y valores por defecto).
   - Siluetas o tarjetas de amigos que estén en la sala de espera.
 - **Modos de juego:**
-  - Práctica: 1 vs Bot para entrenar sin alterar estadísticas.
+  - Práctica: contra un **muñeco de entrenamiento** estático (no se mueve ni pone bombas) para probar controles a solas.
   - Multijugador: Partidas de 2 a 4 jugadores en tiempo real.
   - Espectador: Ver partidas activas en directo sin enviar comandos.
 - **Botón "Empezar Servicio":** Lanza el emparejamiento (para el caso de Multiplayer, en cuanto hay al menos 2 jugadores en la cola inicia una cuenta atrás de 15 segundos; entran hasta 4) y entra a partida.
-- **Dock social lateral derecho:** Lista de amigos (libre, en partida, desconectado) y chat básico integrado. Se pone abajo cuando la ventana es demasiado estrecha.
+- **Dock social lateral derecho:** Lista de amigos (libre, en partida, desconectado; botón "espectar" si están en partida) y el **chat global** (solo en el lobby, no en la partida). Se pone abajo cuando la ventana es demasiado estrecha.
+- **Partida en curso:** si ya tienes una partida activa, `GameConfig` se desactiva y aparece "Ir a partida en curso" (`GAME-F-16`, pendiente).
 
 ---
 
@@ -71,13 +72,14 @@ Aparece en todas las páginas como Home, Reglas, etc.
     - Olla a presión (ollas disponibles para soltar).
     - Fuego (rango de vapor en casillas/tiles).
     - Café espresso (nivel de velocidad).
-  - **Reloj central:** Cuenta atrás del servicio (ej. 02:45).
+  - **Reloj central:** Cuenta atrás del servicio (ej. 02:45). Al llegar a 0 empieza la **muerte súbita**: aviso en el HUD y muros que se cierran hacia el centro (`GAME-B-09`, `GAME-F-07`, `GAME-F-15`).
   - **Tarjetas de rivales:** Indicadores reducidos de hasta 3 contrincantes (vivo / eliminado).
-- **Botón "Abandonar Servicio":** Arriba a la derecha con modal de confirmación.
+- **Botón "Abandonar Servicio":** Arriba a la derecha con modal de confirmación: "abandonar" (derrota) o "dejarla en segundo plano" (`GAME-F-17` + `GAME-B-18`, pendiente). El mismo modal sale al cerrar sesión en mitad de una partida.
 - **Fin de partida (Ticket de comanda):**
   - Ventana con diseño de comanda de restaurante larga y desgarrada.
-  - Desglose: bloques rotos, rivales eliminados, ollas detonadas, tiempo aguantado y resultado (Victoria/Derrota).
+  - Resultado: **Victoria / Derrota / Empate** (hecho, `endScreen.ts`). _El desglose de bloques rotos, rivales eliminados y ollas detonadas no se hace: el motor no lleva esas cuentas._
   - Botón: "Volver al Lobby".
+- **Espectador:** mismo canvas sin controles, con overlay de "espectador".
 - **Resiliencia de red:** Si un jugador refresca la página (F5) o sufre un microcorte. El módulo de juego en red exige gestionar desconexiones limpiamente (mostrar estado "Reconectando...", congelar el input sin crashear el canvas ni bloquear al resto de jugadores).
 - **Gestión de memoria:** Pixi.js debe tener un ciclo de vida blindado en React (`app.destroy(true, { children: true })` en el retorno del `useEffect`). Si el jugador sale del juego al lobby y vuelve a entrar, no pueden acumularse instancias ni listeners huérfanos.
 
@@ -90,6 +92,8 @@ Aparece en todas las páginas como Home, Reglas, etc.
   - Botón "Cambiar foto" con subida de archivo (drag & drop con preview previa) y galería de avatares predefinidos (Chef Clásico, Sous-Chef, Maestro Sushi, etc.) con fallback automático por defecto.
   - Campo editable: Nick / Nombre de usuario (con validación en vivo de caracteres y unicidad).
   - Campo editable: Correo electrónico del chef; cambiarlo pide la contraseña actual (en cuentas solo de Google no se puede cambiar).
+
+> ⚠️ _Hecho en `main`: identidad, avatar con recorte, edición inline de username, email y contraseña, barra de nivel (`LevelProgress`), amigos, solicitudes y **bloqueados**. Las estadísticas y el historial de abajo **no se hacen** (las partidas no se guardan; stats no se reclama)._
 
 - **Vitrina de Estadísticas Personales (Resumen de Servicio):**
   - Partidas jugadas y ratio de victorias (W/L ratio con porcentaje).
@@ -111,7 +115,7 @@ Aparece en todas las páginas como Home, Reglas, etc.
 ## 6. PERFIL PÚBLICO DE OTRO CHEF (/profile/:username)
 
 - **Puntos de acceso:**
-  - Accesible haciendo clic en el avatar o nick de cualquier usuario desde el Leaderboard (`/stats`), el historial de partidas o el chat del Lobby.
+  - Accesible haciendo clic en el avatar o nick de cualquier usuario desde el chat del Lobby, la lista de amigos o el buscador.
   - Si el usuario autenticado abre su propio enlace público (`/profile/:mi_nick`), la vista lo detecta y muestra un botón para "Editar mi perfil" (o redirige a `/profile`).
   - Si el usuario no existe en la base de datos, muestra una vista de error 404 ("Chef no encontrado en la cocina").
 
@@ -123,19 +127,19 @@ Aparece en todas las páginas como Home, Reglas, etc.
   - Avatar del usuario e indicador de estado de conexión en tiempo real (Disponible, En partida, Desconectado).
   - Nombre del cocinero, fecha de ingreso a la cocina y (opcional: nivel/rango de chef).
 
-- **Estadísticas Públicas:**
-  - Tarjetas de estadísticas: Total de victorias, derrotas, porcentaje de efectividad (W/L ratio) y ollas detonadas.
-  - Historial reciente de partidas públicas hechas por este jugador.
+- ~~**Estadísticas Públicas:**~~ _No se hace (stats no se reclama). Se muestra el nivel con `LevelProgress`._
 
 - **Acciones sociales directas:**
   - Botón "Añadir a la Brigada": envía solicitud de amistad (cambia a "Solicitud enviada" o "Aceptar solicitud" según el estado en la base de datos).
   - Botón "Eliminar de la Brigada" (si ya sois amigos).
   - Botón "Invitar al Fuego": lanza invitación directa a partida si ambos están en el Lobby y disponibles.
-  - Botón "Bloquear/Silenciar": oculta sus mensajes en el chat de cocina.
+  - Botón "Bloquear" (con confirmación): rompe la amistad y muestra una vista restringida de su perfil. _No oculta sus mensajes en el chat global, que es público (decisión del equipo)._
 
 ---
 
 ## 7. ESTADÍSTICAS GLOBALES Y LEADERBOARD (/stats)
+
+> ❌ **No se hace (decisión del 2026-11-20).** Stats deja de ser un bonus porque las partidas no se guardan en la base de datos. La ruta `/stats` sigue existiendo, pero el enlace se oculta (`FE-11`). Esta sección se conserva solo como diseño por si sobra tiempo (extra `STAT-F-01..03`).
 
 - **Filtros de Clasificación:**
   - Pestañas superiores para filtrar el ranking: "Top General (XP)" | "Más Victorias" | "Mejor Ratio W/L".
@@ -168,16 +172,16 @@ Aparece en todas las páginas como Home, Reglas, etc.
   Podio del Chef, botón de personalizar cocina (para cambiar mapa, settings iniciales), modos de juego, amigos y chat básico.
 
 - **`/game/:id` - Arena de Partida:**
-  Viewport de Pixi.js, HUD flotante de stats de cocina. Ticket comanda de Game Over con las estadísticas del juego cuando el juego termina.
+  Viewport de Pixi.js y HUD de la partida. Pantalla final de victoria, derrota o empate. Sin partida válida muestra "partida no encontrada".
 
 - **`/profile` - Perfil del Chef:**
-  Estadísticas personales, cambio/subida de avatar (con imagen default), historial de partidas, lista de amigos y edición de datos del usuario.
+  Cambio/subida de avatar (con imagen default), nivel, lista de amigos, solicitudes, bloqueados y edición de datos del usuario.
 
 - **`/profile/:username` - Perfil Público de otro Chef:**
-  Vista de solo lectura con las mismas estadísticas y datos del perfil del usuario, pero sin la capacidad de edición.
+  Vista de solo lectura con avatar, nivel y acciones sociales, sin capacidad de edición.
 
 - **`/stats` - Estadísticas y Leaderboard:**
-  Top cocineros del servidor, ratio V/D, rachas, progresión global, tiempo jugado y estadísticas iniciales de prueba.
+  ❌ Enlace oculto (`FE-11`); ver sección 7.
 
 - **`/rules` - Reglas del Juego (Manual de Cocina):**
   Guía didáctica: cómo se juega, tipos de casillas/bloques (mesas de acero vs cajas de provisiones) y catálogo de power-ups (café, fuego, ollas).

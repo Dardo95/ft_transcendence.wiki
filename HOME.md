@@ -30,7 +30,7 @@ In charge of:
 
 In charge of: 
 - Docker orchestration, Nginx Reverse Proxy, NestJS setup, and WebSocket Gateway
-- Prisma database schema, Migrations, Argon2id Authentication, and JWT Security.
+- Prisma database schema (`db push`, no versioned migrations), Argon2id Authentication, and JWT Security.
 
 ---
 
@@ -42,11 +42,11 @@ Main pages
 - [[API]] - Every REST endpoint with its body and responses.
 - [[EVAL]] - Evaluation criteria and scoring for the project.
 - [[FRONTEND_STYLE]] - Styling plan, structure of pages, colors, etc.
-- [[MAIN_PLAN]] - ✨ High-level roadmap and feature prioritization for the project. ✨
+- [[MAIN_PLAN]] - Original high-level roadmap. Superseded by [[TO-DO]]; kept for reference.
 - [[SET-UP]] - Initial setup instructions and environment configuration.
 - [[SOCKET_EVENTS]] - Every Socket.IO event (chat, lobby, game) with its payload.
 - [[SUBJECT]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
-- [[TO-DO]] - ✨ To do list based on MAIN_PLAN ✨
+- [[TO-DO]] - ✨ Task list, team decisions and who does what. Source of truth for the project status ✨
 
 Theory
 - [[FRONTEND_ARQUITECTURE]] - Overview of frontend architecture, state management, and rendering pipeline.

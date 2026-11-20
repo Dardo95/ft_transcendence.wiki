@@ -34,6 +34,9 @@ REST endpoints are in [[API]]. How Socket.IO is wired in this project is explain
 | `lobby:updated` | your old lobby (`lobby:<id>`) | `LobbySnapshot` | You disconnect while in a lobby with others |
 | `user:left_lobby` | your old lobby | `{ username }` | Same as above |
 
+- The lobby is left only after a short **grace period** (`PRESENCE_DISCONNECT_GRACE_MS`): a quick reload (F5) keeps you in your group.
+- ⚠️ The client listens to `lobby:left`, which the server never emits, and nobody listens to `user:left_lobby`. Planned fix (`LOBBY-B-11`): the server sends `lobby:left` only to the user who leaves, before `lobby:state`, and drops `user:left_lobby` (`lobby:updated` already tells the others).
+
 - On connect the server sets `User.isOnline = true` and joins you to `user:<id>`. On disconnect it sets `isOnline = false` and you leave your lobby.
 - `friend:status` is a "something changed" signal: the client reloads `GET /api/users/me/friends` to get the real `online` / `offline` / `in_game` status.
 
@@ -77,6 +80,7 @@ Invitations expire after 5 minutes.
 
 - `lobby:sync` is what the lobby page sends on load. `lobby:create` returns the same lobby if you already have one.
 - `lobby:invite` matches the username exactly (case-sensitive) — tracked as `LOBBY-B-09`.
+- Any member can launch a `PRIVATE` match today; only the host should (`LOBBY-B-10`).
 - When the host leaves, another member becomes host (`lobby:updated` shows the new `hostUserId`).
 - Any change in the members of a lobby that is searching a public match cancels that search (see `game:matchmakingStatus` `CANCELLED`).
 
@@ -88,7 +92,8 @@ Invitations expire after 5 minutes.
 
 - Messages are **not stored**: a client only sees messages sent while it is connected.
 - `sender` and `senderId` come from the verified socket identity, never from the payload. `avatarUrl` is read from the database (or `null`).
-- There is no rate limit yet (`CHAT-B-06`).
+- The global chat is shown in the lobby only, not during a match. Blocking a user does not hide their messages: the global chat is public.
+- There is no rate limit yet (`CHAT-B-06`, planned after the unified error format `AUTH-B-14`).
 
 ---
 
@@ -107,7 +112,7 @@ Invitations expire after 5 minutes.
 
 - `PUBLIC`: your whole lobby joins a queue for that map. When at least 2 players are queued a **15 s countdown** starts; up to 4 players go into the match. Always uses the server defaults.
 - `PRIVATE`: starts at once with the members of your lobby (2–4 players).
-- `PRACTICE`: starts at once, you against a bot. ⚠️ The bot does not act yet (`AI-01`).
+- `PRACTICE`: starts at once, you against a **static training dummy** (a bot player that never moves). This is a team decision, not a missing feature (`AI-01`).
 
 **`game:matchmakingStatus`**
 
@@ -132,15 +137,16 @@ Invitations expire after 5 minutes.
 
 | Client emits `game:input` | Effect |
 |---|---|
-| `{ action: 'movement', input: { up, down, left, right } }` | Sets the keys currently held (all four booleans required). This is what the client sends |
+| `{ action: 'movement', input: { up, down, left, right } }` | Sets the direction currently held (all four booleans required, **at most one `true`**). This is what the client sends |
 | `{ action: 'move', direction: 'up' \| 'down' \| 'left' \| 'right' }` | Legacy: one direction held |
 | `{ action: 'stop' }` | Releases all directions |
 | `{ action: 'place-bomb' }` | Places a bomb on your tile (`place-pot` is an accepted legacy name) |
 
 - On success, `place-bomb` answers `game:bombPlaced` `{ success: true, bombId, position, detonateAtMs }` to you only. Everyone sees the bomb in the next `game:state`.
-- A refused input answers `game:inputRejected` `{ action: 'movement' | 'place-bomb', reason }`. `reason` is one of `PLAYER_NOT_FOUND`, `PLAYER_DEAD`, `GAME_NOT_RUNNING`, `BOT_CONTROLLED`, `BLOCKED_TERRAIN`, `BOMB_ALREADY_PRESENT`, `BOMB_CAPACITY_REACHED`, `INVALID_BOMB_ID`, `INVALID_TIME`.
+- A refused input answers `game:inputRejected` `{ action: 'movement' | 'place-bomb', reason }`. `reason` is one of `PLAYER_NOT_FOUND`, `PLAYER_DEAD`, `GAME_NOT_RUNNING`, `BOT_CONTROLLED`, `INVALID_MOVEMENT` (more than one direction at once), `BLOCKED_TERRAIN`, `BOMB_ALREADY_PRESENT`, `BOMB_CAPACITY_REACHED`, `INVALID_BOMB_ID`, `INVALID_TIME`.
 - Errors (`exception`): not joined to a game · game not active · not a participant (spectators cannot send input) · invalid input shape.
-- ⚠️ Diagonals are allowed today (two keys held move diagonally). The team decided "no diagonals, last key wins"; not implemented yet (`GAME-B-05`, `GAME-F-06`).
+- **No diagonals** (PR #107): the client keeps only the **last key pressed** (`keyboard.ts`), and the server rejects any input with more than one direction (`INVALID_MOVEMENT`) and never moves diagonally.
+- Leaving a match is not handled yet: a player who leaves stays alive and still, and cannot start another match until this one ends. Planned: an explicit "abandon" (instant elimination) and a grace period on disconnect (`GAME-B-18`).
 
 ### Match state (server → `match:<gameId>`)
 
@@ -166,10 +172,12 @@ Invitations expire after 5 minutes.
 - `status`: `COUNTDOWN` · `RUNNING` · `OVERTIME` · `FINISHED`. `powerUps[].type`: `EXTRA_BOMB` · `BLAST_RADIUS` · `SPEED`.
 - Player `id` is the user id as a string (bots have their own id). Positions are in tiles; players move continuously, bombs sit on whole tiles.
 - `detonateAt` / `expiresAt` are server clock values (milliseconds), only meaningful compared with each other.
-- ⚠️ The match does not end by time yet: `matchDurationMs` (180 s) is not used, so the "time up = draw" decision is pending (`GAME-B-09`). Results are not saved to the database (`GAME-B-13`).
+- `OVERTIME` exists in the type but is not used yet. ⚠️ The match does not end by time yet: `matchDurationMs` (180 s) is only read by the HUD. Team decision: when the time runs out the match goes into **sudden death** (`OVERTIME`) and the walls close in toward the centre; if everyone dies at once it is a draw (`GAME-B-09`). Results are not saved to the database (`GAME-B-13`, extra).
 
 ---
 
 ## Not implemented yet
 
-Planned in the [[TO-DO]], no event exists today: private messages (`CHAT-B-03`), typing indicator (`CHAT-B-05`), `ping` / `pong` latency (`RT-04`), ready / unready in the lobby, kick and host transfer events, and a rate limit per socket (`RT-07`, `CHAT-B-06`).
+Still planned in the [[TO-DO]]: chat rate limit (`CHAT-B-06`), abandon / disconnect grace in a match (`GAME-B-18`), "my active game" (`GAME-B-19`) and sudden death (`GAME-B-09`).
+
+Discarded by the team (no event will exist): private messages (`CHAT-B-03`), typing indicator (`CHAT-B-05`), `ping` / `pong` latency (`RT-04`), ready / unready in the lobby.

@@ -46,7 +46,7 @@
 
 - **Database Engine:** PostgreSQL 16
 - **ORM Layer:** Prisma ORM
-- **Migration Workflow:** `prisma migrate dev`
+- **Migration Workflow:** `prisma db push` on every start, without versioned migrations (team decision 2026-11-20, see [[SET-UP]] §3). `prisma migrate` was the original plan.
 
 ### 4. Infrastructure & Security
 

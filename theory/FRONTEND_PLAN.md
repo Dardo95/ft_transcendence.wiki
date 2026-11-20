@@ -137,7 +137,7 @@ Estos acrónimos se explican aquí antes de utilizarlos en el resto del document
 
 ## Estado Actual
 
-> ⚠️ **Sección histórica:** describe el frontend al principio del Bloque 2. Hoy en `main` ya hay Zustand, router, Pixi (`src/game/`), sockets `/chat` y `/game`, lobby, perfil, amigos, chat global e i18n EN/ES/IT. El estado real de cada tarea está en [[TO-DO]].
+> ⚠️ **Sección histórica:** describe el frontend al principio del Bloque 2. Hoy en `main` ya hay Zustand, router, Pixi (`src/features/game/`), sockets `/chat` y `/game`, lobby, perfil, amigos, chat global e i18n EN/ES/IT. El estado real de cada tarea está en [[TO-DO]].
 
 - `src/App.tsx` ya monta `AppLayout` y `LoginForm`; la demo visual de Vite fue retirada.
 - `src/index.css` conserva el tema Tailwind y los estilos globales mínimos del proyecto.

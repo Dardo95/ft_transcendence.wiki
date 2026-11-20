@@ -20,14 +20,14 @@
 
 - **Database Engine:** PostgreSQL 16
 - **ORM Layer:** Prisma ORM
-- **Migration Workflow:** `prisma migrate dev`
+- **Migration Workflow:** `prisma db push` (sin migraciones versionadas)
 
 ### 4. Infrastructure & Security
 
 - **Container Orchestration:** Docker Compose
 - **Reverse Proxy:** Nginx (acting as SSL termination for HTTPS and WebSocket reverse proxy)
 - **Authentication Flow:** JWT stored in HTTP-only, SameSite Cookies
-- **Password Encryption:** Argon2id or Bcrypt
+- **Password Encryption:** Argon2id
 
 ## 1. Diagrama de Interacción Global
 
@@ -66,7 +66,7 @@
                              ▼ TCP (5432)
                [ BASE DE DATOS: POSTGRESQL ]
                ┌───────────────────────────┐
-               │ Usuarios, partidas, chat  │
+               │ Usuarios y amistades      │
                └───────────────────────────┘
 ```
 
@@ -96,11 +96,11 @@
 
 ### C. Persistencia y Datos
 
-- **PostgreSQL 16:** Base de datos relacional para almacenar información duradera: credenciales de usuarios, amistades, historiales de juego y mensajes de chat.
+- **PostgreSQL 16:** Base de datos relacional para almacenar información duradera: credenciales de usuarios y amistades. Las partidas y el chat viven solo en memoria (el chat global no se guarda y las partidas no se persisten).
 
 - **Prisma ORM:** Capa intermedia que traduce modelos de TypeScript a consultas SQL seguras mediante el cliente autogenerado, evitando escribir sentencias SQL manuales.
 
-- **Workflow de migraciones (`prisma migrate dev`):** Sistema de control de versiones de las tablas que genera archivos de migración estructurados, garantizando que el esquema sea idéntico para todos los integrantes y en Docker.
+- **Sincronización del esquema (`prisma db push`):** al arrancar, el backend aplica `schema.prisma` directamente sobre la base de datos, sin archivos de migración. Es más simple, pero no guarda historial: si un cambio borra columnas o tablas, hay que empezar desde una base vacía (`make fclean && make`). El equipo decidió no usar `prisma migrate` (2026-11-20).
 
 ### D. Infraestructura y Seguridad
 

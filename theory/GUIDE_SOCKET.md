@@ -225,7 +225,7 @@ useEffect(() => initChatListeners(), [initChatListeners]);
 
 > No existe todavía un hook genérico `useSocketEvent` (`RT-F-04`): cada feature hace su `on` / `off`.
 
-El protocolo de la partida (unirse, reconectar, enviar input) está aislado en `frontend/src/game/net/gameConnection.ts`.
+El protocolo de la partida (unirse, reconectar, enviar input) está aislado en `frontend/src/features/game/net/gameConnection.ts`.
 
 ---
 

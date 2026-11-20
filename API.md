@@ -24,7 +24,7 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 ```json
 { "...UserPublic": "...", "email": "brivera@example.com", "twoFaEnabled": false, "oauthProvider": null, "hasPassword": true }
 ```
-`hasPassword` is `false` for Google-only accounts. `oauthProvider` is `"google"` or `null`.
+`hasPassword` is `false` for Google-only accounts. `oauthProvider` is `"google"` or `null`. `twoFaEnabled` is always `false`: 2FA is discarded and the field will be removed (`CLEAN-01`, `DB-13`).
 
 **`Friendship`** (raw row)
 ```json
@@ -114,7 +114,7 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 `id` is the block's row id. The list only has the blocks **you** made: users who blocked you are not shown.
 
 - Blocking replaces any existing friendship or request between both users.
-- After PR #85: blocking someone who already blocked you answers **403** and does not touch their block.
+- After PR #86: blocking someone who already blocked you answers **403** and does not touch their block.
 
 ---
 
@@ -128,7 +128,7 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 
 **`UserStats`**
 ```json
-{ "userId": 1, "username": "brivera", "matches": 10, "wins": 4, "losses": 6, "kills": 12, "score": 300, "winRate": 0.4, "xp": 120 }
+{ "userId": 1, "username": "brivera", "matches": 10, "wins": 4, "losses": 5, "draws": 1, "kills": 12, "score": 300, "winRate": 0.4, "xp": 120 }
 ```
 **`MatchHistoryItem`**
 ```json
@@ -136,10 +136,11 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
   "matchId": 3, "gameMode": "CLASSIC", "mapId": "map1",
   "createdAt": "...", "finishedAt": "...",
   "result": "WIN", "score": 100, "kills": 2, "position": 1,
-  "players": [{ "username": "brivera", "isWinner": true, "score": 100, "kills": 2, "position": 1 }]
+  "players": [{ "username": "brivera", "result": "WIN", "isWinner": true, "score": 100, "kills": 2, "position": 1 }]
 }
 ```
-- Only `FINISHED` matches count. ⚠️ Games are not saved to the database yet, so stats and history only show seed data.
+- `result` is `WIN`, `LOSS` or `DRAW` (PR #107). `isWinner` is kept for compatibility.
+- Only `FINISHED` matches count. ⚠️ Games are not saved to the database, so stats and history only show seed data. Stats are **not claimed** as a module (team decision 2026-11-20) and the Stats page link is hidden (`FE-11`).
 
 ---
 
