@@ -57,7 +57,7 @@ _Acordadas por el equipo. Las tareas afectadas ya están reescritas en sus bloqu
 | Chat                      | Un único chat **global**, **no se guarda en BD**, visible **solo en la sala** (no en la partida). El bloqueo **no** filtra el chat global: es público       | CHAT-B-01, CHAT-B-02, CHAT-F-04, LOBBY-F-02        |
 | Fin de partida por tiempo | Al acabarse el tiempo empieza la **muerte súbita**: los muros se cierran hacia el centro, anillo a anillo, uno cada 3–4 s. Si mueren todos a la vez → **empate** | GAME-B-09, GAME-F-07, GAME-F-08, GAME-F-15         |
 | Movimiento                | **Sin diagonales**: con varias teclas pulsadas gana la **última** (hecho en #107)                                                                         | GAME-B-05, GAME-F-06                               |
-| Sesión                    | ⏳ **En discusión** (enogueir + Claude): varias pestañas del mismo navegador sí, pero no dos navegadores/PCs a la vez. Hoy una pestaña nueva expulsa a la anterior | AUTH-B-15, RT-05                                   |
+| Sesión                    | ⏳ **En discusión** (enogueir): varias pestañas del mismo navegador sí, pero no dos navegadores/PCs a la vez. Hoy una pestaña nueva expulsa a la anterior | AUTH-B-15, RT-05                                   |
 | 2FA                       | **Descartado**. Se borra el código comentado, las traducciones y las columnas                                                                             | DB-13, CLEAN-01                                    |
 | Hardening                 | Rate limit y cabeceras de seguridad en **Nginx**, no en Nest (sin helmet)                                                                                 | AUTH-B-11, QA-07                                   |
 | Errores de login/registro | Se mantiene lo implementado: duplicado → **409**, credenciales malas → **401** genérico                                                                   | AUTH-B-04, AUTH-B-05                               |
@@ -70,7 +70,7 @@ _Acordadas por el equipo. Las tareas afectadas ya están reescritas en sus bloqu
 | Design system             | No se reclama (shadcn). `FE-02` sigue ✅ como tarea                                                                                                        | FE-02                                              |
 | Logros                    | Se eliminan del schema y del seed                                                                                                                         | DB-13                                              |
 | Contraseña                | Regla común en back y front: 8–128 caracteres, al menos una letra y un número                                                                             | AUTH-B-02, FE-12                                   |
-| README y SET-UP           | Los redacta **Claude con la dirección del equipo**, cuando el juego esté completo                                                                         | DOC-02..07, DOC-10                                 |
+| README y SET-UP           | Se redactan **entre los 4**, cuando el juego esté completo                                                                         | DOC-02..07, DOC-10                                 |
 
 ## Reparto de lo pendiente
 
@@ -88,7 +88,7 @@ Orden dentro de cada persona: de arriba (más urgente) a abajo.
 | Persona      | Tareas |
 | ------------ | ------ |
 | **raperez-** | GAME-B-09 (muerte súbita) · GAME-B-18 (abandono y desconexión) · GAME-B-19 (mi partida activa) · GAME-B-14 + GAME-F-11 · GAME-B-08 · SPEC-B-04 🔍 · LOBBY-B-04/05/07 🔍 · RT-06/07/08 + RT-F-02 🔍 |
-| **enogueir** | LOBBY-B-11 (bug `lobby:left`) · AUTH-B-02 · AUTH-B-14 → CHAT-B-06 · AUTH-B-11 · AUTH-B-17 · LOBBY-B-09 · LOBBY-B-10 · DB-13 · USER-B-17 · INF-15 · INF-01/05/06/08/09/12 · DB-12 · AUTH-B-15 + RT-05 (tras hablarlo con Claude) |
+| **enogueir** | LOBBY-B-11 (bug `lobby:left`) · AUTH-B-02 · AUTH-B-14 → CHAT-B-06 · AUTH-B-11 · AUTH-B-17 · LOBBY-B-09 · LOBBY-B-10 · DB-13 · USER-B-17 · INF-15 · INF-01/05/06/08/09/12 · DB-12 · AUTH-B-15 + RT-05 (en discusión) |
 
 ### QA, documentación y cierre
 
@@ -98,8 +98,7 @@ Orden dentro de cada persona: de arriba (más urgente) a abajo.
 | **raperez-**        | QA-06 |
 | **enogueir**        | QA-07 |
 | **ozamora-**        | QA-09 |
-| **Los 4**           | QA-13 (prueba del viernes en 42) · QA-10 · DOC-09 |
-| **Claude + equipo** | DOC-02..07 (README) — al final |
+| **Los 4**           | QA-13 (prueba del viernes en 42) · QA-10 · DOC-09 · DOC-02..07 (README, al final) |
 
 ⚠️ **Dependencias entre capas:** GAME-F-15 necesita GAME-B-09 · GAME-F-16 necesita GAME-B-19 · GAME-F-17 necesita GAME-B-18 · la parte de front de AUTH-B-02 (`validateNewPassword`) va con FE-12 · CHAT-B-06 va después de AUTH-B-14 · QA-04 va después de AUTH-B-14.
 
@@ -129,7 +128,7 @@ _Base reproducible + cerrar los bugs heredados._
 | INF-09 | ⬜ | enogueir | Auditar `.gitignore`: ni `.env`, ni certs, ni `node_modules`, ni logs | INFRA | XS | — | `git status` limpio tras un build completo |
 | INF-13 | ✅ | enogueir | Verificar en build limpio que `argon2` compila y carga dentro del contenedor | INFRA | S | INF-04 | `node -e "require('argon2')"` dentro de `ft_backend` funciona |
 | QA-01 | ✅ | ozamora- | Script de verificación de ambos proyectos — `make allcheck` (`0847d0a`) | QA | S | INF-02 | Un comando valida todo |
-| DOC-02 | ⬜ | Claude + equipo | `README.md` raíz (**hoy está vacío**): cabecera obligatoria en cursiva + descripción + instrucciones (`make`, `make dev`) + prerequisites — _al final, con el juego completo_ | DOC | M | INF-01 | Un clone limpio arranca con un comando siguiendo el README |
+| DOC-02 | ⬜ | Los 4 | `README.md` raíz (**hoy está vacío**): cabecera obligatoria en cursiva + descripción + instrucciones (`make`, `make dev`) + prerequisites — _al final, con el juego completo_ | DOC | M | INF-01 | Un clone limpio arranca con un comando siguiendo el README |
 
 _Al cerrar este bloque debe quedar resuelta la base técnica: validación activa, sin endpoints de depuración, sin fugas de emails, repo reproducible y build limpio._
 
@@ -178,7 +177,7 @@ _Auth end-to-end + shell de la app._
 | AUTH-B-11 | ⬜ | enogueir | Hardening **en Nginx**: `limit_req` en `/api/auth/` (comprobar que no afecta a `/socket.io/`) + cabeceras con `add_header ... always`. Cuidado con: la herencia de `add_header` (que salgan en `/`, `/api/` y `/socket.io/`); HSTS sin él o con `max-age` corto; CSP probada vista por vista (debe permitir `wss:`, Pixi con `blob:` y workers, las fuentes y el login de Google). Probar siempre con `make` (en `make dev` no hay Nginx) | INFRA | S | AUTH-B-05 | 429 tras N intentos en `/api/auth/`; cabeceras presentes en todas las rutas y sin errores de CSP en consola |
 | AUTH-B-12 | ✅ | — | Tests unitarios (hash/verify, DTOs) — _recortado: e2e descartado_ | QA | M | AUTH-B-08 | Unit en verde en `make allcheck` |
 | AUTH-B-13 | ❌ | — | Código `SESSION_EXPIRED` — _un 401 que lleva al login limpio es suficiente_ | BE | XS | — | — |
-| AUTH-B-15 | 🟡 | enogueir | Una sesión por navegador: varias pestañas sí, dos navegadores/PCs no (p. ej. id de sesión por login dentro del JWT; chat, lobby y presencia aceptan varios sockets por usuario) — ⏳ **en discusión con Claude** | BE, RT | M | AUTH-B-07, RT-05 | Por definir tras la discusión |
+| AUTH-B-15 | 🟡 | enogueir | Una sesión por navegador: varias pestañas sí, dos navegadores/PCs no (p. ej. id de sesión por login dentro del JWT; chat, lobby y presencia aceptan varios sockets por usuario) — ⏳ **en discusión** | BE, RT | M | AUTH-B-07, RT-05 | Por definir tras la discusión |
 | AUTH-B-17 | ⬜ | enogueir | Alinear la expiración del JWT (`'7d'` en `auth.module.ts:25`) con el `maxAge` de la cookie (1 d) | BE | XS | AUTH-B-06 | JWT y cookie caducan a la vez |
 | AUTH-F-01 | ✅ | ozamora-, brivera | Instalar `zustand`, `react-router-dom`, `socket.io-client` | FE | S | — | Deps instaladas y build en verde |
 | AUTH-F-02 | ✅ | brivera, ozamora- | `apiFetch` con `VITE_API_URL`, `credentials:'include'` y manejo de 401 | FE | S | SHR-05 | Ningún componente hace `fetch` a pelo |
@@ -375,15 +374,15 @@ _Los **5 bonus**, el pulido y el README de evaluación._
 | QA-10 | ⬜ | Los 4 | Checklist final de Definition of Done con evidencia por punto del subject | QA | S | — | Cada punto tiene captura o log |
 | QA-11 | ⬜ | brivera | Demo de spectator: entrar a una partida en curso y ver el tablero completo | QA | M | SPEC-F-01 | El espectador ve la partida sin input y sin desync |
 | QA-12 | ❌ | — | Demo de Practice Mode contra bot — _el bot es un muñeco estático_ | QA | M | — | — |
-| INF-15 | ⬜ | enogueir (guiado por Claude) | `.mailmap` en la raíz del repo para unificar las identidades de git (p. ej. `Dardo95`/`Eduardo Nogueira Santo-Tomas`, `RaulPerezDEV`/`raperez-`/`Raúl José Pérez Medina`, `briveraarg`/`Bren Rivera`, `OliverKingz`/`Oliver Zamora`) | DOC | XS | — | `git shortlog -sn` muestra 4 personas |
-| DOC-03 | ⬜ | Claude + equipo | README: roles del equipo, metodología (incluye las convenciones de `SHR-03`) y herramientas de PM | DOC | S | DOC-02 | Responde a las preguntas de evaluación |
-| DOC-04 | ⬜ | Claude + equipo | README: ERD del esquema y features mapeadas a cada responsable | DOC | M | DB-12 | Diagrama + tabla de features |
-| DOC-05 | ⬜ | Claude + equipo | README: tabla módulo → puntos, justificación técnica y uso de IA. Contar lo que hay de verdad: snapshot completo por sala a 20 Hz (no deltas), chat global solo en tiempo real, bot no reclamado, rate limit y cabeceras en Nginx | DOC | M | — | Las 12 entradas (7 Major + 5 Minor) con su justificación |
-| DOC-06 | ⬜ | Claude + equipo | README: contribuciones individuales y retos superados (un párrafo por persona) | DOC | M | — | Uno por persona, específico |
-| DOC-07 | ⬜ | Claude + equipo | Wiki: `HOME` con el estado real y enlaces — _recortado: ROADMAP y FASE1 ya están en `old/`_ | DOC | S | DOC-02 | La wiki no contradice el código |
+| INF-15 | ⬜ | enogueir | `.mailmap` en la raíz del repo para unificar las identidades de git (p. ej. `Dardo95`/`Eduardo Nogueira Santo-Tomas`, `RaulPerezDEV`/`raperez-`/`Raúl José Pérez Medina`, `briveraarg`/`Bren Rivera`, `OliverKingz`/`Oliver Zamora`) | DOC | XS | — | `git shortlog -sn` muestra 4 personas |
+| DOC-03 | ⬜ | Los 4 | README: roles del equipo, metodología (incluye las convenciones de `SHR-03`) y herramientas de PM | DOC | S | DOC-02 | Responde a las preguntas de evaluación |
+| DOC-04 | ⬜ | Los 4 | README: ERD del esquema y features mapeadas a cada responsable | DOC | M | DB-12 | Diagrama + tabla de features |
+| DOC-05 | ⬜ | Los 4 | README: tabla módulo → puntos, justificación técnica y uso de IA. Contar lo que hay de verdad: snapshot completo por sala a 20 Hz (no deltas), chat global solo en tiempo real, bot no reclamado, rate limit y cabeceras en Nginx | DOC | M | — | Las 12 entradas (7 Major + 5 Minor) con su justificación |
+| DOC-06 | ⬜ | Los 4 | README: contribuciones individuales y retos superados (un párrafo por persona) | DOC | M | — | Uno por persona, específico |
+| DOC-07 | ⬜ | Los 4 | Wiki: `HOME` con el estado real y enlaces — _recortado: ROADMAP y FASE1 ya están en `old/`_ | DOC | S | DOC-02 | La wiki no contradice el código |
 | DOC-08 | ❌ | — | Guía de contribución — _absorbida por `DOC-03`_ | DOC | S | — | — |
 | DOC-09 | ⬜ | Los 4 | Ensayo de defensa: guion de demo de 5–8 min + FAQ (incluye por qué OAuth se enseña en localhost) | DOC | M | QA-05 | Ensayo hecho por el equipo |
-| DOC-10 | ✅ | Claude | Actualizar `SET-UP.md` §2: sale Game stats, entra OAuth, sale Design system como seguro (2026-11-20) | DOC | S | — | SET-UP y TO-DO dicen lo mismo |
+| DOC-10 | ✅ | enogueir | Actualizar `SET-UP.md` §2: sale Game stats, entra OAuth, sale Design system como seguro (2026-11-20) | DOC | S | — | SET-UP y TO-DO dicen lo mismo |
 
 _Al cerrar este bloque: los 7 Major validados en demo, los 5 Minor de bonus funcionando y el README con las 11 secciones del subject._
 
