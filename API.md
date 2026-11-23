@@ -385,3 +385,65 @@ await fetch('/api/users/brivera/stats').then((r) => r.json());
 // Your match history, page 1, 10 per page
 await fetch('/api/users/me/matches?page=1&limit=10').then((r) => r.json());
 ```
+
+### Absolute URLs (`make dev` vs. `make`)
+
+The examples above use relative `/api/...` paths, which is the recommended form: the browser resolves them against the page you are on, so the same block works under both stacks. A script or a console on another page needs the full address:
+
+| Stack | Command | API base URL |
+|---|---|---|
+| Development | `make dev` | `http://localhost:5173/api` (Vite proxies `/api` to the backend) |
+| Production-like | `make` | `https://localhost:8443/api` (Nginx → backend) |
+
+Add `credentials: 'include'` so the `access_token` cookie is sent and stored; it is required when the page and the API are not the same origin and harmless otherwise. Run the calls **in order**: the cookie set by register/login is what makes `/users/me` and logout work — before logging in, `/users/me` answers **401**.
+
+```js
+const base = 'https://localhost:8443/api'; // `make`
+// const base = 'http://localhost:5173/api'; // `make dev`
+
+// 1. Register (also logs you in)
+await fetch(`${base}/auth/register`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  credentials: 'include',
+  body: JSON.stringify({ email: 'test@example.com', username: 'tester', password: 'a-long-password' }),
+})
+  .then((res) => res.json())
+  .then((data) => console.log('Register:', data))
+  .catch((err) => console.error('Register error:', err));
+
+// 2. Log in
+await fetch(`${base}/auth/login`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  credentials: 'include',
+  body: JSON.stringify({ email: 'test@example.com', password: 'a-long-password' }),
+})
+  .then((res) => res.json())
+  .then((data) => console.log('Login:', data))
+  .catch((err) => console.error('Login error:', err));
+
+// 3. Who am I? (needs the cookie set by 1 or 2)
+await fetch(`${base}/users/me`, {
+  method: 'GET',
+  headers: { 'Content-Type': 'application/json' },
+  credentials: 'include',
+})
+  .then((res) => res.json())
+  .then((data) => console.log('Authenticated user:', data))
+  .catch((err) => console.error('Users me error:', err));
+
+// 4. Log out
+await fetch(`${base}/auth/logout`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  credentials: 'include',
+})
+  .then((res) => res.json())
+  .then((data) => console.log('Logout:', data))
+  .catch((err) => console.error('Logout error:', err));
+```
+
+- Under `make`, open `https://localhost:8443` first and accept the self-signed certificate, or `fetch` fails before reaching the API.
+- CORS is not enabled on the backend: these absolute URLs only work from a page served by the same stack (5173 for dev, 8443 for `make`).
+- The demo account is created by the Prisma seed (`backend/prisma/seed.mjs`); use its credentials there instead of copying them into this page.

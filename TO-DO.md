@@ -55,10 +55,8 @@ _Acordadas por el equipo. Las tareas afectadas ya están reescritas en sus bloqu
 | Tema                      | Decisión                                                                                                                                                  | Tareas afectadas                                   |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | Chat                      | Un único chat **global**, **no se guarda en BD**, visible **solo en la sala** (no en la partida). El bloqueo **no** filtra el chat global: es público       | CHAT-B-01, CHAT-B-02, CHAT-F-04, LOBBY-F-02        |
-| Fin de partida por tiempo | Al acabarse el tiempo empieza la **muerte súbita**: los muros se cierran hacia el centro, anillo a anillo, uno cada 3–4 s. Si mueren todos a la vez → **empate** | GAME-B-09, GAME-F-07, GAME-F-08, GAME-F-15         |
 | Movimiento                | **Sin diagonales**: con varias teclas pulsadas gana la **última** (hecho en #107)                                                                         | GAME-B-05, GAME-F-06                               |
 | Sesión                    | ⏳ **En discusión** (enogueir): varias pestañas del mismo navegador sí, pero no dos navegadores/PCs a la vez. Hoy una pestaña nueva expulsa a la anterior | AUTH-B-15, RT-05                                   |
-| 2FA                       | **Descartado**. Se borra el código comentado, las traducciones y las columnas                                                                             | DB-13, CLEAN-01                                    |
 | Hardening                 | Rate limit y cabeceras de seguridad en **Nginx**, no en Nest (sin helmet)                                                                                 | AUTH-B-11, QA-07                                   |
 | Errores de login/registro | Se mantiene lo implementado: duplicado → **409**, credenciales malas → **401** genérico                                                                   | AUTH-B-04, AUTH-B-05                               |
 | Formato de errores        | Un **formato único** para HTTP y sockets (`AUTH-B-14`), a partir de los hallazgos de la issue #106                                                        | AUTH-B-14, CHAT-B-06                               |
@@ -71,6 +69,10 @@ _Acordadas por el equipo. Las tareas afectadas ya están reescritas en sus bloqu
 | Logros                    | Se eliminan del schema y del seed                                                                                                                         | DB-13                                              |
 | Contraseña                | Regla común en back y front: 8–128 caracteres, al menos una letra y un número                                                                             | AUTH-B-02, FE-12                                   |
 | README y SET-UP           | Se redactan **entre los 4**, cuando el juego esté completo                                                                         | DOC-02..07, DOC-10                                 |
+| Fin de partida por tiempo | **Muerte súbita:** al llegar a 0 los muros se cierran en espiral horaria hacia el centro, **casilla a casilla cada 250 ms** (tras 1 s de aviso). Si mueren todos a la vez, empate. | `GAME-B-09`, `GAME-F-15`, `GAME-F-07` |
+| 2FA | **Descartado de la UI y del scope evaluable**, pero se conserva el código comentado en `PrivateProfileView.tsx`, las claves `twoFactor*` en `locales/` y `twoFaEnabled` en `shared`/`user.mapper.ts` por si se retoma en el futuro. | `AUTH-B-15`, `AUTH-F-09`, `CLEAN-01`, `DB-13` |
+| Reglas de username | Centralizadas en `@transcendence/shared` (`shared/src/username.ts`: 3–20 caracteres sin espacios) como fuente única de verdad para frontend y backend. **Hecho (#114).** | `FE-12`, `USER-B-14` |
+| Barra de XP | Se muestra únicamente en las vistas de perfil (`LevelProgress`), sin indicador compacto en el `Header`/navbar. | `STAT-F-05` |
 
 ## Reparto de lo pendiente
 
