@@ -15,9 +15,10 @@ REST endpoints are in [[API]]. How Socket.IO is wired in this project is explain
   - `user:<userId>`: personal room on `/chat` (invitations, friend notifications).
   - `lobby:<lobbyId>`: members of a lobby on `/chat`.
   - `match:<gameId>`: players and spectators of a match on `/game`.
-- **Errors:**
-  - `/chat`: lobby and chat errors arrive as `lobby:error` `{ message }`.
-  - `/game`: errors are thrown as `WsException` and arrive as the Nest default event `exception` `{ status: 'error', message }`. Rejected game input arrives as `game:inputRejected` instead.
+- **Errors** (one format, `AUTH-B-14`, PR #144): any handler error on `/chat` or `/game` arrives as `exception` `{ status: 'error', event, message }`, where `event` is the message that failed (e.g. `chat:send`). Unexpected errors are logged and sent as `Internal server error`.
+  - Lobby actions still answer `lobby:error` `{ event, message }`, which the lobby UI shows.
+  - Rejected game input arrives as `game:inputRejected` instead (see Input).
+  - ⚠️ The client does not listen to `exception` on `/chat` yet, so chat errors are silent (`CHAT-F-07`).
 - Payloads from the client are plain objects. Wrong shapes are rejected, never crash the gateway.
 
 ---
@@ -32,10 +33,8 @@ REST endpoints are in [[API]]. How Socket.IO is wired in this project is explain
 | `friend:status` | each accepted friend (`user:<friendId>`) and yourself | `{ userId, isOnline }` | You connect, disconnect, rename, or a match you play starts or ends |
 | `session:replaced` | the old socket | `{ reason: 'another-window' }` | The same user opened a new connection; the old socket is disconnected right after |
 | `lobby:updated` | your old lobby (`lobby:<id>`) | `LobbySnapshot` | You disconnect while in a lobby with others |
-| `user:left_lobby` | your old lobby | `{ username }` | Same as above |
 
 - The lobby is left only after a short **grace period** (`PRESENCE_DISCONNECT_GRACE_MS`): a quick reload (F5) keeps you in your group.
-- ⚠️ The client listens to `lobby:left`, which the server never emits, and nobody listens to `user:left_lobby`. Planned fix (`LOBBY-B-11`): the server sends `lobby:left` only to the user who leaves, before `lobby:state`, and drops `user:left_lobby` (`lobby:updated` already tells the others).
 
 - On connect the server sets `User.isOnline = true` and joins you to `user:<id>`. On disconnect it sets `isOnline = false` and you leave your lobby.
 - `friend:status` is a "something changed" signal: the client reloads `GET /api/users/me/friends` to get the real `online` / `offline` / `in_game` status.
@@ -76,24 +75,25 @@ Invitations expire after 5 minutes.
 | `lobby:invite` | `{ username }` | `lobby:invitationSent` `{ lobbyId, username }` | invitee: `lobby:invitation` `LobbyInvitationView` | username required · user not found · not an accepted friend · only the host can invite · cannot invite yourself · invitee already in a group · lobby full · invitation already exists |
 | `lobby:accept` | `{ invitationId }` | `lobby:joined` `LobbySnapshot` | new lobby: `lobby:updated` | invitation id required · invitation not found · lobby no longer exists · lobby full |
 | `lobby:reject` | `{ invitationId }` | `lobby:invitationRejected` `{ invitationId }` | — | invitation id required · invitation not found |
-| `lobby:leave` | — | `lobby:state` with your new solo lobby | old lobby: `user:left_lobby` `{ username }` + `lobby:updated` | — |
+| `lobby:leave` | — | `lobby:left` `{ lobbyId }`, then `lobby:state` with your new solo lobby | old lobby: `lobby:updated` | — |
 
 - `lobby:sync` is what the lobby page sends on load. `lobby:create` returns the same lobby if you already have one.
-- `lobby:invite` matches the username exactly (case-sensitive) — tracked as `LOBBY-B-09`.
-- Any member can launch a `PRIVATE` match today; only the host should (`LOBBY-B-10`).
+- `lobby:invite` matches the username without case (`Raul` finds `raul`, PR #131).
+- Only the host can launch a `PRIVATE` match (PR #131).
+- `lobby:left` goes only to the user who leaves (PR #131); the others get `lobby:updated`.
 - When the host leaves, another member becomes host (`lobby:updated` shows the new `hostUserId`).
 - Any change in the members of a lobby that is searching a public match cancels that search (see `game:matchmakingStatus` `CANCELLED`).
 
 ### Global chat
 
-| Client emits | Payload | Server answers | Errors (`lobby:error`) |
+| Client emits | Payload | Server answers | Errors |
 |---|---|---|---|
-| `chat:send` | `{ text }` | `chat:message` to **everyone** on `/chat`: `{ id, senderId, sender, avatarUrl, text, timestamp }` | text empty or longer than 500 chars |
+| `chat:send` | `{ text }` | `chat:message` to **everyone** on `/chat`: `{ id, senderId, sender, avatarUrl, text, timestamp }` | sent as `exception` (event `chat:send`): text empty or longer than 500 chars · more than one message every 500 ms |
 
 - Messages are **not stored**: a client only sees messages sent while it is connected.
 - `sender` and `senderId` come from the verified socket identity, never from the payload. `avatarUrl` is read from the database (or `null`).
 - The global chat is shown in the lobby only, not during a match. Blocking a user does not hide their messages: the global chat is public.
-- There is no rate limit yet (`CHAT-B-06`, planned after the unified error format `AUTH-B-14`).
+- Rate limit (`CHAT-B-06`, PR #144): one message every 500 ms per user. The limiter forgets the user when they go offline.
 
 ---
 
@@ -129,9 +129,22 @@ Invitations expire after 5 minutes.
 | `game:join` | client → server | `{ gameId, spectator?: boolean }` | Join (or re-join after a reload) a match. Players must be participants; anyone authenticated can join with `spectator: true` |
 | `game:joined` | server → you | `{ gameId, spectator, snapshot: GameSnapshot }` | Full state, so a late spectator or a reconnected player sees the whole board at once |
 | `game:playerJoined` | server → `match:<gameId>` | `{ gameId, userId, username }` | A player (not a spectator) joined |
-| `game:playerLeft` | server → `match:<gameId>` | `{ gameId, userId }` | A player's last socket in that match disconnected. Their movement is stopped |
+| `game:playerReconnected` | server → `match:<gameId>` | `{ gameId, userId, username }` | A disconnected player joined again within the grace period |
 
-`game:join` errors (`exception`): no game id · game not found or already finished · you are not a participant (without `spectator`).
+`game:join` errors (`exception`): no game id · game not found or already finished · you are not an active participant (not in the match, or already eliminated) without `spectator`.
+
+### Leaving, disconnecting and reconnecting (PR #116)
+
+| Event | Direction | Payload | When |
+|---|---|---|---|
+| `game:abandon` | client → server | — | The player presses Leave. They are **eliminated at once**. Their other tabs in that match become spectators. A spectator only leaves their own view |
+| `game:playerAbandoned` | server → `match:<gameId>` | `{ gameId, userId }` | Right after a `game:abandon` |
+| `game:playerDisconnected` | server → `match:<gameId>` | `{ gameId, userId, graceMs }` | The player's **last** player socket in that match disconnected (or joined another match). Their movement is stopped and a grace period starts (`GAME_DISCONNECT_GRACE_MS`, default 30 s) |
+| `game:playerLeft` | server → `match:<gameId>` | `{ gameId, userId }` | The player is out: after `game:abandon`, or when the grace period ends without a rejoin |
+
+- Closing one tab while another tab of the same user still plays does not start the grace period.
+- An eliminated player is free to start or join another match.
+- "My active game" is REST: `GET /api/users/me/active-game` (see [[API]]).
 
 ### Input
 
@@ -146,7 +159,6 @@ Invitations expire after 5 minutes.
 - A refused input answers `game:inputRejected` `{ action: 'movement' | 'place-bomb', reason }`. `reason` is one of `PLAYER_NOT_FOUND`, `PLAYER_DEAD`, `GAME_NOT_RUNNING`, `BOT_CONTROLLED`, `INVALID_MOVEMENT` (more than one direction at once), `BLOCKED_TERRAIN`, `BOMB_ALREADY_PRESENT`, `BOMB_CAPACITY_REACHED`, `INVALID_BOMB_ID`, `INVALID_TIME`.
 - Errors (`exception`): not joined to a game · game not active · not a participant (spectators cannot send input) · invalid input shape.
 - **No diagonals** (PR #107): the client keeps only the **last key pressed** (`keyboard.ts`), and the server rejects any input with more than one direction (`INVALID_MOVEMENT`) and never moves diagonally.
-- Leaving a match is not handled yet: a player who leaves stays alive and still, and cannot start another match until this one ends. Planned: an explicit "abandon" (instant elimination) and a grace period on disconnect (`GAME-B-18`).
 
 ### Match state (server → `match:<gameId>`)
 
@@ -172,12 +184,14 @@ Invitations expire after 5 minutes.
 - `status`: `COUNTDOWN` · `RUNNING` · `OVERTIME` · `FINISHED`. `powerUps[].type`: `EXTRA_BOMB` · `BLAST_RADIUS` · `SPEED`.
 - Player `id` is the user id as a string (bots have their own id). Positions are in tiles; players move continuously, bombs sit on whole tiles.
 - `detonateAt` / `expiresAt` are server clock values (milliseconds), only meaningful compared with each other.
-- `OVERTIME` exists in the type but is not used yet. ⚠️ The match does not end by time yet: `matchDurationMs` (180 s) is only read by the HUD. Team decision: when the time runs out the match goes into **sudden death** (`OVERTIME`) and the walls close in toward the centre; if everyone dies at once it is a draw (`GAME-B-09`). Results are not saved to the database (`GAME-B-13`, extra).
+- **Sudden death** (`GAME-B-09`, PR #109): when `matchDurationMs` (90 s, `shared/src/defaults.ts`) runs out the status goes to `OVERTIME`. After 1 s, the board closes one tile every 250 ms in a clockwise spiral toward the centre (`INDESTRUCTIBLE` tiles in `board`). A closing tile kills the player on it and removes bombs, power-ups and flames there. If everyone dies at once it is a draw.
+- Results are not saved to the database (`GAME-B-13`, extra).
+- Planned (`GAME-B-21`): send speed, bombs and blast radius as integer levels (1, 2, 3…).
 
 ---
 
 ## Not implemented yet
 
-Still planned in the [[TO-DO]]: chat rate limit (`CHAT-B-06`), abandon / disconnect grace in a match (`GAME-B-18`), "my active game" (`GAME-B-19`) and sudden death (`GAME-B-09`).
+Still planned in the [[TO-DO]]: one session per browser, several tabs allowed (`AUTH-B-15` / `RT-05`, under discussion), stats as levels in the snapshot (`GAME-B-21`) and an input sequence number for client-side movement correction (`GAME-F-27`, on hold).
 
 Discarded by the team (no event will exist): private messages (`CHAT-B-03`), typing indicator (`CHAT-B-05`), `ping` / `pong` latency (`RT-04`), ready / unready in the lobby.

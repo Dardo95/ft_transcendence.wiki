@@ -72,9 +72,9 @@ Aparece en todas las páginas como Home, Reglas, etc.
     - Olla a presión (ollas disponibles para soltar).
     - Fuego (rango de vapor en casillas/tiles).
     - Café espresso (nivel de velocidad).
-  - **Reloj central:** Cuenta atrás del servicio (ej. 02:45). Al llegar a 0 empieza la **muerte súbita**: aviso en el HUD y muros que se cierran hacia el centro (`GAME-B-09`, `GAME-F-07`, `GAME-F-15`).
+  - **Reloj central:** Cuenta atrás de la partida (90 s, ej. 01:15). Al llegar a 0 empieza la **muerte súbita**: aviso en el HUD, reloj `+MM:SS` y muros que se cierran en espiral hacia el centro (`GAME-B-09`, `GAME-F-07`, `GAME-F-15`, hechos). Al empezar, animación 3, 2, 1 (`GAME-F-23`, pendiente).
   - **Tarjetas de rivales:** Indicadores reducidos de hasta 3 contrincantes (vivo / eliminado).
-- **Botón "Abandonar Servicio":** Arriba a la derecha con modal de confirmación: "abandonar" (derrota) o "dejarla en segundo plano" (`GAME-F-17` + `GAME-B-18`, pendiente). El mismo modal sale al cerrar sesión en mitad de una partida.
+- **Botón "Abandonar Servicio":** Arriba a la derecha. El backend ya lo trata como derrota (`GAME-B-18`, hecho). Falta la confirmación "¿Abandonar partida? Sí / No", que sale también al cerrar sesión en mitad de una partida (`GAME-F-17`, pendiente).
 - **Fin de partida (Ticket de comanda):**
   - Ventana con diseño de comanda de restaurante larga y desgarrada.
   - Resultado: **Victoria / Derrota / Empate** (hecho, `endScreen.ts`). _El desglose de bloques rotos, rivales eliminados y ollas detonadas no se hace: el motor no lleva esas cuentas._

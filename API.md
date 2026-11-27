@@ -9,10 +9,11 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 - **Authentication:** an `access_token` cookie (`HttpOnly`, `SameSite=Lax`, `Secure` in production) set by register/login/Google. The browser sends it automatically on same-origin requests.
 - 🔒 = requires the cookie. Without it the endpoint answers **401**.
 - **Validation:** a global `ValidationPipe` (`whitelist` + `forbidNonWhitelisted`): unknown fields or invalid values answer **400**.
-- **Error shape** (NestJS default):
+- **Error shape** (one format for every endpoint, global `HttpExceptionFilter`, `AUTH-B-14`, PR #144):
   ```json
-  { "statusCode": 404, "message": "User not found", "error": "Not Found" }
+  { "statusCode": 404, "error": "Not Found", "message": "User not found" }
   ```
+  `message` is always a string: validation errors are joined with `; `. Unexpected errors are logged and answered as a generic **500** `Internal server error`. Socket errors use their own shape, see [[SOCKET_EVENTS]].
 
 ### Shared objects
 
@@ -24,7 +25,7 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 ```json
 { "...UserPublic": "...", "email": "brivera@example.com", "twoFaEnabled": false, "oauthProvider": null, "hasPassword": true }
 ```
-`hasPassword` is `false` for Google-only accounts. `oauthProvider` is `"google"` or `null`. `twoFaEnabled` is always `false`: 2FA is discarded and the field will be removed (`CLEAN-01`, `DB-13`).
+`hasPassword` is `false` for Google-only accounts. `oauthProvider` is `"google"` or `null`. `twoFaEnabled` is always `false`: 2FA is discarded and the field will be removed (`CLEAN-01`, the 2FA part of `DB-13`).
 
 **`Friendship`** (raw row)
 ```json
@@ -53,7 +54,9 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 | GET | `/api/auth/google` | — | — | **302** redirect to Google |
 | GET | `/api/auth/google/callback` | — | query `code` (set by Google) | Sets the cookie and **302** to `/lobby` |
 
-- `username`: 3–20 chars. `password`: 8–128 chars. Emails are stored in lowercase.
+- `username`: 3–20 chars (`shared/src/username.ts`). `password`: 8–128 chars with at least one letter and one digit (`shared/src/password.ts`, PR #138). Emails are stored in lowercase.
+- The JWT and the cookie last **24 h** by default (`JWT_EXPIRES_IN`). ⚠️ The cookie `maxAge` is fixed at 24 h, so changing `JWT_EXPIRES_IN` does not change it (`AUTH-B-18`).
+- Planned (PR #146, `AUTH-B-11`): Nginx limits `POST /api/auth/login` and `/register` to 10 per minute per IP and answers **429** in the same error shape.
 - Google login only works on the machine running the project (Google only accepts `localhost` redirects). After PR #85: a `state` check is added, errors redirect to `/login?error=oauth`, and visitors coming through the host IP are moved to `localhost` first.
 
 ---
@@ -67,13 +70,14 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 | PATCH | `/api/users/me/password` | `{ currentPassword, newPassword }` | **200** `{ "message": "Password updated" }` · **400** wrong current password, or new = current · **403** Google-only account (no password) |
 | POST | `/api/users/me/avatar` | `multipart/form-data`, field `avatar` (PNG, JPEG or WebP, max 2 MB) | **200** `UserPrivate` with the new `avatarUrl` · **400** missing file or wrong type · **413** too large |
 | GET | `/api/users` | `?q=` (max 20, case-insensitive) `&page=` (default 1) `&limit=` (default 20, max 50) | **200** `{ "data": UserPublic[], "total": 42, "page": 1, "limit": 20 }` |
+| GET | `/api/users/me/active-game` | — | **200** `{ "gameId": "uuid" }` or `{ "gameId": null }`. Any mode, `PRACTICE` included (`GAME-B-19`, PR #124) |
 | GET | `/api/users/:username` | — | **200** `UserPublic` · **404** |
 
 - Avatars are served at `/api/uploads/avatars/<file>` (that is the value of `avatarUrl`).
 - `PATCH /api/users/me` `outcome` values: `updated` (comes with `user`), `username_taken`, `email_taken`, `invalid_username`, `invalid_email`. Only the fields you send are changed.
 - Changing the **email** requires `currentPassword`. Sending the same email as now needs no password.
 - Changing the **username** re-issues the `access_token` cookie and updates the name on your live sockets, so chat, lobby and friends see the new name without logging in again.
-- `newPassword` follows the register rule: 8–128 chars.
+- `newPassword` follows the register rule: 8–128 chars, at least one letter and one digit.
 
 ---
 
@@ -81,7 +85,7 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 
 | Method | Route | Body / Query | Response | Socket event (`/chat`) |
 |---|---|---|---|---|
-| POST | `/api/users/me/friend-requests` | `{ username }` | **200** always, with an `outcome` (see below) | `friend:incoming_request` → addressee (only on `created`) |
+| POST | `/api/users/me/friend-requests` | `{ username }` | **200** always, with an `outcome` (see below) | `friend:incoming_request` → addressee (on `created`) · `friend:accepted` → the other user (on `accepted`) |
 | GET | `/api/users/me/friend-requests` | `?type=incoming` (default) or `outgoing` | **200** `[{ id, createdAt, from: UserPublic }]` (incoming) or `[{ id, createdAt, to: UserPublic }]` (outgoing) · **400** other `type` | — |
 | POST | `/api/users/me/friend-requests/:id/accept` | — | **201** `Friendship` (`ACCEPTED`) · **404** | `friend:accepted` → requester, `friend:updated` → you |
 | POST | `/api/users/me/friend-requests/:id/reject` | — | **201** `{ message, requesterId, addresseeId }` · **404** | `friend:rejected` → requester |
@@ -90,6 +94,7 @@ Real-time events (chat, lobby, game) go through Socket.IO and are documented in 
 
 - Sending a request never fails with an error code. The `outcome` tells what happened:
   - `created`: the request was made; the body also has the `Friendship` fields (`PENDING`).
+  - `accepted`: the other user had already sent you a request, so it is accepted instead of creating a second row; the body has the `Friendship` fields (`ACCEPTED`) (`USER-B-17`, PR #135).
   - `not_found`: no user with that username.
   - `self`: you tried to add yourself.
   - `already_exists`: there is already a request or friendship; it comes with its `status`.

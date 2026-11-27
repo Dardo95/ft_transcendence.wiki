@@ -43,9 +43,11 @@ Main pages
 - [[EVAL]] - Evaluation criteria and scoring for the project.
 - [[FRONTEND_STYLE]] - Styling plan, structure of pages, colors, etc.
 - [[MAIN_PLAN]] - Original high-level roadmap. Superseded by [[TO-DO]]; kept for reference.
+- [[PENDING]] - Short guide to what is left, by area, with the team decisions and the status of each claimed module.
 - [[SET-UP]] - Initial setup instructions and environment configuration.
 - [[SOCKET_EVENTS]] - Every Socket.IO event (chat, lobby, game) with its payload.
 - [[SUBJECT]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
+- [[TASKS]] - Notes from the game review of 2026-11-27 (Spanish). Already moved into Block 6 of the [[TO-DO]].
 - [[TO-DO]] - ✨ Task list, team decisions and who does what. Source of truth for the project status ✨
 
 Theory

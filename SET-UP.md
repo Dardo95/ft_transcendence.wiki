@@ -140,14 +140,14 @@ EVAL.md scores around 30 separate checklist items worth 1 point each, and most o
   - The game must have clear rules and win/loss conditions.
   - The game can be 2D or 3D.
     - **Subject and Evaluation requirements:** real-time multiplayer with clear rules and clear win/loss conditions, in 2D or 3D. This game is the prerequisite for every other gaming module, and the evaluation expects no critical bugs or crashes during the demonstration.
-    - **Implementation:** Bomberman on an HTML5 canvas with Pixi.js, driven by a server-authoritative loop that owns collisions, bomb blasts and ticks. 2D is enough; the 3D Major is not claimed. Clear rules means the UI has to surface them (HUD, round timer, winner), not just have the server enforce them. Movement is cardinal only (last key pressed wins). When the 180 s timer runs out the match goes into **sudden death**: the walls close in toward the centre until one player is left, or it is a draw if the last ones die together (`GAME-B-09`, in progress). The Rules page embeds a playable offline demo.
+    - **Implementation:** Bomberman on an HTML5 canvas with Pixi.js, driven by a server-authoritative loop that owns collisions, bomb blasts and ticks. 2D is enough; the 3D Major is not claimed. Clear rules means the UI has to surface them (HUD, round timer, winner), not just have the server enforce them. Movement is cardinal only (last key pressed wins). When the 90 s timer runs out the match goes into **sudden death**: the walls close in a spiral toward the centre until one player is left, or it is a draw if the last ones die together (`GAME-B-09`, done in PR #109). The Rules page embeds a playable offline demo.
 
 - **Major (2 pts): Remote players — Enable two players on separate computers to play the same game in real-time.**
   - Handle network latency and disconnections gracefully.
   - Provide a smooth user experience for remote gameplay.
   - Implement reconnection logic.
     - **Subject and Evaluation requirements:** The evaluation's multi-user support item is a separate point and does not replace this module.
-    - **Implementation:** the same tick loop plus client-side interpolation to hide latency, and a full state resync when a player returns (`game:join` sends the whole snapshot). Still to do: a grace period on disconnect and an explicit "abandon" (`GAME-B-14`, `GAME-B-18`). Three tabs on one laptop prove concurrency but not remote play, so the demo has to run from at least two real machines on the same network.
+    - **Implementation:** the same tick loop plus client-side interpolation to hide latency, and a full state resync when a player returns (`game:join` sends the whole snapshot). A disconnected player gets a 30 s grace period to come back, and "Leave" eliminates them at once (`GAME-B-14`, `GAME-B-18`, PR #116). Three tabs on one laptop prove concurrency but not remote play, so the demo has to run from at least two real machines on the same network.
 
 - **Major (2 pts): Multiplayer game (more than two players).**
   - Support for three or more players simultaneously.
