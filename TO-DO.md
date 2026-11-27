@@ -90,14 +90,14 @@ Orden dentro de cada persona: de arriba (más urgente) a abajo.
 
 | Persona      | Tareas |
 | ------------ | ------ |
-| **brivera**  | GAME-F-17 + GAME-F-18 (issue #133) · AI-09 · FE-04 · AUTH-F-06 · AUTH-F-07 · FE-13 · FE-05 · FE-08 · cerrar con QA-05 los 🔍 de GAME-F-01..05/07/09 |
+| **brivera**  | GAME-F-17 + GAME-F-18 (issue #133) · AI-09 · FE-04 · AUTH-F-06 · AUTH-F-07 · FE-13 · FE-05 · FE-08 · GAME-F-09 (medir FPS) |
 | **ozamora-** | FE-12 (regla de contraseña) · CHAT-F-07 · CLEAN-01 (2FA y `createLobby`) · FE-06 🔍 · FE-07 (issue #120) · AUTH-F-08 |
 
 ### Backend
 
 | Persona      | Tareas |
 | ------------ | ------ |
-| **raperez-** | GAME-B-08 · GAME-F-11 · SPEC-B-04 🔍 · LOBBY-B-04/05/07 🔍 · RT-06/07/08 + RT-F-02 🔍 |
+| **raperez-** | GAME-B-08 · GAME-F-11 · LOBBY-B-05/07 🔍 · RT-08 + RT-F-02 🔍 |
 | **enogueir** | AUTH-B-11 (PR #146 en revisión) · DB-13 (columnas 2FA, con CLEAN-01) · AUTH-B-18 · USER-B-18 · INF-01/05/06/08/09/12 · DB-12 · AUTH-B-15 + RT-05 (en discusión) |
 
 ### Bloque 6 — revisión del juego (27/11)
@@ -220,8 +220,8 @@ _Auth end-to-end + shell de la app._
 | RT-03 | ✅ | raperez- | Handshake autenticado con la cookie (`WsJwtAuthService`) | RT | M | AUTH-B-07 | Socket sin cookie válida no entra |
 | RT-04 | ❌ | — | `ping`/`pong` y `server_time` — _la interpolación cubre la latencia para Remote players_ | RT | S | — | — |
 | RT-05 | 🟡 | enogueir | Registro de sockets por usuario y presencia — hoy **un socket `/chat` por usuario** (`session:replaced`) — ⏳ ligado a `AUTH-B-15` | RT | M | RT-02 | Por definir tras la discusión |
-| RT-06 | 🟡 | raperez- | Validación de payloads WS 🔍 _sin revisar_ | RT | S | AUTH-B-03 | Payload inválido → error, no excepción |
-| RT-07 | 🟡 | raperez- | Errores de WS sin tumbar el gateway 🔍 _sin revisar_ — el formato lo unifica `AUTH-B-14`; el rate limit del chat es `CHAT-B-06` | RT | S | RT-02 | Errores visibles en log, sin tumbar el gateway |
+| RT-06 | ✅ | raperez- | Validación de payloads WS: el gateway de `/game` rechaza lo que no es un objeto (`game.gateway.ts:742`) y valida la forma con `parseInput`, `readString` y `readBoolean`; `/chat` valida `chat:send` y las acciones del lobby. Un payload inválido acaba en `exception` (`AUTH-B-14`) | RT | S | AUTH-B-03 | Payload inválido → error, no excepción |
+| RT-07 | ✅ | raperez- | Errores de WS sin tumbar el gateway: `WsExceptionsFilter` en `/chat` y `/game` (PR #144); un error inesperado se registra en el log y llega como `Internal server error`. El rate limit del chat es `CHAT-B-06` | RT | S | RT-02 | Errores visibles en log, sin tumbar el gateway |
 | RT-08 | 🟡 | raperez- | Reconexión y resync 🔍 _probar desconexión y vuelta con el cliente_. El F5 en el lobby ya tiene un tiempo de gracia en `/chat` (#104): comprobar que no te saca del grupo ni cancela el matchmaking | RT | M | RT-05 | Cliente reconectado ve el estado correcto |
 | RT-09 | ❌ | — | Tests e2e de gateway — _se cubre con pruebas manuales (QA-05, QA-06)_ | QA | M | — | — |
 | RT-10 | ❌ | — | Instrumentación y métricas | RT | S | — | — |
@@ -259,11 +259,11 @@ _Vertical jugable mínima._
 | GAME-B-12 | ✅ | raperez- | Specs por sistema con reloj inyectado | QA | L | — | Casos cubiertos sin esperas reales |
 | GAME-B-18 | ✅ | raperez- | Abandono y desconexión (issue #110, PR #116): `game:abandon` elimina al instante (las otras pestañas pasan a espectador); al desconectar, gracia de 30 s (`GAME_DISCONNECT_GRACE_MS`) con `game:playerDisconnected` / `game:playerReconnected`; si no vuelve, eliminado. El eliminado queda libre para otra partida | BE, RT | M | GAME-B-09 | Abandonar o no volver libera al jugador para otra partida; cerrar una pestaña no mata la partida si otra sigue jugando |
 | GAME-B-19 | ✅ | raperez- | "Mi partida activa": `GET /api/users/me/active-game` → `{ gameId \| null }`, incluida Práctica (issue #123, PR #124) | BE | XS | — | El front puede saber si tengo una partida en curso y su `gameId` |
-| GAME-F-01 | 🟡 | brivera | `GameViewport` con Pixi (PR #84, refactor #105) 🔍 _se cierra con QA-05_ | FE | M | RT-F-01 | Canvas único, se destruye al salir |
-| GAME-F-02 | 🟡 | brivera | Escena del mapa 🔍 _se cierra con QA-05_ | FE | M | GAME-F-01 | Mapa visible y escalable |
-| GAME-F-03 | 🟡 | brivera | Render de jugadores interpolado 🔍 _se cierra con QA-05_ | FE | M | GAME-F-01 | Los 4 jugadores se distinguen |
-| GAME-F-04 | 🟡 | brivera | Bombas y explosiones 🔍 _se cierra con QA-05_ | FE | M | GAME-F-03 | Animaciones sincronizadas con el server |
-| GAME-F-05 | 🟡 | brivera | Interpolación entre estados 🔍 _se cierra con QA-05_ | FE | M | GAME-F-03 | Movimiento fluido con latencia |
+| GAME-F-01 | ✅ | brivera | `GameViewport` con Pixi (PR #84, refactor #105) — _la prueba final con 4 jugadores es `QA-05`_ | FE | M | RT-F-01 | Canvas único, se destruye al salir |
+| GAME-F-02 | ✅ | brivera | Escena del mapa (PRs #84, #105 y #109) — _la prueba final es `QA-05`_ | FE | M | GAME-F-01 | Mapa visible y escalable |
+| GAME-F-03 | ✅ | brivera | Render de jugadores interpolado (PR #84) — _la prueba final es `QA-05`_ | FE | M | GAME-F-01 | Los 4 jugadores se distinguen |
+| GAME-F-04 | ✅ | brivera | Bombas y explosiones (PR #84) — _la prueba final es `QA-05`_ | FE | M | GAME-F-03 | Animaciones sincronizadas con el server |
+| GAME-F-05 | ✅ | brivera | Interpolación entre estados (`players/interpolation.ts`) — _la prueba final es `QA-05`_ | FE | M | GAME-F-03 | Movimiento fluido con latencia |
 | GAME-F-06 | ✅ | raperez- | Input de teclado, **gana la última tecla** (PR #107, `keyboard.ts`) | FE | M | GAME-F-01 | Dos flechas a la vez mueven solo en la última pulsada |
 | GAME-F-07 | ✅ | brivera | HUD: bombas, alcance, velocidad, tiempo, jugadores y aviso de **muerte súbita** con reloj `+MM:SS` en ventana y fullscreen (#109, #132) 🔍 _se confirma en QA-05_ | FE | M | GAME-F-03 | HUD refleja el estado real |
 | GAME-F-08 | ✅ | raperez-, brivera | Pantallas de muerte, victoria, derrota y **empate** (PR #84 y #107) | FE | S | GAME-F-07 | Flujo de fin de partida completo |
@@ -323,7 +323,7 @@ _Chat básico, amigos, perfiles. Las estadísticas ya no puntúan: están en Ext
 | USER-F-06 | ✅ | ozamora- | Fallback de avatar con estilos unificados en `layoutStyles` (PR #104) — _recortado: sin componente `Avatar` dedicado_ 🔍 _comprobar en QA-04 que nunca se ve un icono roto_ | FE | S | USER-B-08 | Nunca se ve un icono roto |
 | USER-F-07 | ✅ | ozamora- | Estados de carga, vacío y error en perfil, amigos, solicitudes y bloqueados, con Reintentar (issue #119, PR #141) | FE | S | USER-F-01 | Ninguna vista queda en blanco |
 | USER-F-09 | ✅ | ozamora- | UI de bloqueo/desbloqueo y lista de bloqueados (issue #103, PR #104) | FE | M | USER-B-12 | Bloquear y desbloquear desde perfil y amigos |
-| LOBBY-B-04 | 🟡 | raperez- | Kick, transferencia de host y reasignación de slots 🔍 _probar con dos cuentas_ | RT | S | LOBBY-B-02 | El host puede salir sin bloquear la sala |
+| LOBBY-B-04 | ✅ | raperez- | Transferencia de host al salir: el siguiente miembro pasa a ser host (`lobby.service.ts:187-191`) y los demás reciben `lobby:updated` — _recortado: sin kick_ | RT | S | LOBBY-B-02 | El host puede salir sin bloquear la sala |
 | LOBBY-B-05 | 🟡 | raperez- | Desconexión en sala: liberar slot y estado para el resto 🔍 _probar_ | RT | S | LOBBY-B-02 | Los demás siguen jugando |
 | LOBBY-B-06 | ❌ | — | Matchmaking por nivel/XP | RT | M | — | — |
 | LOBBY-B-07 | 🟡 | raperez- | Invitaciones directas a partida 🔍 _probar invitar y unirse con dos cuentas_ | RT | S | LOBBY-B-02 | Receptor se une con un clic |
@@ -350,7 +350,7 @@ _Los **5 bonus**, el pulido y el README de evaluación._
 | SPEC-B-01 | ✅ | ozamora- | `game:input` exige ser participante; el espectador no puede mover ni poner bombas | RT | M | RT-03 | Un socket spectator no puede ejecutar `move` ni `drop_bomb` |
 | SPEC-B-02 | ✅ | ozamora- | `game:join` con `spectator: true` responde con el snapshot completo | RT | M | SPEC-B-01 | Un espectador que entra tarde ve el tablero completo |
 | SPEC-B-03 | ✅ | ozamora- | Entrar como espectador sin ocupar slot — acepta cualquier estado salvo `FINISHED` (incluido `COUNTDOWN`) — _recortado: se entra desde la lista de amigos (`SPEC-F-02`); sin contador de espectadores_ | RT | S | SPEC-B-01 | El espectador no cuenta como jugador |
-| SPEC-B-04 | 🟡 | raperez- | Jugador eliminado sigue viendo su partida 🔍 _comprobar que al morir no te saca de la partida_ | RT | S | SPEC-B-01 | Al morir, el cliente sigue viendo la partida sin input |
+| SPEC-B-04 | ✅ | raperez- | Jugador eliminado sigue viendo su partida: morir no saca el socket de `match:<gameId>`; solo sale con `game:abandon` o al entrar en otra partida (`game.gateway.ts`). Al morir ya no puede volver como jugador, solo como espectador (PR #116) | RT | S | SPEC-B-01 | Al morir, el cliente sigue viendo la partida sin input |
 | SPEC-F-01 | ✅ | ozamora-, brivera | Vista de espectador con `GameViewport` y controles deshabilitados (`2f49e1d`) | FE | M | SPEC-B-02 | Se ve igual que como jugador, sin controles |
 | SPEC-F-02 | ✅ | ozamora- | Botón "espectar" en la lista de amigos cuando el amigo está en partida — _recortado: sin lista de partidas en curso_ | FE | S | SPEC-F-01 | Un usuario puede ver una partida ajena en un clic |
 | SPEC-F-03 | ✅ | ozamora- | Indicador visual de espectador (overlay) — _recortado: sin contador de espectadores_. ⚠️ Falta el botón para volver al lobby: ver el bug `SPEC-F-04` | FE | XS | SPEC-F-01 | El cliente distingue espectador de jugador |

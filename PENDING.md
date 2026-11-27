@@ -94,7 +94,6 @@
 ## 3. Backend: el juego
 
 * 🟠 **Casos límite:** bomba bajo el jugador, doble explosión, jugador atrapado (`GAME-B-08`) — `raperez-`.
-* 🟠 **Que el jugador eliminado siga viendo su partida (`SPEC-B-04`)** — `raperez-`. 🔍
 * 🟠 **Lógica del motor en `shared` (`GAME-B-25`)**: movimiento, colisiones, explosiones y power-ups como funciones puras para el motor y la demo. *Sin asignar.*
 * 🟢 **Stats como niveles en el snapshot (`GAME-B-21`).** *Sin asignar.*
 * 🟢 **Mapas de cualquier tamaño (`GAME-B-22`)** con un máximo ⏳ por decidir, **3 mapas de tamaños distintos (`GAME-B-23`)** y **símbolo nuevo para el borde (`GAME-B-24`)**. *Sin asignar.*
@@ -108,7 +107,7 @@
 * 🟠 **Control de sesión:** un navegador, varias pestañas (`AUTH-B-15`, `RT-05`) — `enogueir`. ⏳ *En discusión.*
 * 🟢 **Columnas de 2FA fuera del schema y del seed (`DB-13`)** — `enogueir`, con `CLEAN-01`. ⚠️ *Avisar a todos: `make fclean && make` tras el pull.*
 * 🟢 **Cookie atada a `JWT_EXPIRES_IN` (`AUTH-B-18`)** y **`MaxLength` del username en `UpdateProfileDto` (`USER-B-18`)**.
-* 🔍 **Probar con dos cuentas:** kick y host (`LOBBY-B-04`), desconexión en sala (`LOBBY-B-05`), invitaciones (`LOBBY-B-07`), validación y errores de WS (`RT-06`, `RT-07`), reconexión y F5 en el lobby (`RT-08`, `RT-F-02`) — `raperez-`.
+* 🔍 **Probar con dos cuentas:** desconexión en sala (`LOBBY-B-05`), invitaciones (`LOBBY-B-07`), reconexión y F5 en el lobby (`RT-08`, `RT-F-02`) — `raperez-`.
 
 ---
 
@@ -141,6 +140,7 @@
 * **Juego:** muerte súbita en espiral (`#109`), abandono con gracia de desconexión y reconexión (`#116`), "mi partida activa" `GET /api/users/me/active-game` (`#124`), ajustes de movimiento y valores por defecto (`87f291e`, `efc1e0f`) — `raperez-`.
 * **Muerte súbita en pantalla** con banners, reloj `+MM:SS` y la misma espiral en la demo (`#132`); HUD fullscreen con paneles laterales — `brivera`.
 * **Lobby y perfil:** partida en curso con "Ir a partida" (`#125`), bug del perfil tras renombrar, Estadísticas ocultas y validación de username (`#115`), banner de "conectando a partida", estados de carga/vacío/error y test de XSS del chat (`#141`), página 404 y Rules con demo jugable (`#125`) — `ozamora-`.
+* **Cerradas al revisar el código (27/11):** validación y errores de WS (`RT-06`, `RT-07`), transferencia de host sin kick (`LOBBY-B-04`), el eliminado sigue viendo la partida (`SPEC-B-04`) y render del juego (`GAME-F-01..05`, la prueba final sigue en `QA-05`).
 * **Backend:** `lobby:left`, invitaciones sin mayúsculas y solo el host lanza la privada (`#131`), `.mailmap` (`#127`), solicitudes de amistad cruzadas (`#135`), regla de contraseña en `shared` y JWT a 24 h (`#138`), modelos sin uso fuera del schema (`#140`), formato de error único y rate limit del chat (`#144`) — `enogueir`.
 
 ---
@@ -159,7 +159,7 @@
 | **ORM** | Minor | ✅ | — |
 | **i18n** | Minor | ⚠️ | Revisar textos sin traducir |
 | **Game customization** | Minor | ✅ | — |
-| **Spectator** | Minor | ⚠️ | Bug sin HUD ni botón de salir (`SPEC-F-04`), `SPEC-B-04` y demo (`QA-11`) |
+| **Spectator** | Minor | ⚠️ | Bug sin HUD ni botón de salir (`SPEC-F-04`) y demo (`QA-11`) |
 | **OAuth** | Minor | ✅ | Probarlo en 42 (`QA-13`) |
 | **Game stats** | Minor | ❌ *(no se reclama)* | Pasa a extra |
 
