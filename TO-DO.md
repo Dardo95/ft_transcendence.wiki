@@ -429,6 +429,7 @@ _Revisión del juego del 27/11 (lista `TASKS`). Objetivo: que la demo funcione i
 | GAME-B-25 | ⬜ | — | **Lógica del motor en `shared`:** movimiento (substeps, X/Y por separado), colisiones, explosiones con cadena y recogida de power-ups, como funciones puras que usan el motor y la demo. Los specs del backend siguen en verde | BE | L | SHR-10 | El backend importa esa lógica de `shared` y no cambia de comportamiento |
 | INF-16 | ⬜ | Los 4 | **`.env` propio sin `changeme`** (cada uno en su PC, no va en PR): contraseña de Postgres y `DATABASE_URL`, claves de 42 y GitHub (o vacías). Callbacks con `https://localhost:8443/...` (sin esquema rompen Google). Opcional: que `make` genere también `POSTGRES_PASSWORD` como hace con `JWT_SECRET`. ⚠️ Cambiar la contraseña de la BD obliga a `make fclean` | INFRA | XS | — | `grep changeme .env` no devuelve nada |
 | INF-17 | ⬜ | — | **Relink del Makefile:** si no ha cambiado nada, `make` no recompila ni reconstruye | INFRA | S | — | `make` dos veces seguidas: la segunda no hace nada |
+| INF-18 | 🟡 | enogueir | **Nginx re-resuelve `backend` y `frontend` tras un rebuild** — **PR #160 abierta** (issue #159): `resolver 127.0.0.11` y `upstream` con `resolve`. Antes, al recrear los contenedores con otra IP, nginx daba 502 hasta reiniciarlo | INFRA | XS | — | Recrear `backend` y `frontend` sin reiniciar nginx no da 502 |
 
 ### Frontend
 
