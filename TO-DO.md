@@ -102,7 +102,7 @@ Orden dentro de cada persona: de arriba (más urgente) a abajo.
 | Persona      | Tareas |
 | ------------ | ------ |
 | **raperez-** | GAME-F-11 · LOBBY-B-05/07 🔍 · RT-08 + RT-F-02 🔍 |
-| **enogueir** | AUTH-B-18 · USER-B-18 · INF-01/05/06/08/09/12 · DB-12 |
+| **enogueir** | AUTH-B-18 · USER-B-18 · INF-05/06/09 |
 
 ### Bloque 6 — revisión del juego (27/11)
 
@@ -116,12 +116,10 @@ _Ya cerradas en `main` o PR abierto: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAM
 
 ### QA, documentación y cierre
 
-| Persona             | Tareas |
+| Alcance             | Tareas |
 | ------------------- | ------ |
-| **brivera**         | QA-11 · QA-04 · QA-08 · QA-05 |
-| **raperez-**        | QA-06 |
-| **enogueir**        | QA-07 |
-| **Los 4**           | QA-13 (prueba del viernes en 42) · QA-10 · DOC-09 · DOC-02..07 (README, al final) |
+| **Sin reparto individual** *(IA + quien esté libre)* | QA-04 · QA-06 · QA-07 · QA-08 · QA-11 · DB-12 · INF-01/08/12 |
+| **Los 4**           | QA-13 (prueba en 42) · QA-05 (≥2 PCs) · QA-10 · DOC-09 · DOC-02..07 (README, Copilot + edición de los 4) |
 
 ⚠️ **Dependencias entre capas:** GAME-F-19 necesita GAME-B-25 · GAME-B-25 depende de SHR-10 · GAME-F-27 depende de GAME-B-25 y assets (`feat/f-game-assets`).
 
@@ -144,7 +142,7 @@ _Base reproducible + cerrar los bugs heredados._
 | DB-06 | ❌ | — | Arranque con `prisma migrate deploy` — _decisión: se sigue con `db push`_ | DB | S | DB-05 | — |
 | DB-07 | ✅ | enogueir | Script de reset de BD para dev (`make fclean`) que no dependa del volumen viejo | DB | XS | — | Rebuild limpio y rápido |
 | DB-13 | ✅ | enogueir | Limpiar el schema — **hecho (#140 y #155, issues #139 y #154):** fuera `Tournament`, `TournamentMatch`, `ChatMessage`, `Achievement` y `UserAchievement` con sus relaciones y seed (#140); eliminados `twoFaSecret` y `twoFaEnabled` del schema, `seed.mjs`, `user.mapper.ts` y `shared/src/users.ts` (#155). ⚠️ Avisar al equipo: `make clean-db && make` (o `make fclean && make`) tras el pull | DB | XS | — | El schema no tiene 2FA ni tablas sin uso y `make` arranca desde cero |
-| INF-01 | ⬜ | enogueir | Verificar toolchain local (Node 20+, pnpm, Docker) y anotar versiones | INFRA | XS | — | Versiones listas para el README (`DOC-02`) |
+| INF-01 | ⬜ | — | Verificar toolchain local (Node 20+, pnpm, Docker) y anotar versiones | INFRA | XS | — | Versiones listas para el README (`DOC-02`) |
 | INF-02 | ✅ | ozamora- | Permisos de `node_modules` (volúmenes en compose, `9aaf857`); `build`, `typecheck`, `lint`, `test` en local | INFRA | S | INF-01 | `make allcheck` en verde |
 | INF-03 | ✅ | enogueir | `make` y `make dev` funcionan — _la documentación de ambos modos va en `DOC-02`_ | INFRA | XS | INF-02 | Ambos modos levantan |
 | INF-04 | ✅ | enogueir | Levantar instalación limpia (`make fclean && make`) y confirmar 4 contenedores `healthy` | INFRA | S | INF-03 | `make ps` muestra los 4 en healthy |
@@ -172,7 +170,7 @@ _Núcleo compartido._
 | DB-09 | ✅ | — | Servicios de acceso a datos por dominio | DB | M | — | Ningún controlador importa Prisma |
 | DB-10 | ✅ | — | Tests de acceso a datos — _recortado: unit con mock (`*.service.spec.ts`); e2e contra Postgres descartado_ | DB | M | DB-09 | `pnpm test` cubre los servicios |
 | DB-11 | ✅ | enogueir | Seed de catálogos base — `prisma/seed.mjs` (PRs #75 y #83) | DB | M | — | Seed versionado |
-| DB-12 | ⬜ | enogueir | ERD del esquema en Mermaid (después de `DB-13`) | DOC | S | DB-13 | Diagrama listo para el README (`DOC-04`) |
+| DB-12 | ⬜ | — | ERD del esquema en Mermaid (después de `DB-13`) | DOC | S | DB-13 | Diagrama listo para el README (`DOC-04`) |
 | AUTH-B-01 | ✅ | — | `@nestjs/jwt` y `cookie-parser` instalados; Passport no se usa (guard propio) | BE | S | — | Deps en `package.json` y módulo importable |
 | AUTH-B-02 | ✅ | enogueir | Regla de contraseña común en `shared/src/password.ts` (8–128, al menos una letra y un número, `isValidPasswordFormat`) aplicada en `RegisterDto` y `ChangePasswordDto`, con spec de los DTO (issue #136, PR #138). La parte de front va en `FE-12` | BE | S | AUTH-B-01 | Registro o cambio con `abcdefgh` → 400 |
 | AUTH-B-14 | ✅ | enogueir | Formato de error único (issue #142, PR #144): HTTP `{ statusCode, error, message }` con `message` siempre string (filter global); sockets `exception` `{ status: 'error', event, message }` en `/chat` y `/game`; `WsException` en `game-manager.service.ts`; los errores de chat ya no van por `lobby:error`. Front escuchando `exception` en `/chat` **hecho (#153)**. ⚠️ Issue #106 sigue abierta en GitHub pendiente de cerrar | BE, RT | M | AUTH-B-03 | Ningún endpoint ni evento devuelve dos formatos distintos de error |
@@ -180,9 +178,9 @@ _Núcleo compartido._
 | RT-01 | ✅ | raperez- | Instalar `@nestjs/websockets`, `@nestjs/platform-socket.io`, `socket.io` | RT | S | — | Gateway mínimo levanta y acepta conexiones |
 | INF-06 | ⬜ | enogueir | Unificar el nombre del servicio de BD — _el compose ya usa `postgres`; revisar Makefile y wiki_ | INFRA | XS | — | Un solo nombre en todo el repo |
 | INF-07 | ✅ | enogueir | Nginx para WS de larga duración y `client_max_body_size 3m` (PR #77) | INFRA | XS | RT-01 | Partida de 5+ min sin cortes de socket |
-| INF-08 | ⬜ | enogueir | Documentar variables por servicio y qué es obligatorio en producción | INFRA | S | — | Tabla var → servicio → obligatoriedad (para el README) |
+| INF-08 | ⬜ | — | Documentar variables por servicio y qué es obligatorio en producción | INFRA | S | — | Tabla var → servicio → obligatoriedad (para el README) |
 | INF-11 | ✅ | enogueir | `GET /api/health` hace `SELECT 1` y responde 503 si la BD cae | INFRA | S | DB-08 | Respuesta incluye estado de DB |
-| INF-12 | ⬜ | enogueir | Documentar limitaciones de los certificados autofirmados y cómo regenerarlos | INFRA | XS | — | Sección "HTTPS en local" |
+| INF-12 | ⬜ | — | Documentar limitaciones de los certificados autofirmados y cómo regenerarlos | INFRA | XS | — | Sección "HTTPS en local" |
 
 ## Bloque 2
 
@@ -338,7 +336,7 @@ _Chat básico, amigos, perfiles. Las estadísticas ya no puntúan: están en Ext
 | GAME-B-14 | ✅ | raperez- | Reconexión a partida en curso: `game:join` devuelve el snapshot y cancela la gracia de desconexión (PR #116) 🔍 _probar en QA-06_ | RT | M | RT-08 | El jugador vuelve a su partida |
 | GAME-B-15 | ✅ | raperez- | Limpieza de partidas terminadas: `removeFinishedSession()` se llama en `onTick` (PR #107) | BE | S | GAME-B-09 | Sin partidas terminadas en memoria |
 | QA-03 | ❌ | — | Tests e2e de partida completa — _se cubre con QA-05 manual_ | QA | L | — | — |
-| QA-04 | ⬜ | brivera | Cero errores ni warnings en la consola de Chrome en todas las vistas (lobby, juego, Rules). Sitios a mirar: carga de assets (`GameScene.ts:164`, `textures.ts`), destrucción de Pixi en StrictMode (`GameEngine.ts:395`), fetch del avatar (`GameSidebar.tsx:100`) y sockets | QA | S | AUTH-B-14 | Checklist por vista en verde |
+| QA-04 | ⬜ | — | Cero errores ni warnings en la consola de Chrome en todas las vistas (lobby, juego, Rules). Sitios a mirar: carga de assets (`GameScene.ts:164`, `textures.ts`), destrucción de Pixi en StrictMode (`GameEngine.ts:395`), fetch del avatar (`GameSidebar.tsx:100`) y sockets | QA | S | AUTH-B-14 | Checklist por vista en verde |
 
 ## Bloque 5
 
@@ -391,12 +389,12 @@ _Los **5 bonus**, el pulido y el README de evaluación._
 
 | ID     | Check | Login | Tarea | Capas | Est. | Depende de | Hecho cuando |
 | :----- | :---- | :---- | :---- | :---- | :---: | :--------- | :----------- |
-| QA-05 | ⬜ | brivera | Prueba multiusuario: 4 navegadores (al menos 2 PCs distintos), partida completa hasta el final | QA | L | GAME-B-09 | Sin desync ni corrupción; resultado anotado (fecha, PCs, qué falló). Una grabación de pantalla es opcional, como respaldo |
-| QA-06 | ⬜ | raperez- | Prueba de reconexión: cortar la red o el backend, reconectar y recuperar la partida | QA | M | GAME-B-14 | El jugador vuelve a su partida |
-| QA-07 | ⬜ | enogueir | Revisión de seguridad: cookies, cabeceras y rate limit de Nginx, validación de inputs, secretos | QA | M | AUTH-B-11 | Sin hallazgos abiertos |
-| QA-08 | ⬜ | brivera | Rendimiento: 4 clientes, FPS con `?debug=1` y tamaño de mensajes | QA | M | GAME-F-09 | Números medidos y anotados |
+| QA-05 | ⬜ | Los 4 | Prueba multiusuario: 4 navegadores (al menos 2 PCs distintos), partida completa hasta el final | QA | L | GAME-B-09 | Sin desync ni corrupción; resultado anotado (fecha, PCs, qué falló). Una grabación de pantalla es opcional, como respaldo |
+| QA-06 | ⬜ | — | Prueba de reconexión: cortar la red o el backend, reconectar y recuperar la partida | QA | M | GAME-B-14 | El jugador vuelve a su partida |
+| QA-07 | ⬜ | — | Revisión de seguridad: cookies, cabeceras y rate limit de Nginx, validación de inputs, secretos | QA | M | AUTH-B-11 | Sin hallazgos abiertos |
+| QA-08 | ⬜ | — | Rendimiento: 4 clientes, FPS con `?debug=1` y tamaño de mensajes | QA | M | GAME-F-09 | Números medidos y anotados |
 | QA-10 | ⬜ | Los 4 | Checklist final de Definition of Done con evidencia por punto del subject | QA | S | — | Cada punto tiene captura o log |
-| QA-11 | ⬜ | brivera | Demo de spectator: entrar a una partida en curso y ver el tablero completo _(desbloqueada con `SPEC-F-04`, PR #150)_ | QA | M | SPEC-F-04 | El espectador ve la partida sin input y sin desync |
+| QA-11 | ⬜ | — | Demo de spectator: entrar a una partida en curso y ver el tablero completo _(desbloqueada con `SPEC-F-04`, PR #150)_ | QA | M | SPEC-F-04 | El espectador ve la partida sin input y sin desync |
 | QA-12 | ❌ | — | Demo de Practice Mode contra bot — _el bot es un muñeco estático_ | QA | M | — | — |
 | INF-15 | ✅ | enogueir | `.mailmap` en la raíz para unificar las identidades de git (issue #126, PR #127) | DOC | XS | — | `git shortlog -sn` muestra 4 personas |
 | DOC-03 | ⬜ | Los 4 | README: roles del equipo, metodología (incluye las convenciones de `SHR-03`) y herramientas de PM | DOC | S | DOC-02 | Responde a las preguntas de evaluación |
