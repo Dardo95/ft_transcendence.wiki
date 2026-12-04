@@ -2,7 +2,7 @@
 
 Índice rápido. Cada bloque mantiene el orden exacto del plan original.
 
-_Última limpieza: 2026-12-04. Cruzado con `main` @ `8f0846d`, PRs mergeados (hasta #168), PRs abiertos (#162, #177 — contados como ✅), ramas activas (`feat/f-game-assets`), issues (hasta #176) y `git log`. Las tareas nuevas de la revisión del juego del 27/11 (`TASKS`) están en el [Bloque 6](#bloque-6)._
+_Última limpieza: 2026-12-04 (reunión de equipo). Cruzado con `main` @ `3109c58`, PRs mergeados (hasta #177), ramas activas (`feat/f-game-assets`), issues (hasta #176) y `git log`. Las tareas nuevas de la revisión del juego del 27/11 (`TASKS`) están en el [Bloque 6](#bloque-6)._
 
 ## Leyenda
 
@@ -77,18 +77,22 @@ _Acordadas por el equipo. Las tareas afectadas ya están reescritas en sus bloqu
 | Duración y valores de partida | Partida de **90 s**, alcance inicial **1** y **35 %** de power-ups por caja (`shared/src/defaults.ts`, `87f291e` y `efc1e0f`) | `GAME-B-09`, `GAME-B-17` |
 | Stats de los rivales (27/11) | **Se deja como está:** en el HUD solo se ven tus stats; de los rivales, nombre y si siguen vivos | `GAME-F-07` |
 | Stats como niveles (27/11) | Velocidad, bombas y alcance se muestran como **niveles enteros** (empiezan en 1 y suben 1 por power-up). El valor interno da igual. **Hecho (PR #177)** | `GAME-B-21`, `GAME-F-24` |
-| Demo = juego (27/11) | La demo de Rules usa **la misma lógica** que el servidor, sacada a `shared` | `GAME-B-25`, `GAME-F-19`, `GAME-F-20` |
-| Tiempos en `shared` (27/11) | ⏳ **Consultar con el equipo:** juntar en `shared` las constantes y tiempos de espera para editarlos desde un solo sitio. `PLAYER_HALF_SIZE` se mueve sí o sí | `SHR-09`, `SHR-10` |
+| Demo = juego (27/11 → 04/12) | **04/12: se da por cerrada con el alcance actual** (hitbox, mecha y power-up de velocidad en #151; velocidad por niveles y `demoMap` en `shared` en #177). Sacar el motor completo a `shared` (`GAME-B-25`) pasa a **Extras** | `GAME-B-25`, `GAME-F-19`, `GAME-F-20` |
+| Tiempos en `shared` (27/11 → 04/12) | **04/12:** no se centralizan ahora: `SHR-09` pasa a **Extras**. `PLAYER_HALF_SIZE` se queda en `shared/src/overtime.ts` (ya lo usan backend y demo) y `SHR-10` se da por cerrada | `SHR-09`, `SHR-10` |
 | Tamaño de mapas (27/11) | Mapas de **cualquier tamaño**, con límites `MAP_LIMITS` (`3..45` × `3..29`) en `shared`. **Hecho (PR #177)** | `GAME-B-22`, `GAME-F-20` |
 | Layout en fullscreen (27/11) | Todos los jugadores en **una columna a la derecha** (no en las esquinas). **Hecho (#150)** | `GAME-F-25` |
 | Espectador y zoom (30/11) | Vista neutra `SpectatorPage` (marcador con `availableBombs`, sin pill `MAP1`, botón Salir) y botón `Zoom in / Zoom out` unificado en partida, demo y espectador. **Hecho (#150)** | `SPEC-F-04`, `GAME-F-25`, `GAME-F-26` |
 | Salida de partida y mecha (30/11) | Modal de confirmación **Sí / No** + `beforeunload` al salir de partida activa, y `defaultFuseTime` centralizado en `shared/src/defaults.ts`. **Hecho (#151)** | `GAME-F-17`, `GAME-F-18` |
 | Accesibilidad / teclado (30/11) | **No se considera necesaria la navegación completa por teclado.** `FE-07` y `QA-09` pasan a **Extras** para el final solo si sobra tiempo | `FE-07`, `QA-09` |
 | Revisión i18n (30/11) | La revisión global de `FE-06` (EN/ES/IT) se deja **para el final**, cuando todas las vistas y textos definitivos estén cerrados (una sola pasada) | `FE-06` |
+| Duración del JWT (04/12) | **Opción (b):** se quita `JWT_EXPIRES_IN`; JWT y cookie quedan fijos a **24 h** desde una sola constante | `AUTH-B-18` |
+| Recorte de alcance (04/12) | `GAME-B-25`, `GAME-F-27`, `SHR-09` y `GAME-F-11` pasan a **Extras** (sin Issue/PR/commits, 0 puntos, riesgo de regresiones). `FE-07` (#120) y `QA-09` (#121) **siguen en Extras** (no se cierran) | `GAME-B-25`, `GAME-F-27`, `SHR-09`, `GAME-F-11`, `FE-07`, `QA-09` |
+| Rama `feat/f-game-assets` (04/12) | **Se deja como está:** `brivera` abre el PR y se mergea por cuenta del equipo, sin bloquear el resto | `LOBBY-F-05`, `FE-13`, `GAME-F-21` |
+| Issue #106 (04/12) | **Se cierra** en GitHub: resuelta por #144 y #153 | `AUTH-B-14` |
 
 ## Reparto de lo pendiente
 
-Orden dentro de cada persona: de arriba (más urgente) a abajo.
+Orden dentro de cada persona: de arriba (más urgente) a abajo. **La lista de trabajo ordenada (código → QA → documentación) está en [[TASKS]].**
 
 ### Frontend
 
@@ -101,18 +105,18 @@ Orden dentro de cada persona: de arriba (más urgente) a abajo.
 
 | Persona      | Tareas |
 | ------------ | ------ |
-| **raperez-** | GAME-F-11 · LOBBY-B-05/07 🔍 · RT-08 + RT-F-02 🔍 |
-| **enogueir** | AUTH-B-18 · USER-B-18 · INF-05/06/09 |
+| **raperez-** | LOBBY-B-05/07 🔍 · RT-08 + RT-F-02 🔍 |
+| **enogueir** | AUTH-B-18 (quitar `JWT_EXPIRES_IN`, 24 h fijo) · USER-B-18 · INF-05/06/09 |
 
 ### Bloque 6 — revisión del juego (27/11)
 
-_Ya cerradas en `main` o PR abierto: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAME-F-26` (#150, #151), `INF-18` (#160), `INF-17` (PR #162) y `GAME-B-21..24`, `GAME-F-20/22/23/24` (PR #177)._
+_Ya cerradas en `main`: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAME-F-26` (#150, #151), `INF-18` (#160), `INF-17` (#162), `GAME-B-21..24`, `GAME-F-20/22/23/24` (#177) y, con el alcance actual, `SHR-10` y `GAME-F-19` (04/12)._
 
 | Área | Tareas |
 | ---- | ------ |
-| Backend | SHR-09 · SHR-10 🟡 · GAME-B-25 · INF-16 (cada uno en su PC) |
-| Frontend | GAME-F-19 🟡 · LOBBY-F-05 🟡 (`brivera`, solo miniaturas; nombres hechos en PR #177) · QA-04 |
-| En espera | GAME-F-27 (corrección de movimiento, falta el asset de `brivera` — rama `feat/f-game-assets` sin PR) |
+| Backend | INF-16 (cada uno en su PC) |
+| Frontend | LOBBY-F-05 🟡 (`brivera`, miniaturas en el PR de `feat/f-game-assets`) · QA-04 |
+| Pasadas a Extras (04/12) | SHR-09 · GAME-B-25 · GAME-F-27 · GAME-F-11 |
 
 ### QA, documentación y cierre
 
@@ -121,7 +125,7 @@ _Ya cerradas en `main` o PR abierto: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAM
 | **Sin reparto individual** *(IA + quien esté libre)* | QA-04 · QA-06 · QA-07 · QA-08 · QA-11 · DB-12 · INF-01/08/12 |
 | **Los 4**           | QA-13 (prueba en 42) · QA-05 (≥2 PCs) · QA-10 · DOC-09 · DOC-02..07 (README, Copilot + edición de los 4) |
 
-⚠️ **Dependencias entre capas:** GAME-F-19 necesita GAME-B-25 · GAME-B-25 depende de SHR-10 · GAME-F-27 depende de GAME-B-25 y assets (`feat/f-game-assets`).
+⚠️ **Dependencias:** `LOBBY-F-05` y `FE-13` dependen del PR de `feat/f-game-assets` (`brivera`).
 
 ## Bloque 0
 
@@ -173,7 +177,7 @@ _Núcleo compartido._
 | DB-12 | ⬜ | — | ERD del esquema en Mermaid (después de `DB-13`) | DOC | S | DB-13 | Diagrama listo para el README (`DOC-04`) |
 | AUTH-B-01 | ✅ | — | `@nestjs/jwt` y `cookie-parser` instalados; Passport no se usa (guard propio) | BE | S | — | Deps en `package.json` y módulo importable |
 | AUTH-B-02 | ✅ | enogueir | Regla de contraseña común en `shared/src/password.ts` (8–128, al menos una letra y un número, `isValidPasswordFormat`) aplicada en `RegisterDto` y `ChangePasswordDto`, con spec de los DTO (issue #136, PR #138). La parte de front va en `FE-12` | BE | S | AUTH-B-01 | Registro o cambio con `abcdefgh` → 400 |
-| AUTH-B-14 | ✅ | enogueir | Formato de error único (issue #142, PR #144): HTTP `{ statusCode, error, message }` con `message` siempre string (filter global); sockets `exception` `{ status: 'error', event, message }` en `/chat` y `/game`; `WsException` en `game-manager.service.ts`; los errores de chat ya no van por `lobby:error`. Front escuchando `exception` en `/chat` **hecho (#153)**. ⚠️ Issue #106 sigue abierta en GitHub pendiente de cerrar | BE, RT | M | AUTH-B-03 | Ningún endpoint ni evento devuelve dos formatos distintos de error |
+| AUTH-B-14 | ✅ | enogueir | Formato de error único (issue #142, PR #144): HTTP `{ statusCode, error, message }` con `message` siempre string (filter global); sockets `exception` `{ status: 'error', event, message }` en `/chat` y `/game`; `WsException` en `game-manager.service.ts`; los errores de chat ya no van por `lobby:error`. Front escuchando `exception` en `/chat` **hecho (#153)**. Issue #106: se cierra en GitHub (acordado 04/12) | BE, RT | M | AUTH-B-03 | Ningún endpoint ni evento devuelve dos formatos distintos de error |
 | FE-01 | ✅ | ozamora-, brivera | Tailwind instalado y configurado | FE | S | — | Clases utilitarias funcionando |
 | RT-01 | ✅ | raperez- | Instalar `@nestjs/websockets`, `@nestjs/platform-socket.io`, `socket.io` | RT | S | — | Gateway mínimo levanta y acepta conexiones |
 | INF-06 | ⬜ | enogueir | Unificar el nombre del servicio de BD — _el compose ya usa `postgres`; revisar Makefile y wiki_ | INFRA | XS | — | Un solo nombre en todo el repo |
@@ -199,7 +203,7 @@ _Auth end-to-end + shell de la app._
 | AUTH-B-12 | ✅ | — | Tests unitarios (hash/verify, DTOs) — _recortado: e2e descartado_ | QA | M | AUTH-B-08 | Unit en verde en `make allcheck` |
 | AUTH-B-13 | ❌ | — | Código `SESSION_EXPIRED` — _un 401 que lleva al login limpio es suficiente_ | BE | XS | — | — |
 | AUTH-B-15 | ✅ | enogueir, ozamora- | Una sesión en tiempo real por navegador, compartida por sus pestañas (issue #157, PR #158 mergeada): `sid` aleatorio por login en el JWT; `SocketRegistryService` mantiene todos los sockets de la sesión activa; otro navegador dispara `session:replaced` con `SessionReplacedOverlay` (recuperar / cerrar sesión) y sincronización entre pestañas con `BroadcastChannel` | BE, RT | M | AUTH-B-07, RT-05 | Varias pestañas del mismo navegador conviven sin expulsarse; otro navegador toma el relevo con overlay |
-| AUTH-B-18 | ⬜ | — | Cookie y JWT siguen sin estar atados: el `maxAge` de la cookie es 24 h fijo (`auth-cookie.ts:12`) y `JWT_EXPIRES_IN` se puede cambiar en el `.env` (p. ej. `7d`). Sacar el `maxAge` de la misma duración que el JWT, o quitar la variable | BE | XS | AUTH-B-17 | Cambiar `JWT_EXPIRES_IN` cambia también la cookie |
+| AUTH-B-18 | ⬜ | enogueir | Cookie y JWT siguen sin estar atados: el `maxAge` de la cookie es 24 h fijo (`auth-cookie.ts:12`) y `JWT_EXPIRES_IN` se puede cambiar en el `.env`. **Decisión 04/12 (opción b):** quitar `JWT_EXPIRES_IN` (backend y `.env.example`) y sacar JWT y cookie de una sola constante de 24 h | BE | XS | AUTH-B-17 | No existe `JWT_EXPIRES_IN`; JWT y cookie caducan a las 24 h desde la misma constante |
 | AUTH-B-17 | ✅ | enogueir | JWT por defecto a `24h`, igual que el `maxAge` de la cookie (issue #137, PR #138). Queda `AUTH-B-18` para cuando `JWT_EXPIRES_IN` se cambia en el `.env` | BE | XS | AUTH-B-06 | JWT y cookie caducan a la vez |
 | AUTH-F-01 | ✅ | ozamora-, brivera | Instalar `zustand`, `react-router-dom`, `socket.io-client` | FE | S | — | Deps instaladas y build en verde |
 | AUTH-F-02 | ✅ | brivera, ozamora- | `apiFetch` con `VITE_API_URL`, `credentials:'include'` y manejo de 401 | FE | S | SHR-05 | Ningún componente hace `fetch` a pelo |
@@ -270,7 +274,6 @@ _Vertical jugable mínima._
 | GAME-F-08 | ✅ | raperez-, brivera | Pantallas de muerte, victoria, derrota y **empate** (PR #84 y #107) | FE | S | GAME-F-07 | Flujo de fin de partida completo |
 | GAME-F-09 | 🟡 | brivera | Rendimiento: FPS con `?debug=1`, pool de explosiones 🔍 _medir en QA-08_ | FE | M | GAME-F-04 | 60 FPS estables con 4 jugadores |
 | GAME-F-10 | ❌ | — | Escala del canvas y assets de mejor calidad (opcional) | FE | S | — | — |
-| GAME-F-11 | ⬜ | raperez- | Overlay de "reconectando…" durante una caída de red (junto a QA-06) | FE | S | RT-08 | El jugador no pierde la partida en silencio |
 | GAME-F-12 | ❌ | — | Prueba de 4 clientes — _absorbida por `QA-05`_ | QA | M | — | — |
 | GAME-F-13 | ✅ | brivera | Demo llevada a Rules con bots, cajas y power-ups; `/game/<id>` sin partida → "partida no encontrada"; carpeta `features/game/` reorganizada (PR #105) | FE | L | — | La demo vive en Rules y `/game` ya no cae a la demo |
 | GAME-F-14 | ❌ | — | Bots de la demo que huyen y persiguen _(mejora posterior)_ | FE | M | — | — |
@@ -383,7 +386,7 @@ _Los **5 bonus**, el pulido y el README de evaluación._
 | FE-11 | ✅ | ozamora- | Enlace y ruta de Estadísticas comentados; `ProjectPage` enseña OAuth en vez de Game stats (issue #113, PR #115) | FE | XS | — | No hay forma de llegar a `StatsPage` desde la UI |
 | FE-12 | ✅ | ozamora- | Validación en todos los formularios — usernames con la regla de shared en `AddFriendCard` e `InviteFriendToLobbyForm` (PR #115); `validateNewPassword()` actualizado a `isValidPasswordFormat` y constantes de `@transcendence/shared` en registro y cambio de contraseña (issue #114, PR #153) | FE | XS | AUTH-B-02 | Ningún formulario envía un username o una contraseña que el backend vaya a rechazar por formato |
 | FE-13 | 🟡 | brivera | Logo "ft_bomberman" en una sola línea — recogido en issue #156 (`[Game-assets]`, rama `feat/f-game-assets` sin PR todavía; pendiente el asset del logo) 🔍 _revisar en Header, HeaderPublic y LandingPage_ | FE | XS | — | El logo no se parte en ningún ancho |
-| CLEAN-01 | 🟡 | ozamora- | Limpieza para la evaluación — hecho: `http_tests.txt` y READMEs de plantilla (`8fde70f`); `twoFaEnabled` en `shared/src/users.ts` y `user.mapper.ts` eliminado en PR #155 (`enogueir`). **Falta:** código comentado de 2FA en `ProfilePagePrivate.tsx` (`:113-115` y `:332-334`), claves `twoFactor*` en `locales/*/profile.ts` y `createLobby` sin uso en `useLobbyStore.ts` | FE, BE | S | — | Ni rastro de 2FA ni código muerto; `make allcheck` en verde |
+| CLEAN-01 | 🟡 | ozamora- | Limpieza para la evaluación — hecho: `http_tests.txt` y READMEs de plantilla (`8fde70f`); `twoFaEnabled` en `shared/src/users.ts` y `user.mapper.ts` eliminado en PR #155 (`enogueir`). **Falta:** código comentado de 2FA en `ProfilePagePrivate.tsx` (`:113-115` y `:332-334`), claves `twoFactor*` en `locales/*/profile.ts` `createLobby` sin uso en `useLobbyStore.ts` y la línea redundante `.make/*` en `.gitignore` (04/12) | FE, BE | S | — | Ni rastro de 2FA ni código muerto; `make allcheck` en verde |
 
 ### Cierre y evaluación
 
@@ -410,7 +413,7 @@ _Al cerrar este bloque: los 7 Major validados en demo, los 5 Minor de bonus func
 
 ## Bloque 6
 
-_Revisión del juego del 27/11 (lista `TASKS`). Objetivo: que la demo funcione igual que el juego, constantes en un solo sitio y pulido visual. Sin asignar todavía._
+_Revisión del juego del 27/11 (lista `TASKS`). Objetivo: que la demo funcione igual que el juego, constantes en un solo sitio y pulido visual. **Recorte del 04/12:** `SHR-09`, `GAME-B-25` y `GAME-F-27` pasan a [Extras](#otros-extras-solo-si-sobra-tiempo); `SHR-10` y `GAME-F-19` se cierran con el alcance actual._
 
 > "Sistema de comisiones" en las notas se lee como **sistema de colisiones**.
 
@@ -418,32 +421,29 @@ _Revisión del juego del 27/11 (lista `TASKS`). Objetivo: que la demo funcione i
 
 | ID        | Check | Login | Tarea | Capas | Est. | Depende de | Hecho cuando |
 | :-------- | :---- | :---- | :---- | :---- | :--- | :--------- | :----------- |
-| SHR-09 | ⬜ | — | **Tiempos y límites en `shared`** (⏳ consultar antes con el equipo). Un solo sitio para editar rápido: cuenta atrás del lobby (15 s, `matchmaking.service.ts:22`), cuenta atrás de partida (3 s), gracia de desconexión (30 s, `game.gateway.ts:65`), gracia de presencia (1 s, `chat.gateway.ts:24`), cooldown del chat (500 ms), aviso del lobby (5 s, `LobbyNotifications.tsx:8`), duración de los toasts (`App.tsx`), debounce de búsqueda de amigos (300 ms). Límites repetidos en front y back: chat 500, jugadores 2–4, ajustes del lobby (`game-settings.ts:11-21` y `lobby/types.ts`), email 254, avatar 2 MB, contraseña 128 (el front la redefine en `validation.ts:12-13`) | BE, FE | M | — | `grep` de esos valores solo los encuentra en `shared` |
-| SHR-10 | 🟡 | — | **`PLAYER_HALF_SIZE` a su propio archivo de `shared`** (obligatorio), junto con `EPSILON` y `overlapsTile` (hoy en `shared/src/overtime.ts:106-124`). La demo (`demoPilot.ts`, `demoWorld.ts`) ya los importa de `shared` (PR #151); falta moverlos a su archivo propio y quitar `COLLISION_EPSILON` (`movement-system.ts:20`) / `collision-geometry.ts` | BE, FE | S | — | Un único `PLAYER_HALF_SIZE` (0.3) en todo el repo |
-| GAME-B-21 | ✅ | ozamora- | **Stats como niveles:** el snapshot manda velocidad como nivel entero (`1..MAX_SPEED_LEVEL`), con conversión centralizada en `shared` (issue #170, `(PR #177)`) | BE | S | — | Coger un power-up de velocidad sube el nivel de 1 a 2 |
-| GAME-B-22 | ✅ | ozamora- | **Mapas de cualquier tamaño:** `parseMapText` y `MAP_LIMITS` (`3..45` × `3..29`) en `@transcendence/shared`; el servidor valida al arrancar y rechaza mapas fuera de límites con error claro (issue #172, `(PR #177)`) | BE | S | SHR-09 | Un mapa de 21×15 carga y uno demasiado grande no deja arrancar |
-| GAME-B-23 | ✅ | ozamora- | **Mapas pequeño, mediano y grande** en `backend/maps/`: Classic (`13×11`), Maze (`17×13`) y Four Sections (`21×15`), volumen `backend/maps` montado en `docker-compose.dev.yml` y nombres/dimensiones actualizados en `MapSelector` (issue #174, `(PR #177)`) | BE | S | GAME-B-22 | Los 3 mapas tienen tamaños distintos |
-| GAME-B-24 | ✅ | ozamora- | **Símbolo nuevo para el borde:** terrenos y símbolos unificados (`.` `FLOOR`, `#` `WALL`, `O` `DESTRUCTIBLE`, `X` `INDESTRUCTIBLE`) en `shared`, backend y overtime (issue #173, `(PR #177)`) | BE | XS | — | El snapshot distingue el borde de los muros interiores |
-| GAME-B-25 | ⬜ | — | **Lógica del motor en `shared`:** movimiento (substeps, X/Y por separado), colisiones, explosiones con cadena y recogida de power-ups, como funciones puras que usan el motor y la demo. Los specs del backend siguen en verde | BE | L | SHR-10 | El backend importa esa lógica de `shared` y no cambia de comportamiento |
-| INF-16 | ⬜ | Los 4 | **`.env` propio sin `changeme`** (cada uno en su PC, no va en PR): contraseña de Postgres y `DATABASE_URL`, y credenciales de Google con callback `https://localhost:8443/...` (_variables sin uso de 42, GitHub y 2FA ya limpiadas de `.env.example` por `ozamora-` en `(PR #162)`_). Opcional: que `make` genere también `POSTGRES_PASSWORD` como hace con `JWT_SECRET`. ⚠️ Cambiar la contraseña de la BD obliga a `make fclean` | INFRA | XS | — | `grep changeme .env` no devuelve nada |
-| INF-17 | ✅ | enogueir, ozamora- | **Relink del Makefile:** stamps en `.make/` (ignorado por git y Docker) por imagen y `up`; si no hay cambios, un segundo `make` devuelve `Nothing to be done for 'all'` (issue #161, `(PR #162)`) | INFRA | S | — | `make` dos veces seguidas: la segunda no hace nada |
+| SHR-10 | ✅ | — | **`PLAYER_HALF_SIZE` en `shared`** — _cerrada con el alcance actual (04/12):_ `PLAYER_HALF_SIZE` (0.3), `EPSILON` y `overlapsTile` se quedan en `shared/src/overtime.ts` y backend y demo los importan de ahí (PR #151). No se mueven a otro archivo ni se toca `COLLISION_EPSILON` | BE, FE | S | — | Backend y demo usan el mismo `PLAYER_HALF_SIZE` (0.3) de `shared` |
+| GAME-B-21 | ✅ | ozamora- | **Stats como niveles:** el snapshot manda velocidad como nivel entero (`1..MAX_SPEED_LEVEL`), con conversión centralizada en `shared` (issue #170, (PR #177)) | BE | S | — | Coger un power-up de velocidad sube el nivel de 1 a 2 |
+| GAME-B-22 | ✅ | ozamora- | **Mapas de cualquier tamaño:** `parseMapText` y `MAP_LIMITS` (`3..45` × `3..29`) en `@transcendence/shared`; el servidor valida al arrancar y rechaza mapas fuera de límites con error claro (issue #172, (PR #177)) | BE | S | SHR-09 | Un mapa de 21×15 carga y uno demasiado grande no deja arrancar |
+| GAME-B-23 | ✅ | ozamora- | **Mapas pequeño, mediano y grande** en `backend/maps/`: Classic (`13×11`), Maze (`17×13`) y Four Sections (`25×17`, rediseñado en `3109c58`), volumen `backend/maps` montado en `docker-compose.dev.yml` y nombres/dimensiones actualizados en `MapSelector` (issue #174, (PR #177)) | BE | S | GAME-B-22 | Los 3 mapas tienen tamaños distintos |
+| GAME-B-24 | ✅ | ozamora- | **Símbolo nuevo para el borde:** terrenos y símbolos unificados (`.` `FLOOR`, `#` `WALL`, `O` `DESTRUCTIBLE`, `X` `INDESTRUCTIBLE`) en `shared`, backend y overtime (issue #173, (PR #177)) | BE | XS | — | El snapshot distingue el borde de los muros interiores |
+| INF-16 | ⬜ | Los 4 | **`.env` propio sin `changeme`** (cada uno en su PC, no va en PR): contraseña de Postgres y `DATABASE_URL`, y credenciales de Google con callback `https://localhost:8443/...` (_variables sin uso de 42, GitHub y 2FA ya limpiadas de `.env.example` por `ozamora-` en (PR #162)_). Opcional: que `make` genere también `POSTGRES_PASSWORD` como hace con `JWT_SECRET`. ⚠️ Cambiar la contraseña de la BD obliga a `make fclean` | INFRA | XS | — | `grep changeme .env` no devuelve nada |
+| INF-17 | ✅ | enogueir, ozamora- | **Relink del Makefile:** stamps en `.make/` (ignorado por git y Docker) por imagen y `up`; si no hay cambios, un segundo `make` devuelve `Nothing to be done for 'all'` (issue #161, (PR #162)) | INFRA | S | — | `make` dos veces seguidas: la segunda no hace nada |
 | INF-18 | ✅ | enogueir | **Nginx re-resuelve `backend` y `frontend` tras un rebuild** (issue #159, PR #160 mergeada): `resolver 127.0.0.11` y `upstream` con `resolve` | INFRA | XS | — | Recrear `backend` y `frontend` sin reiniciar nginx no da 502 |
 
 ### Frontend
 
 | ID        | Check | Login | Tarea | Capas | Est. | Depende de | Hecho cuando |
 | :-------- | :---- | :---- | :---- | :---- | :--- | :--------- | :----------- |
-| GAME-F-19 | 🟡 | — | **Demo igual que el juego:** terminar de migrar `demoPilot.ts`, `demoWorld.ts`, `crossCells.ts` y `demoBombs.ts` a la lógica pura de `shared` (muerte por solape, cadenas de bombas, paso fijo a 20 Hz). _En PR #151 ya se arreglaron hitbox `0.3`, mecha (`GAME-F-18`) y el bug del power-up de velocidad; en `(PR #177)` se alineó la física de velocidad por niveles y `demoMap` en `shared`_ | FE | L | GAME-B-25 | Lo que pasa en la demo pasaría igual en una partida real |
-| GAME-F-20 | ✅ | ozamora- | **Canvas y cámara para cualquier mapa:** `demoMap` (`17×12`) en `shared/src/demo-map.ts` usando `parseMapText` (fuera `testMap`), foco de cámara centrado, reencuadre dinámico ante cambios de tamaño de tablero y fix del canvas tras fullscreen (issue #176, `(PR #177)`) | FE | M | GAME-B-22 | Mapas pequeños y grandes se ven bien en ventana y fullscreen |
-| GAME-F-21 | ✅ | brivera | **Player kawaii:** sprites cabezones de los 4 colores + bomba y power-ups redibujados en `src/assets/sprites/` y sincronizados en `public/game/` (PR #151). _Rama activa sin PR `feat/f-game-assets` (issue #156) añade sprites direccionales, explosiones direccionales y decoración de mesas_ | FE | M | — | Los 4 colores con el nuevo diseño |
-| GAME-F-22 | ✅ | ozamora- | **Borde como en la demo:** `TileType` unificado 1 a 1 con `TerrainType`; render de `WALL` (`tile_wall.png`) distinto de `INDESTRUCTIBLE` (`tile_table.png`) y `DESTRUCTIBLE` (`crate_wood.png`) (issue #175, `(PR #177)`) | FE | S | GAME-B-24 | El borde de la partida real se ve como el de la demo |
-| GAME-F-23 | ✅ | ozamora- | **Animación 3, 2, 1** (`3 → 2 → 1 → GO!`) sincronizada con `countdownRemainingMs` en partida real, espectador y demo local en EN/ES/IT (issue #169, `(PR #177)`) | FE | S | — | Se ve la cuenta atrás en todos los clientes y en la demo |
-| GAME-F-24 | ✅ | ozamora- | **HUD con niveles:** velocidad (y el resto) como niveles enteros 1, 2, 3… sin decimales en HUD (ventana, fullscreen, espectador), lobby y demo (issue #171, `(PR #177)`) | FE | XS | GAME-B-21 | El HUD cuenta los power-ups cogidos |
+| GAME-F-19 | ✅ | brivera, ozamora- | **Demo igual que el juego** — _cerrada con el alcance actual (04/12):_ en PR #151 se arreglaron hitbox `0.3`, mecha (`GAME-F-18`) y el bug del power-up de velocidad; en PR #177 se alineó la velocidad por niveles y `demoMap` en `shared`. Migrar toda la demo a lógica pura de `shared` iría con `GAME-B-25` (Extras) | FE | L | — | Lo que pasa en la demo pasaría igual en una partida real |
+| GAME-F-20 | ✅ | ozamora- | **Canvas y cámara para cualquier mapa:** `demoMap` (`17×12`) en `shared/src/demo-map.ts` usando `parseMapText` (fuera `testMap`), foco de cámara centrado, reencuadre dinámico ante cambios de tamaño de tablero y fix del canvas tras fullscreen (issue #176, (PR #177)) | FE | M | GAME-B-22 | Mapas pequeños y grandes se ven bien en ventana y fullscreen |
+| GAME-F-21 | ✅ | brivera | **Player kawaii:** sprites cabezones de los 4 colores + bomba y power-ups redibujados en `src/assets/sprites/` y sincronizados en `public/game/` (PR #151). _Rama activa sin PR `feat/f-game-assets` (issue #156) añade sprites direccionales, explosiones direccionales y decoración de mesas; `brivera` abre el PR y el equipo lo mergea (04/12)_ | FE | M | — | Los 4 colores con el nuevo diseño |
+| GAME-F-22 | ✅ | ozamora- | **Borde como en la demo:** `TileType` unificado 1 a 1 con `TerrainType`; render de `WALL` (`tile_wall.png`) distinto de `INDESTRUCTIBLE` (`tile_table.png`) y `DESTRUCTIBLE` (`crate_wood.png`) (issue #175, (PR #177)) | FE | S | GAME-B-24 | El borde de la partida real se ve como el de la demo |
+| GAME-F-23 | ✅ | ozamora- | **Animación 3, 2, 1** (`3 → 2 → 1 → GO!`) sincronizada con `countdownRemainingMs` en partida real, espectador y demo local en EN/ES/IT (issue #169, (PR #177)) | FE | S | — | Se ve la cuenta atrás en todos los clientes y en la demo |
+| GAME-F-24 | ✅ | ozamora- | **HUD con niveles:** velocidad (y el resto) como niveles enteros 1, 2, 3… sin decimales en HUD (ventana, fullscreen, espectador), lobby y demo (issue #171, (PR #177)) | FE | XS | GAME-B-21 | El HUD cuenta los power-ups cogidos |
 | GAME-F-25 | ✅ | ozamora- | **Fullscreen:** todas las tarjetas de jugador en una columna a la derecha en `FullscreenHud.tsx` (issue #148, PR #150) | FE | S | — | Las 4 tarjetas en una columna |
 | GAME-F-26 | ✅ | ozamora- | **Botón para quitar el zoom** (`Zoom in / Zoom out`) en `GameTopBar` con anillo de foco del color del roster en partida, demo y espectador (issue #149, PR #150) | FE | S | SPEC-F-04 | Un clic alterna entre seguir al jugador y ver todo el mapa |
 | SPEC-F-04 | ✅ | ozamora- | 🐞 **Bug del espectador resuelto:** `SpectatorPage` neutra con `GameTopBar` (sin `MAP1`), marcador con `availableBombs`, botón Salir, fullscreen y `EndScreenOverlay` (issue #147, PR #150) | FE | S | — | El espectador ve la barra de arriba y puede salir |
-| LOBBY-F-05 | 🟡 | brivera | **Fotos de los mapas** en el selector del lobby — nombres y dimensiones reales (Classic `13×11`, Maze `17×13`, Four Sections `21×15`) ya hechos en `(PR #177)` (`ozamora-`); faltan las capturas/miniaturas de `map2` y `map3` (hoy los 3 usan `map1_lobby.png`; recogido en issue #156, rama `feat/f-game-assets` sin PR) | FE | XS | GAME-B-23 | Cada mapa enseña su captura y su nombre real |
-| GAME-F-27 | ⬜ | — | ⏸️ **En espera del asset (`brivera`).** Corrección de movimiento: predicción local del jugador propio con la lógica de `GAME-B-25` y reconciliación con el snapshot (necesita un número de secuencia en el input). Hoy solo hay interpolación | FE, RT | L | GAME-B-25 | El jugador propio responde al instante y sin saltos |
+| LOBBY-F-05 | 🟡 | brivera | **Fotos de los mapas** en el selector del lobby — nombres y dimensiones reales (Classic `13×11`, Maze `17×13`, Four Sections `25×17`) ya hechos en PR #177 y `3109c58`, textos del lobby corregidos el 04/12 (`ozamora-`); faltan las capturas/miniaturas de `map2` y `map3` (hoy los 3 usan `map1_lobby.png`; recogido en issue #156, rama `feat/f-game-assets` sin PR) | FE | XS | GAME-B-23 | Cada mapa enseña su captura y su nombre real |
 
 _La consola limpia es `QA-04`; la confirmación al abandonar es `GAME-F-17` (✅ #151)._
 
@@ -481,6 +481,10 @@ _No suman puntos. Se cogen solo si todo lo anterior está validado. En el README
 | QA-09 | ⬜ | ozamora- | Accesibilidad (QA final): teclado, lector y contraste (issue #121) — _extra; solo si sobra tiempo_ | QA | S | FE-07 | Sin bloqueos para teclado |
 | INF-14 | ⬜ | enogueir | Túnel con dominio fijo (p. ej. Cloudflare Tunnel) para registrar en Google una redirect URI que no dependa de la IP del PC | INFRA | M | QA-13 | Login con Google desde un PC que no es el servidor |
 | NOTIF-F-01 | ⬜ | — | Notificaciones globales con toasts (`sonner`, ya montado) para invitaciones y solicitudes fuera del lobby | FE | S | — | Una invitación se ve en cualquier vista |
+| SHR-09 | ⬜ | — | _Pasada a Extras (04/12)._ Tiempos y límites en `shared`: cuenta atrás del lobby (15 s, `matchmaking.service.ts:22`), gracia de desconexión (30 s, `game.gateway.ts:65`), gracia de presencia (1 s), cooldown del chat (500 ms), aviso del lobby (5 s), toasts, debounce de búsqueda (300 ms) y límites repetidos en front y back (chat 500, jugadores 2–4, ajustes del lobby, email 254, avatar 2 MB, contraseña 128) | BE, FE | M | — | `grep` de esos valores solo los encuentra en `shared` |
+| GAME-B-25 | ⬜ | — | _Pasada a Extras (04/12)._ Lógica del motor en `shared`: movimiento (substeps, X/Y por separado), colisiones, explosiones con cadena y recogida de power-ups como funciones puras usadas por el motor y la demo | BE | L | — | El backend importa esa lógica de `shared` y no cambia de comportamiento |
+| GAME-F-27 | ⬜ | — | _Pasada a Extras (04/12)._ Predicción local del jugador propio y reconciliación con el snapshot (número de secuencia en el input). Hoy solo hay interpolación | FE, RT | L | GAME-B-25 | El jugador propio responde al instante y sin saltos |
+| GAME-F-11 | ⬜ | — | _Pasada a Extras (04/12)._ Overlay de "reconectando…" durante una caída de red | FE | S | RT-08 | El jugador no pierde la partida en silencio |
 | GAME-B-20 | ❌ | — | No reenviar el mapa completo en cada tick (deltas) — _opcional; en el README se explica que se manda el snapshot completo_ | RT | M | — | — |
 
 ### Descartados

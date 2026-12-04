@@ -243,7 +243,7 @@ What the subject asks for in each one:
 
 #### Practice Mode — static training dummy (0 points, deliberately not claimed)
 
-The nearest entry in the subject is the _AI Opponent_ Major, which asks for a challenging, human-like and explainable opponent. Our bot is a **static training dummy**: it joins the match as a player but never moves or places bombs (team decision 2026-11-20). It is **not** claimed — not as a module, and not as a Module of Choice. It is documented in the README under Features, never under Modules, and the UI calls it a training dummy, not a bot (`AI-09`).
+The nearest entry in the subject is the _AI Opponent_ Major, which asks for a challenging, human-like and explainable opponent. Our bot is a **static training dummy**: it joins the match as a player but never moves or places bombs (team decision 2026-11-20). It is **not** claimed — not as a module, and not as a Module of Choice. It is documented in the README under Features, never under Modules. The UI keeps the "1 vs Bot" label: renaming it to a training dummy (`AI-09`) was dropped on 2026-11-30.
 
 What it buys us:
 
