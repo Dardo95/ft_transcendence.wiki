@@ -1,5 +1,7 @@
 # Tareas de la revisión del juego
 
+> *Sincronizado: 2026-12-04 con `main` @ `8f0846d` y PRs abiertos (`#162`, `#177` — contados como ✅).*
+>
 > Notas para entender la lista:
 > - "Sistema de comisiones" lo hemos leído como **sistema de colisiones**.
 > - La **demo** es el juego que sale en la página de Reglas. Hoy tiene sus propias reglas copiadas y funciona distinto al juego real.
@@ -17,7 +19,7 @@
   - cooldown del chat (500 ms)
   - cuánto duran las notificaciones del lobby (5 s)
   - cuánto duran los toasts
-- [ ] Mover `PLAYER_HALF_SIZE` a su propio archivo en `shared` (es obligatorio). La demo usa 0.4 y el juego 0.3.
+- [ ] Mover `PLAYER_HALF_SIZE` a su propio archivo en `shared` (es obligatorio). *(🟡 En progreso: `brivera` en `#151` ya hace que la demo importe `PLAYER_HALF_SIZE` 0.3 de `shared/src/overtime.ts`; falta moverlo a su archivo propio y limpiar `COLLISION_EPSILON`.)*
 - [ ] Llevar a `shared` otros valores que están repetidos en front y back:
   - longitud máxima de un mensaje de chat (500)
   - número de jugadores (2–4)
@@ -25,70 +27,70 @@
   - longitud máxima de la contraseña (128)
   - email (254)
   - tamaño máximo del avatar
-- [ ] Bug: el DTO del perfil permite usernames de hasta 64 caracteres, pero la regla es 20.
-- [ ] Bug: la cookie de sesión dura 24 h aunque el JWT esté configurado a 7 días.
+- [ ] Bug: el DTO del perfil permite usernames de hasta 64 caracteres, pero la regla es 20 (`USER-B-18`).
+- [ ] Bug: la cookie de sesión dura 24 h aunque el JWT esté configurado a 7 días (`AUTH-B-18`).
 
 ### 2. Speed como nivel (1, 2, 3…)
-- [ ] El backend manda la velocidad como un nivel entero: empieza en 1 y suma 1 por cada powerup. El valor real que hay detrás da igual.
-- [ ] Hacer lo mismo con todos los stats, para que se cuenten "de 1 en 1".
+- [x] ✅ El backend manda la velocidad como un nivel entero: empieza en 1 y suma 1 por cada powerup. El valor real que hay detrás da igual. — `ozamora-` `(PR #177, issue #170)`
+- [x] ✅ Hacer lo mismo con todos los stats, para que se cuenten "de 1 en 1". — `ozamora-` `(PR #177, issues #170, #171)`
 
 ### 3. Mapas
-- [ ] Aceptar mapas de **cualquier tamaño**, con un límite máximo que está **por decidir** (ancho × alto). Si un mapa no cumple el límite, el servidor lo rechaza al arrancar con un error claro.
-- [ ] Guardar ese límite en `shared` para que el frontend lo pueda usar.
-- [ ] Crear 3 mapas de ejemplo de tamaños distintos para que se note el zoom: pequeño, mediano y grande. Ahora mismo los 3 miden 13×11.
-- [ ] Que el lector de mapas acepte un símbolo nuevo para el borde, y que el borde quede como en la demo.
-- [ ] Corregir el nombre del map3: dice "maze" y en realidad es una arena vacía.
+- [x] ✅ Aceptar mapas de **cualquier tamaño**, con límite máximo `MAP_LIMITS` (`3..45` × `3..29`). Si un mapa no cumple el límite, el servidor lo rechaza al arrancar con un error claro. — `ozamora-` `(PR #177, issue #172)`
+- [x] ✅ Guardar ese límite en `shared` para que el frontend lo pueda usar. — `ozamora-` `(PR #177, issue #172)`
+- [x] ✅ Crear 3 mapas de ejemplo de tamaños distintos para que se note el zoom: pequeño (`13×11`), mediano (`17×13`) y grande (`21×15`). — `ozamora-` `(PR #177, issue #174)`
+- [x] ✅ Que el lector de mapas acepte símbolos diferenciados para borde/muro (`#` `WALL`) y obstáculos interiores (`X` `INDESTRUCTIBLE`), y que el borde quede como en la demo. — `ozamora-` `(PR #177, issue #173)`
+- [x] ✅ Corregir el nombre del map3: ahora son Classic Arena (`13×11`), Maze Arena (`17×13`) y Four Sections Arena (`21×15`). — `ozamora-` `(PR #177, issue #174)`
 
 ### 4. Lógica común para que la demo funcione igual que el juego
-- [ ] Mover a `shared` el movimiento, las colisiones y las explosiones (con cadenas) para que la demo use exactamente el mismo código.
+- [ ] Mover a `shared` el movimiento, las colisiones y las explosiones (con cadenas) para que la demo use exactamente el mismo código (`GAME-B-25`).
 
 ### 5. `.env` propio (cada uno en su máquina, no va en ningún PR)
-- [ ] Que no quede ningún `changeme`: contraseña de la base de datos, claves de 42 y claves de GitHub.
+- [ ] Que no quede ningún `changeme`: contraseña de la base de datos y credenciales de Google *(las claves sin uso de 42, GitHub y 2FA ya se eliminaron de `.env.example` por `ozamora-` en `(PR #162)`)*.
 - [ ] Corregir las callback URLs: deben empezar por `https://localhost:8443/...`.
 
 ### 6. Makefile
-- [ ] Arreglar el **relink**: si no ha cambiado nada, `make` no debe volver a compilar ni reconstruir. Ejecutar `make` dos veces seguidas y comprobar que la segunda no hace nada.
+- [x] ✅ Arreglar el **relink**: si no ha cambiado nada, `make` no vuelve a compilar ni reconstruir (`Nothing to be done for 'all'`). — `enogueir`, `ozamora-` `(PR #162, issue #161)`
 
 ---
 
 ## 🎨 Frontend
 
 ### 1. Demo igual que el juego (esperar a la tarea 4 del backend)
-- [ ] La demo usa la misma física y las mismas colisiones que el juego.
-- [ ] Bug: en la demo el powerup de speed no hace nada.
-- [ ] La demo usa un mapa real en vez del mapa de prueba.
+- [ ] La demo usa la misma física y las mismas colisiones que el juego (`GAME-F-19`, 🟡 parcial: hitbox `0.3`, mecha y niveles de velocidad alineados en `#151` y `(PR #177)`).
+- [x] ✅ Bug: en la demo el powerup de speed no hace nada. — `brivera` (PR `#151`) y alineado a niveles por `ozamora-` `(PR #177)`
+- [x] ✅ La demo usa un mapa compartido con el mismo parser y símbolos que el backend (`demoMap` en `shared/src/demo-map.ts`, fuera `testMap`). — `ozamora-` `(PR #177, issue #176)`
 
 ### 2. Aspecto
-- [ ] Hacer el player más kawaii: cabezón, ojos grandes, mofletes y cuerpo más cuadrado. Son 4 PNG de 64×64.
-- [ ] Cambiar el borde del mapa para que quede como en la demo (usa el símbolo nuevo del backend).
+- [x] ✅ Hacer el player más kawaii: cabezón, ojos grandes, mofletes y cuerpo más cuadrado. — `brivera` (PR `#151`; rama activa sin PR `feat/f-game-assets`, issue `#156`, añade sprites direccionales y explosiones).
+- [x] ✅ Cambiar el borde del mapa para que quede como en la demo (`TileType` unificado con `TerrainType`, `WALL` vs `INDESTRUCTIBLE`). — `ozamora-` `(PR #177, issue #175)`
 
 ### 3. HUD
-- [ ] Animación de **3, 2, 1** al empezar la partida y después arranca el juego. El backend ya espera 3 s; el frontend solo tiene que mostrarlo.
-- [ ] Mostrar el speed como 1, 2, 3… (sin decimales).
-- [ ] En pantalla completa, poner todos los jugadores en **una sola columna a la derecha**.
-- [ ] Al pulsar "Abandonar partida", preguntar "¿Seguro? Sí / No".
-- [ ] Ver las estadísticas de los otros jugadores: **se deja como está**.
+- [x] ✅ Animación de **3, 2, 1, GO!** al empezar la partida y después arranca el juego (partida real, espectador y demo). — `ozamora-` `(PR #177, issue #169)`
+- [x] ✅ Mostrar el speed como 1, 2, 3… (sin decimales). — `ozamora-` `(PR #177, issue #171)`
+- [x] ✅ En pantalla completa, poner todos los jugadores en **una sola columna a la derecha**. — `ozamora-` (PR `#150`, issue `#148`)
+- [x] ✅ Al pulsar "Abandonar partida", preguntar "¿Seguro? Sí / No". — `brivera` (PR `#151`, issue `#133`)
+- [x] ✅ Ver las estadísticas de los otros jugadores: **se deja como está** *(decisión acordada)*.
 
 ### 4. Zoom y espectador
-- [ ] Botón para quitar el zoom y ver el mapa entero.
-- [ ] Bug: el espectador no ve la barra de arriba (sin "Salir", sin pantalla completa).
+- [x] ✅ Botón para quitar el zoom y ver el mapa entero (`Zoom in / Zoom out`). — `ozamora-` (PR `#150`, issue `#149`)
+- [x] ✅ Bug: el espectador no ve la barra de arriba (sin "Salir", sin pantalla completa). — `ozamora-` (PR `#150`, issue `#147`)
 
 ### 5. Mapas
-- [ ] Que el canvas y la cámara funcionen con mapas de cualquier tamaño. Ahora el canvas tiene un tamaño fijo, sacado del mapa de prueba.
-- [ ] Sacar una captura de cada mapa y ponerla en el selector del lobby. Ahora los 3 muestran la misma imagen.
+- [x] ✅ Que el canvas y la cámara funcionen con mapas de cualquier tamaño (foco centrado, reencuadre dinámico y fix tras fullscreen). — `ozamora-` `(PR #177, issue #176)`
+- [ ] Sacar una captura de cada mapa y ponerla en el selector del lobby (`LOBBY-F-05`, 🟡 `brivera`, issue `#156` / rama `feat/f-game-assets` sin PR; los nombres y tamaños ya están actualizados en `(PR #177)`).
 
 ### 6. Consola
-- [ ] Revisar los errores y warnings en lobby, juego y reglas: carga de imágenes, avatar y sockets.
+- [ ] Revisar los errores y warnings en lobby, juego y reglas: carga de imágenes, avatar y sockets (`QA-04`, `brivera`).
 
 ---
 
 ## ⏸️ En espera
-- [ ] **Corrección de movimiento** (que tu jugador responda al instante sin esperar al servidor). Se hace cuando llegue el asset.
+- [ ] **Corrección de movimiento** (que tu jugador responda al instante sin esperar al servidor, `GAME-F-27`). Se hace cuando llegue el asset.
 
 ---
 
 ## ❓ Por decidir
-- [ ] Tamaño máximo de los mapas.
+- [x] ✅ Tamaño máximo de los mapas: `45×29` (`MAP_LIMITS` en `@transcendence/shared`) — `ozamora-` `(PR #177, issue #172)`.
 
 ---
 
