@@ -2,7 +2,7 @@
 
 Índice rápido. Cada bloque mantiene el orden exacto del plan original.
 
-_Última limpieza: 2026-12-06. Cruzado con `main` @ `11c2526`, PRs mergeados (hasta #207), issues (hasta #206) y `git log`. Las tareas nuevas de la revisión del juego (`TASKS`) están en el [Bloque 6](#bloque-6)._
+_Última limpieza: 2026-12-06. Cruzado con `main` @ `4bd73e8`, PRs mergeados (hasta #208), issues (hasta #206) y `git log`. Las tareas nuevas de la revisión del juego (`TASKS`) están en el [Bloque 6](#bloque-6)._
 
 ## Leyenda
 
@@ -86,7 +86,7 @@ _Acordadas por el equipo. Las tareas afectadas ya están reescritas en sus bloqu
 | Accesibilidad / teclado (30/11) | **No se considera necesaria la navegación completa por teclado.** `FE-07` y `QA-09` pasan a **Extras** para el final solo si sobra tiempo | `FE-07`, `QA-09` |
 | Revisión i18n (30/11) | La revisión global de `FE-06` (EN/ES/IT) se deja **para el final**, cuando todas las vistas y textos definitivos estén cerrados (una sola pasada) | `FE-06` |
 | Duración del JWT (04/12 → 06/12) | **Hecho (#185):** se quita `JWT_EXPIRES_IN`; JWT y cookie quedan fijos a **24 h** desde una sola constante | `AUTH-B-18` |
-| Ajuste de alcance (06/12) | `AUTH-B-18` y `USER-B-18` ✅ (**#185**), `GAME-B-26` ✅ (**#199**), `SHR-09` ✅ (**#203**), `FE-04`/`CLEAN-01`/`FE-13`/`GAME-F-28`/`GAME-F-29` ✅ (**#207**). Stats e historial se **mantienen como feature extra** no reclamada (`DB-14` #187, `GAME-B-27` #198, `GAME-B-28` #202); overtime `WALL` pasa a `GAME-B-29`; entran en Bloque 6 `GAME-F-30` (#204), `CLEAN-02` (#200), `CLEAN-03` (#205) y `FE-14` (#206). `FE-07` (#120) y `QA-09` (#121) **siguen en Extras** | `DB-14`, `GAME-B-25..29`, `GAME-F-11`, `GAME-F-27..30`, `CLEAN-02`, `CLEAN-03`, `FE-14`, `SHR-09`, `FE-07`, `QA-09` |
+| Ajuste de alcance (06/12) | `AUTH-B-18` y `USER-B-18` ✅ (**#185**), `GAME-B-26` ✅ (**#199**), `SHR-09` ✅ (**#203**), `FE-04`/`CLEAN-01`/`FE-13`/`GAME-F-28`/`GAME-F-29` ✅ (**#207**), `DB-14`/`GAME-B-27`/`GAME-B-28` ✅ (**#208**, stats e historial conservados como feature extra no reclamada). Overtime `WALL` pasa a `GAME-B-29`; entran en Bloque 6 `GAME-F-30` (#204), `CLEAN-02` (#200), `CLEAN-03` (#205) y `FE-14` (#206). `FE-07` (#120) y `QA-09` (#121) **siguen en Extras** | `DB-14`, `GAME-B-25..29`, `GAME-F-11`, `GAME-F-27..30`, `CLEAN-02`, `CLEAN-03`, `FE-14`, `SHR-09`, `FE-07`, `QA-09` |
 | Rama `feat/f-game-assets` (04/12 → 06/12) | **Hecho (#182 y #207):** sprites direccionales, explosiones, decoración de mesas, `LOBBY-F-05` y `ui_logo_line.svg` mergeados en `main` (#182); `ui_logo_line.svg` conectado en cabeceras y drawer (`FE-13`, #207) | `LOBBY-F-05`, `FE-13`, `GAME-F-21` |
 | Issue #106 (04/12 → 06/12) | **Cerrada** en GitHub (resuelta por #144 y #153) | `AUTH-B-14` |
 
@@ -106,15 +106,15 @@ Orden dentro de cada persona: de arriba (más urgente) a abajo. **La lista de tr
 | Persona      | Tareas |
 | ------------ | ------ |
 | **raperez-** | LOBBY-B-07 🔍 · RT-08 + RT-F-02 🔍 |
-| **enogueir** | DB-14 (#187) + GAME-B-27 (#198) + GAME-B-28 (#202) · DOC-02 (PR #179 abierta) · INF-05/06/09 |
+| **enogueir** | DOC-02 (PR #179 abierta) · DB-12 (ya desbloqueada) · INF-05/06/09 |
 
 ### Bloque 6 y tareas de código (06/12)
 
-_Ya cerradas en `main`: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAME-F-26` (#150, #151), `INF-18` (#160), `INF-17` (#162), `GAME-B-21..24`, `GAME-F-20/22/23/24` (#177), `LOBBY-B-05` (#181), `LOBBY-F-05` (#182), `AUTH-B-18` y `USER-B-18` (#185), `feat/frontend-ui` (#186), `GAME-B-26` (#199), `SHR-09` (#203), `FE-04`/`CLEAN-01`/`FE-13`/`GAME-F-28`/`GAME-F-29` (#207), y `SHR-10` / `GAME-F-19` (04/12)._
+_Ya cerradas en `main`: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAME-F-26` (#150, #151), `INF-18` (#160), `INF-17` (#162), `GAME-B-21..24`, `GAME-F-20/22/23/24` (#177), `LOBBY-B-05` (#181), `LOBBY-F-05` (#182), `AUTH-B-18` y `USER-B-18` (#185), `feat/frontend-ui` (#186), `GAME-B-26` (#199), `SHR-09` (#203), `FE-04`/`CLEAN-01`/`FE-13`/`GAME-F-28`/`GAME-F-29` (#207), `DB-14`/`GAME-B-27`/`GAME-B-28` (#208), y `SHR-10` / `GAME-F-19` (04/12)._
 
 | Área | Tareas |
 | ---- | ------ |
-| Backend | DB-14 (#187, `enogueir`) · GAME-B-27 (#198, `enogueir`) · GAME-B-28 (#202, `enogueir`) · GAME-B-29 (BE+FE, antes `GAME-B-27`) · GAME-B-25 (BE+FE) · INF-16 (cada uno en su PC) |
+| Backend | GAME-B-29 (BE+FE, antes `GAME-B-27`) · GAME-B-25 (BE+FE) · INF-16 (cada uno en su PC) |
 | Frontend | GAME-F-11 (#196) · GAME-F-27 (#197) · GAME-F-30 (#204) · CLEAN-02 (#200) · CLEAN-03 (#205) · FE-14 (#206) · QA-04 |
 
 ### QA, documentación y cierre
@@ -124,7 +124,7 @@ _Ya cerradas en `main`: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAME-F-26` (#150
 | **Sin reparto individual** *(IA + quien esté libre)* | QA-04 · QA-06 · QA-07 · QA-08 · QA-11 · DB-12 · INF-01/08/12 |
 | **Los 4**           | QA-13 (prueba en 42) · QA-05 (≥2 PCs) · QA-10 · DOC-09 · DOC-02..07 (README, PR #179 abierta + edición de los 4) |
 
-⚠️ **Dependencias:** `DB-12` depende de `DB-14` · `GAME-B-25` cubre el motor compartido y consumo de la demo (con `GAME-B-26` ya en `main` #199) · `GAME-F-27` depende de `GAME-B-25` · `FE-06` (i18n) es la última tarea de código.
+⚠️ **Dependencias:** `DB-12` ya desbloqueada (`DB-14` ✅ `#208`) · `GAME-B-25` cubre el motor compartido y consumo de la demo (`GAME-B-26` ✅ `#199`) · `GAME-F-27` depende de `GAME-B-25` · `FE-06` (i18n) es la última tarea de código.
 
 ## Bloque 0
 
@@ -145,7 +145,7 @@ _Base reproducible + cerrar los bugs heredados._
 | DB-06 | ❌ | — | Arranque con `prisma migrate deploy` — _decisión: se sigue con `db push`_ | DB | S | DB-05 | — |
 | DB-07 | ✅ | enogueir | Script de reset de BD para dev (`make fclean`) que no dependa del volumen viejo | DB | XS | — | Rebuild limpio y rápido |
 | DB-13 | ✅ | enogueir | Limpiar el schema — **hecho (#140 y #155, issues #139 y #154):** fuera `Tournament`, `TournamentMatch`, `ChatMessage`, `Achievement` y `UserAchievement` con sus relaciones y seed (#140); eliminados `twoFaSecret` y `twoFaEnabled` del schema, `seed.mjs`, `user.mapper.ts` y `shared/src/users.ts` (#155). ⚠️ Avisar al equipo: `make clean-db && make` (o `make fclean && make`) tras el pull | DB | XS | — | El schema no tiene 2FA ni tablas sin uso y `make` arranca desde cero |
-| DB-14 | ⬜ | enogueir | Limpiar campos heredados de la base de datos (issue #187) — **alcance actualizado (06/12):** se mantienen `Match`, `MatchPlayer` y `StatsModule` como feature extra no reclamada; se eliminan `MatchPlayer.isWinner`, `GameMode` (`CLASSIC`/`TOURNAMENT` → `PUBLIC`/`PRIVATE`/`PRACTICE`) y `User.isOnline` (`toUserPublic` exige presencia en vivo). Va en el mismo PR que `GAME-B-27` (#198) y `GAME-B-28` (#202). ⚠️ Avisar al equipo: `make clean-db && make` tras el pull | DB, BE | S | DB-13 | El schema y el seed no tienen campos heredados ni duplicados, `make clean-db && make` levanta limpio y `make allcheck` pasa en verde |
+| DB-14 | ✅ | enogueir | Limpiar campos heredados de la base de datos (issue #187, PR #208): se mantienen `Match`, `MatchPlayer` y `StatsModule` como feature extra no reclamada; eliminados `MatchPlayer.isWinner`, `GameMode` actualizado a `PUBLIC`/`PRIVATE`/`PRACTICE` y eliminada columna `User.isOnline` (`toUserPublic` exige presencia en vivo). ⚠️ Equipo: ejecutar `make clean-db && make` tras el pull | DB, BE | S | DB-13 | El schema y el seed no tienen campos heredados ni duplicados, `make clean-db && make` levanta limpio y `make allcheck` pasa en verde |
 | INF-01 | ⬜ | — | Verificar toolchain local (Node 20+, pnpm, Docker) y anotar versiones | INFRA | XS | — | Versiones listas para el README (`DOC-02`) |
 | INF-02 | ✅ | ozamora- | Permisos de `node_modules` (volúmenes en compose, `9aaf857`); `build`, `typecheck`, `lint`, `test` en local | INFRA | S | INF-01 | `make allcheck` en verde |
 | INF-03 | ✅ | enogueir | `make` y `make dev` funcionan — _la documentación de ambos modos va en `DOC-02`_ | INFRA | XS | INF-02 | Ambos modos levantan |
@@ -414,7 +414,7 @@ _Al cerrar este bloque: los 7 Major validados en demo, los 5 Minor de bonus func
 
 ## Bloque 6
 
-_Revisión del juego del 27/11 y ajustes del 06/12 (lista `TASKS`). **06/12:** `SHR-09` (#203), `GAME-B-26` (#199), `GAME-F-28` y `GAME-F-29` (#207) cerradas; se añaden `GAME-B-27` (#198), `GAME-B-28` (#202), `GAME-B-29` (overtime `WALL`), `GAME-F-30` (#204), `CLEAN-02` (#200), `CLEAN-03` (#205) y `FE-14` (#206)._
+_Revisión del juego del 27/11 y ajustes del 06/12 (lista `TASKS`). **06/12:** `SHR-09` (#203), `GAME-B-26` (#199), `GAME-F-28`/`GAME-F-29` (#207) y `GAME-B-27`/`GAME-B-28` (#208) cerradas; quedan `GAME-B-29` (overtime `WALL`), `GAME-B-25`, `GAME-F-27`, `GAME-F-30` (#204), `CLEAN-02` (#200), `CLEAN-03` (#205) y `FE-14` (#206)._
 
 > "Sistema de comisiones" en las notas se lee como **sistema de colisiones**.
 
@@ -430,8 +430,8 @@ _Revisión del juego del 27/11 y ajustes del 06/12 (lista `TASKS`). **06/12:** `
 | GAME-B-24 | ✅ | ozamora- | **Símbolo nuevo para el borde:** terrenos y símbolos unificados (`.` `FLOOR`, `#` `WALL`, `O` `DESTRUCTIBLE`, `X` `INDESTRUCTIBLE`) en `shared`, backend y overtime (issue #173, (PR #177)) | BE | XS | — | El snapshot distingue el borde de los muros interiores |
 | GAME-B-25 | ⬜ | — | **Motor puro en `shared` (y consumo desde la demo)** _(recuperada de Extras el 06/12)_: extraer movimiento (con `GAME-B-26`), colisiones, explosiones con cadena y recogida de power-ups como funciones puras en `@transcendence/shared` usadas por el servidor y la demo de `RulesPage` | BE, FE | L | GAME-B-26 | El backend y la demo importan la lógica desde `shared/` sin cambiar el comportamiento y los specs pasan en verde |
 | GAME-B-26 | ✅ | raperez- | **Corrección de movimiento en esquinas (corner sliding)** y prioridades de entrada en `movement-system.ts`, `game.gateway.ts`, `keyboard.ts` y `demoPilot.ts` (issue #188, PR #199) | BE | S | — | Rozar la esquina de un pilar, caja o bomba desliza suavemente al jugador al pasillo sin atascarse ni atravesar muros |
-| GAME-B-27 | ⬜ | enogueir | **Guardar partidas terminadas en la BD** (issue #198, feature extra no reclamada; sustituye a `GAME-B-13` y `STAT-B-04`): `MatchRecorderService` guarda `Match`/`MatchPlayer` para humanos (sin `PRACTICE`/bots), `eliminatedAtMs` para resultado/posición, XP (`+40`/`+20`/`+5`), quita `MatchStatus`/`status`/`maxPlayers` y hace `finishedAt` obligatorio. Mismo PR que `DB-14` (#187) y `GAME-B-28` (#202) | DB, BE | M | DB-14 | Tras una partida real, `/me/stats` y `/me/matches` la devuelven con resultado, posición y XP correctos |
-| GAME-B-28 | ⬜ | enogueir | **Contar las kills de cada jugador** (issue #202, feature extra no reclamada): cada explosión recuerda al dueño de la bomba y suma kill en `MatchPlayer.kills` (suicidio, muerte súbita y desconexión no cuentan; en cadenas cuenta el dueño de la explosión que impacta). Mismo PR que `DB-14` (#187) y `GAME-B-27` (#198) | BE | S | GAME-B-27 | Tras una partida real, `GET /api/users/me/matches` muestra las kills correctas por jugador |
+| GAME-B-27 | ✅ | enogueir | **Guardar partidas terminadas en la BD** (issue #198, PR #208; feature extra no reclamada, sustituye a `GAME-B-13` y `STAT-B-04`): `MatchRecorderService` guarda `Match`/`MatchPlayer` para humanos (sin `PRACTICE`/bots), `eliminatedAtMs` para resultado/posición, XP (`+40`/`+20`/`+5`), quita `MatchStatus`/`status`/`maxPlayers` y hace `finishedAt` obligatorio | DB, BE | M | DB-14 | Tras una partida real, `/me/stats` y `/me/matches` la devuelven con resultado, posición y XP correctos |
+| GAME-B-28 | ✅ | enogueir | **Contar las kills de cada jugador** (issue #202, PR #208; feature extra no reclamada): cada explosión recuerda al dueño de la bomba y suma kill en `MatchPlayer.kills` (suicidio, muerte súbita y desconexión no cuentan; en cadenas cuenta el dueño de la explosión que impacta) | BE | S | GAME-B-27 | Tras una partida real, `GET /api/users/me/matches` muestra las kills correctas por jugador |
 | GAME-B-29 | ⬜ | — | **Overtime: `WALL` se superpone a todo (incluido `INDESTRUCTIBLE`)** *(antes `GAME-B-27`, renumerada por #198)*: en `overtime-system.ts` y `demoOvertime.ts`, sobrescribir también `INDESTRUCTIBLE` con `WALL` (saltando solo `WALL`); en `GameScene.ts`, colocar `wallLayer` en la última capa encima de todo; actualizar specs | BE, FE | XS | GAME-B-24 | Al cerrarse el overtime en partida y demo, el muro tapa mesas/pilares indestructibles y queda sobre todas las demás capas |
 | INF-16 | ⬜ | Los 4 | **`.env` propio sin `changeme`** (cada uno en su PC, no va en PR): contraseña de Postgres y `DATABASE_URL`, y credenciales de Google con callback `https://localhost:8443/...` (_variables sin uso de 42, GitHub y 2FA ya limpiadas de `.env.example` por `ozamora-` en (PR #162)_). Opcional: que `make` genere también `POSTGRES_PASSWORD` como hace con `JWT_SECRET`. ⚠️ Cambiar la contraseña de la BD obliga a `make fclean` | INFRA | XS | — | `grep changeme .env` no devuelve nada |
 | INF-17 | ✅ | enogueir, ozamora- | **Relink del Makefile:** stamps en `.make/` (ignorado por git y Docker) por imagen y `up`; si no hay cambios, un segundo `make` devuelve `Nothing to be done for 'all'` (issue #161, (PR #162)) | INFRA | S | — | `make` dos veces seguidas: la segunda no hace nada |
@@ -495,6 +495,7 @@ _No suman puntos. Se cogen solo si todo lo anterior está validado. En el README
 | QA-09 | ⬜ | ozamora- | Accesibilidad (QA final): teclado, lector y contraste (issue #121) — _extra; solo si sobra tiempo_ | QA | S | FE-07 | Sin bloqueos para teclado |
 | INF-14 | ⬜ | enogueir | Túnel con dominio fijo (p. ej. Cloudflare Tunnel) para registrar en Google una redirect URI que no dependa de la IP del PC | INFRA | M | QA-13 | Login con Google desde un PC que no es el servidor |
 | NOTIF-F-01 | ⬜ | — | Notificaciones globales con toasts (`sonner`, ya montado) para invitaciones y solicitudes fuera del lobby | FE | S | — | Una invitación se ve en cualquier vista |
+| GAME-F-31 | ⬜ | — | Pulido de fluidez de movimiento y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27`)*: en `PlayerSprite.ts`, margen de gracia (~100 ms) antes de volver a *idle* ante jitter de red, conservar la fase del ciclo al girar y evitar micro-giros de `directionFromDelta`; en `movement-system.ts`, si el *snap* de esquina de 4 px sigue notándose *twitchy*, cambiarlo por deslizamiento gradual en el eje perpendicular | FE, BE | S | GAME-B-26 | Giros en esquinas y animación de caminar fluidos sin micro-saltos ni parpadeos de dirección |
 | GAME-B-20 | ❌ | — | No reenviar el mapa completo en cada tick (deltas) — _opcional; en el README se explica que se manda el snapshot completo_ | RT | M | — | — |
 
 ### Descartados

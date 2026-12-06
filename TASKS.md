@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-06** con `main` @ `11c2526`, PRs mergeados (hasta `#207`) e issues (hasta `#206`).
+> **Sincronizado: 2026-12-06** con `main` @ `4bd73e8`, PRs mergeados (hasta `#208`) e issues (hasta `#206`).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -12,12 +12,6 @@
 
 ### Backend
 
-- [ ] **`DB-14` (`#187`, `enogueir`) · Limpiar campos heredados de la base de datos** (S) — se mantienen `Match`, `MatchPlayer` y `StatsModule` como feature extra (no reclamada). Eliminar lo heredado o duplicado: `MatchPlayer.isWinner`, migrar enum `GameMode` (`CLASSIC`/`TOURNAMENT` → `PUBLIC`/`PRIVATE`/`PRACTICE` sin default) y eliminar columna `User.isOnline` (presencia solo en memoria; `toUserPublic` exige presencia en vivo). ⚠️ Tras el merge, avisar al equipo para ejecutar `make clean-db && make` (o `make fclean && make`). *(Va en el mismo PR que `GAME-B-27` y `GAME-B-28`; desbloquea `DB-12`.)*
-  *Hecho cuando:* el schema y el seed no contienen campos heredados ni duplicados, `make clean-db && make` levanta limpio y `make allcheck` pasa en verde.
-- [ ] **`GAME-B-27` (`#198`, `enogueir`) · Guardar las partidas terminadas en la base de datos** (M, feature extra no reclamada) — nuevo `MatchRecorderService` en `stats` que guarda `Match` y `MatchPlayer` por jugador humano al acabar una partida (sin `PRACTICE` ni bots), con `eliminatedAtMs` para resultado (`WIN`/`DRAW`/`LOSS`) y posición, XP en la misma transacción (`+40` victoria, `+20` empate, `+5` derrota), eliminando `MatchStatus`, `status` y `maxPlayers` y haciendo `finishedAt` obligatorio. *(Mismo PR que `DB-14` `#187` y `GAME-B-28` `#202`.)*
-  *Hecho cuando:* tras una partida real, `GET /api/users/me/stats` y `GET /api/users/me/matches` la devuelven con resultado, posición y XP correctos.
-- [ ] **`GAME-B-28` (`#202`, `enogueir`) · Contar las kills de cada jugador** (S, feature extra no reclamada) — cada explosión recuerda al dueño de la bomba y asigna la kill en `MatchPlayer.kills` (suicidio, muerte súbita y desconexión no suman kill; en cadenas cuenta el dueño de la bomba cuya explosión impacta). Sin cambios de schema; con tests unitarios. *(Mismo PR que `DB-14` `#187` y `GAME-B-27` `#198`.)*
-  *Hecho cuando:* tras una partida real, `GET /api/users/me/matches` muestra las kills correctas por jugador.
 - [ ] **`GAME-B-29` *(antes `GAME-B-27`)* · Overtime: `WALL` se superpone a todo (incluido `INDESTRUCTIBLE`)** (XS, BE + FE) — en `backend/src/game/engine/overtime-system.ts` y `frontend/src/features/game/demo/demoOvertime.ts`, sobrescribir también las casillas `INDESTRUCTIBLE` con `WALL` durante la espiral (saltando solo las que ya sean `WALL`); además, en `frontend/src/features/game/pixi/GameScene.ts`, colocar `wallLayer` en la última capa (encima de `indestructibleLayer`, `powerUpLayer`, `bombLayer`, `playerLayer` y `explosionLayer`) para que los muros de cierre tapen cualquier capa. Actualizar specs (`overtime-system.spec.ts`, `demoOvertime.spec.ts`, `GameScene.spec.ts`).
   *Hecho cuando:* al cerrarse el overtime en partida real y demo, el muro cubre también las mesas/pilares indestructibles y se pinta siempre por encima de todas las demás capas.
 - [ ] **`GAME-B-25` · Motor puro en `shared` (y consumo desde la demo)** (L, BE + FE) — extraer a `@transcendence/shared` la lógica pura del motor (movimiento con `GAME-B-26`, colisiones, explosiones con cadena y recogida de power-ups) para que tanto el servidor como la demo de `RulesPage` ejecuten exactamente el mismo código.
@@ -78,7 +72,7 @@
   - `DOC-04`: Technical Stack justificado, Database Schema y Features List con responsables.
   - `DOC-05`: Modules — 7 Major (14) + 5 Minor (5) = 19, con justificación honesta (snapshot completo a 20 Hz, chat global en memoria solo en sala, `prisma db push`, rate limit y cabeceras en Nginx, OAuth en `localhost`, `"1 vs Bot"` solo como *Feature*).
   - `DOC-06`: Individual Contributions (un párrafo concreto por persona; **lo escribe cada uno**).
-- [ ] **Piezas técnicas para el README** — `DB-12` (ERD en Mermaid desde `backend/prisma/schema.prisma`, tras `DB-14`), `INF-01` (versiones de Node, pnpm y Docker), `INF-08` (tabla variable → servicio → obligatoria) e `INF-12` (HTTPS en local con certificados autofirmados).
+- [ ] **Piezas técnicas para el README** — `DB-12` (ERD en Mermaid desde `backend/prisma/schema.prisma`, **ya desbloqueada tras `#208`**), `INF-01` (versiones de Node, pnpm y Docker), `INF-08` (tabla variable → servicio → obligatoria) e `INF-12` (HTTPS en local con certificados autofirmados).
 - [ ] **`DOC-09` · Ensayo de defensa** — guion de 5–8 min + FAQ (OAuth en `localhost`, esquema Prisma limpio, snapshot a 20 Hz, Argon2id + cookie HttpOnly + CSP, `db push`) y quién explica cada módulo.
 - [ ] **`DOC-07` · Wiki** — `HOME.md` con el estado real y enlaces.
 
@@ -87,12 +81,13 @@
 ## 4. Solo si sobra tiempo *(0 puntos)*
 
 - **Stats (resto tras `GAME-B-27`/`GAME-B-28`):** `STAT-B-03` (`GET /api/leaderboard`) y `STAT-F-01..03` (`StatsPage` con datos reales, historial y leaderboard, y volver a mostrar el enlace `FE-11`).
-- **Otros:** `FE-07` (`#120`) + `QA-09` (`#121`) (accesibilidad con teclado), `NOTIF-F-01` (toasts globales), `INF-14` (túnel con dominio fijo), que `make` genere también `POSTGRES_PASSWORD` (`INF-16`).
+- **Otros:** `FE-07` (`#120`) + `QA-09` (`#121`) (accesibilidad con teclado), `NOTIF-F-01` (toasts globales), `GAME-F-31` (pulido de fluidez de movimiento/esquinas y dirección del sprite tras animación de caminar y `GAME-F-27`), `INF-14` (túnel con dominio fijo), que `make` genere también `POSTGRES_PASSWORD` (`INF-16`).
 
 ---
 
 ## Referencia — Cerrado recientemente
 
+- [x] **`DB-14` (`#187`) · `GAME-B-27` (`#198`) · `GAME-B-28` (`#202`)** — limpieza de campos heredados en Prisma (`MatchPlayer.isWinner`, `GameMode`, `User.isOnline`, `MatchStatus`/`status`/`maxPlayers`), persistencia de partidas terminadas con XP (`MatchRecorderService`) y conteo de kills por jugador (`MatchPlayer.kills`) — `enogueir` (`#208`, `4bd73e8`). ⚠️ Ejecutar `make clean-db && make` tras el pull.
 - [x] **`FE-04` (`#189`) · `CLEAN-01` (`#190`) · `FE-13` (`#191`) · `GAME-F-28` (`#192`) · `GAME-F-29` (`#193`) + limpieza i18n (`Refs #30`)** — error boundary global, limpieza de restos 2FA/`createLobby`/`.make/*`, logo en una sola línea, pantalla final unificada (partida, demo y espectador), demo pausada en `RulesPage` con botón "Empezar demo", `brand.ts` y `locales.spec.ts` — `ozamora-` (`#207`, `11c2526`).
 - [x] **`SHR-09` (`#201`)** — constantes de tiempos y límites centralizadas en `shared/src/timings.ts` y `shared/src/limits.ts` — `raperez-` (`#203`, `72752cc`).
 - [x] **`GAME-B-26` (`#188`)** — corrección de movimiento (corner sliding y prioridades de entrada) — `raperez-` (`#199`, `1c2cead`).
