@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-06** con `main` @ `4bd73e8`, PRs mergeados (hasta `#208`) e issues (hasta `#206`).
+> **Sincronizado: 2026-12-06** con `main` @ `fa45f5d`, PRs mergeados (hasta `#208`) e issues (hasta `#209`).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -10,8 +10,10 @@
 
 ## 1. Código
 
-### Backend
+### Backend / Infra
 
+- [ ] **`INF-19` (`enogueir`) · Evitar warnings falsos de lint en `make -j allcheck`** (XS, INFRA) — añadir `.NOTPARALLEL: allcheck` en el `Makefile` para que el lint no lea `shared/dist` mientras `build` lo recompila en paralelo (warnings falsos en `game-settings.ts` y `movement-system.ts`).
+  *Hecho cuando:* `make -j allcheck` ejecuta las comprobaciones en orden y pasa limpio sin warnings falsos.
 - [ ] **`GAME-B-29` *(antes `GAME-B-27`)* · Overtime: `WALL` se superpone a todo (incluido `INDESTRUCTIBLE`)** (XS, BE + FE) — en `backend/src/game/engine/overtime-system.ts` y `frontend/src/features/game/demo/demoOvertime.ts`, sobrescribir también las casillas `INDESTRUCTIBLE` con `WALL` durante la espiral (saltando solo las que ya sean `WALL`); además, en `frontend/src/features/game/pixi/GameScene.ts`, colocar `wallLayer` en la última capa (encima de `indestructibleLayer`, `powerUpLayer`, `bombLayer`, `playerLayer` y `explosionLayer`) para que los muros de cierre tapen cualquier capa. Actualizar specs (`overtime-system.spec.ts`, `demoOvertime.spec.ts`, `GameScene.spec.ts`).
   *Hecho cuando:* al cerrarse el overtime en partida real y demo, el muro cubre también las mesas/pilares indestructibles y se pinta siempre por encima de todas las demás capas.
 - [ ] **`GAME-B-25` · Motor puro en `shared` (y consumo desde la demo)** (L, BE + FE) — extraer a `@transcendence/shared` la lógica pura del motor (movimiento con `GAME-B-26`, colisiones, explosiones con cadena y recogida de power-ups) para que tanto el servidor como la demo de `RulesPage` ejecuten exactamente el mismo código.
@@ -35,7 +37,11 @@
   *Hecho cuando:* `features/game/` queda separado limpiamente por responsabilidad y `make allcheck` pasa en verde.
 - [ ] **`FE-14` (`#206`, `ozamora-`) · Traducción sin anglicismos en español e italiano** (XS–S) — eliminar anglicismos visibles en ES e IT (`SOCKET CONECTADO/CONNESSO`, `Potenciadores/Potenziamenti`, `Sala de espera/Sala d'attesa`, `Emparejamiento/Abbinamento`, roles/textos pendientes en `AboutUs`, `notFound`, `app.common`, `host` y reglas).
   *Hecho cuando:* ES e IT tienen tono natural y coherente sin anglicismos innecesarios, con `locales.spec.ts` y `make allcheck` en verde.
-- [ ] **`FE-06` (`#30`) · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado (incluyendo `FE-14` `#206` y las pantallas pendientes): buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas. *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ya hechos en `#207`.)*
+- [ ] **`STAT-F-01` (`#209`, `enogueir`) · `StatsPage` real y reactivación de `/stats`** (M, feature extra no reclamada; solo FE, backend listo en `#208`) — reactivar la ruta `/stats` en `App.tsx` y el enlace en `SideDrawer.tsx` (comentados en `FE-11`); construir `StatsPage.tsx` reutilizando/creando tokens en `layoutStyles.ts` + `index.css` consumiendo `/api/users/me/stats` (partidas, victorias, derrotas, empates, kills, winrate, XP — **sin mostrar `score`**, que siempre vale `0`) y `/api/users/me/matches` (historial paginado con modo, mapa, fechas, resultado, posición, kills y rivales), con estados de carga, sin partidas y error; traducciones EN/ES/IT y tests de la página. *(Opcional a criterio del implementador: mostrar stats en perfil público con `/api/users/:username/stats` y/o eliminar `MatchPlayer.score`.)*
+  *Hecho cuando:* `/stats` está accesible desde `SideDrawer`, muestra totales reales e historial paginado sin `score`, en EN/ES/IT, y pasan los tests + `make allcheck`.
+- [ ] **`USER-F-11` (`enogueir`) · Presencia en vivo (`friend:status`) en perfiles y lista de amigos** (XS–S, FE) — suscribir el perfil público (`ProfilePagePublic`) y la lista de amigos del perfil privado (`ProfilePagePrivate`) al evento `friend:status` del socket `/chat` (hoy solo el Lobby lo escucha) para que el indicador `online`/`offline`/`in_game` se actualice solo sin recargar.
+  *Hecho cuando:* al conectar, desconectar o entrar en partida un amigo en otro navegador, su estado cambia al instante en el perfil público y en la lista de amigos del perfil privado sin F5.
+- [ ] **`FE-06` (`#30`) · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado (incluyendo `FE-14` `#206`, `STAT-F-01` y las pantallas pendientes): buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas. *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ya hechos en `#207`.)*
   *Hecho cuando:* cambiar de idioma en caliente traduce todas las vistas, incluida la partida, y la preferencia sigue tras F5.
 
 ### Git y GitHub
@@ -78,10 +84,14 @@
 
 ---
 
-## 4. Solo si sobra tiempo *(0 puntos)*
+## 4. Solo si sobra tiempo *(0 puntos — ordenados de más a menos recomendados)*
 
-- **Stats (resto tras `GAME-B-27`/`GAME-B-28`):** `STAT-B-03` (`GET /api/leaderboard`) y `STAT-F-01..03` (`StatsPage` con datos reales, historial y leaderboard, y volver a mostrar el enlace `FE-11`).
-- **Otros:** `FE-07` (`#120`) + `QA-09` (`#121`) (accesibilidad con teclado), `NOTIF-F-01` (toasts globales), `GAME-F-31` (pulido de fluidez de movimiento/esquinas y dirección del sprite tras animación de caminar y `GAME-F-27`), `INF-14` (túnel con dominio fijo), que `make` genere también `POSTGRES_PASSWORD` (`INF-16`).
+1. **`NOTIF-F-01`** (FE, S) — toasts globales (`sonner`, ya montado) para invitaciones de sala y solicitudes de amistad fuera del Lobby *(alto impacto en demo 2 PCs, poco esfuerzo)*.
+2. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
+3. **`STAT-B-03` + `STAT-F-03`** (BE+FE, S+S) — `GET /api/leaderboard` y tabla de ranking en `StatsPage` con tu fila resaltada *(complemento opcional tras `STAT-F-01` `#209`)*.
+4. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
+5. **`FE-07` (`#120`) + `QA-09` (`#121`)** (FE+QA, M+S) — navegación completa por teclado y auditoría de accesibilidad *(descartada como prioridad el 30/11)*.
+6. **`INF-16` (opcional)** (INFRA, XS) — que `make` autogenere `POSTGRES_PASSWORD` como `JWT_SECRET` *(menos recomendable por riesgo de desincronizar volúmenes locales)*.
 
 ---
 

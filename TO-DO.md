@@ -2,7 +2,7 @@
 
 Índice rápido. Cada bloque mantiene el orden exacto del plan original.
 
-_Última limpieza: 2026-12-06. Cruzado con `main` @ `4bd73e8`, PRs mergeados (hasta #208), issues (hasta #206) y `git log`. Las tareas nuevas de la revisión del juego (`TASKS`) están en el [Bloque 6](#bloque-6)._
+_Última limpieza: 2026-12-06. Cruzado con `main` @ `fa45f5d`, PRs mergeados (hasta #208), issues (hasta #209) y `git log`. Las tareas nuevas de la revisión del juego (`TASKS`) están en el [Bloque 6](#bloque-6)._
 
 ## Leyenda
 
@@ -47,7 +47,7 @@ _Fuente de verdad: `SET-UP.md` §2. Total **19 = 14 mandatory + 5 bonus**._
 | Minor | ORM · i18n (3+ idiomas) · Game customization · Spectator mode · **OAuth 2.0 (Google)**                         | **5**  |
 | Extra | Ninguno. **Sin bonus de reserva**: si un bonus falla en la corrección, el total baja a 18                      | **0**  |
 
-**No se reclaman:** Game stats & match history (las partidas no se guardan en BD), Design system (hecho sobre shadcn, no es "custom-made"), AI Opponent (el bot es un muñeco estático). ~~2FA~~, ~~Torneos~~, ~~Gamificación~~, ~~Chat avanzado~~ y ~~Public API~~ descartados. En el README van como _Features_, nunca como _Modules_.
+**No se reclaman:** Game stats & match history (no se reclama en la evaluación; desde `#208` el backend sí guarda partidas reales, XP y kills como _feature extra_), Design system (hecho sobre shadcn, no es "custom-made"), AI Opponent (el bot es un muñeco estático). ~~2FA~~, ~~Torneos~~, ~~Gamificación~~, ~~Chat avanzado~~ y ~~Public API~~ descartados. En el README van como _Features_, nunca como _Modules_.
 
 ## Decisiones tomadas
 
@@ -64,7 +64,7 @@ _Acordadas por el equipo. Las tareas afectadas ya están reescritas en sus bloqu
 | Migraciones               | **No** se usan migraciones: se sigue con `prisma db push`. ⚠️ Tras borrar columnas o tablas, todos hacen `make fclean && make`                             | DB-05, DB-06, DB-13                                |
 | Bonus                     | **OAuth** sustituye a **Game stats** como 5.º bonus. Las stats quedan como extra "si sobra tiempo"                                                        | Puntos reclamados, Extras                          |
 | OAuth en la corrección    | Se demuestra en el **PC servidor por `localhost`** (Google no acepta IPs como redirect URI). Túnel con dominio fijo solo si sobra tiempo                   | QA-13, INF-14                                      |
-| Estadísticas              | Se **oculta** el enlace a la página de stats (hoy es estática)                                                                                            | FE-11                                              |
+| Estadísticas              | Se **reactiva** `StatsPage` como _feature extra_ no reclamada (`STAT-F-01`, asignada a `enogueir`): el backend ya guarda partidas reales, XP y kills y expone `/me/stats` y `/me/matches` (**#208**); la UI **no muestra `score`** (siempre vale `0`) | FE-11, GAME-B-27, GAME-B-28, STAT-F-01 |
 | Modo práctica             | El bot se queda **quieto**, pero en la UI se mantiene **"1 vs Bot"** (no se renombra a "muñeco de entrenamiento"; `AI-09` descartada ❌). No se reclama AI Opponent | AI-01, AI-06, AI-09                                |
 | Design system             | No se reclama (shadcn). `FE-02` sigue ✅ como tarea                                                                                                        | FE-02                                              |
 | Logros                    | Se eliminan del schema y del seed. **Hecho (#140)**                                                                                                       | DB-13                                              |
@@ -106,7 +106,7 @@ Orden dentro de cada persona: de arriba (más urgente) a abajo. **La lista de tr
 | Persona      | Tareas |
 | ------------ | ------ |
 | **raperez-** | LOBBY-B-07 🔍 · RT-08 + RT-F-02 🔍 |
-| **enogueir** | DOC-02 (PR #179 abierta) · DB-12 (ya desbloqueada) · INF-05/06/09 |
+| **enogueir** | STAT-F-01 (#209, `StatsPage` real, FE) · USER-F-11 (presencia en vivo en perfiles, FE) · INF-19 (`.NOTPARALLEL: allcheck`) · DOC-02 (PR #179 abierta) · DB-12 (ya desbloqueada) · INF-05/06/09 |
 
 ### Bloque 6 y tareas de código (06/12)
 
@@ -114,8 +114,8 @@ _Ya cerradas en `main`: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAME-F-26` (#150
 
 | Área | Tareas |
 | ---- | ------ |
-| Backend | GAME-B-29 (BE+FE, antes `GAME-B-27`) · GAME-B-25 (BE+FE) · INF-16 (cada uno en su PC) |
-| Frontend | GAME-F-11 (#196) · GAME-F-27 (#197) · GAME-F-30 (#204) · CLEAN-02 (#200) · CLEAN-03 (#205) · FE-14 (#206) · QA-04 |
+| Backend / Infra | INF-19 (`enogueir`) · GAME-B-29 (BE+FE, antes `GAME-B-27`) · GAME-B-25 (BE+FE) · INF-16 (cada uno en su PC) |
+| Frontend | STAT-F-01 (#209, `enogueir`) · USER-F-11 (`enogueir`) · GAME-F-11 (#196) · GAME-F-27 (#197) · GAME-F-30 (#204) · CLEAN-02 (#200) · CLEAN-03 (#205) · FE-14 (#206) · QA-04 |
 
 ### QA, documentación y cierre
 
@@ -436,6 +436,7 @@ _Revisión del juego del 27/11 y ajustes del 06/12 (lista `TASKS`). **06/12:** `
 | INF-16 | ⬜ | Los 4 | **`.env` propio sin `changeme`** (cada uno en su PC, no va en PR): contraseña de Postgres y `DATABASE_URL`, y credenciales de Google con callback `https://localhost:8443/...` (_variables sin uso de 42, GitHub y 2FA ya limpiadas de `.env.example` por `ozamora-` en (PR #162)_). Opcional: que `make` genere también `POSTGRES_PASSWORD` como hace con `JWT_SECRET`. ⚠️ Cambiar la contraseña de la BD obliga a `make fclean` | INFRA | XS | — | `grep changeme .env` no devuelve nada |
 | INF-17 | ✅ | enogueir, ozamora- | **Relink del Makefile:** stamps en `.make/` (ignorado por git y Docker) por imagen y `up`; si no hay cambios, un segundo `make` devuelve `Nothing to be done for 'all'` (issue #161, (PR #162)) | INFRA | S | — | `make` dos veces seguidas: la segunda no hace nada |
 | INF-18 | ✅ | enogueir | **Nginx re-resuelve `backend` y `frontend` tras un rebuild** (issue #159, PR #160 mergeada): `resolver 127.0.0.11` y `upstream` con `resolve` | INFRA | XS | — | Recrear `backend` y `frontend` sin reiniciar nginx no da 502 |
+| INF-19 | ⬜ | enogueir | **`make allcheck` seguro en paralelo:** añadir `.NOTPARALLEL: allcheck` en el `Makefile` para evitar warnings falsos de lint en `game-settings.ts` y `movement-system.ts` al ejecutar `make -j` (el lint lee `shared/dist` mientras se recompila) | INFRA | XS | — | `make -j allcheck` corre los checks en orden y pasa sin warnings falsos |
 
 ### Frontend
 
@@ -458,6 +459,8 @@ _Revisión del juego del 27/11 y ajustes del 06/12 (lista `TASKS`). **06/12:** `
 | CLEAN-02 | ⬜ | ozamora- | **Reorganizar carpetas de frontend por módulo y limpiar componente sin uso** (issue #200): mover `useLobbyStore` a `features/lobby/store/`, separar perfil a `features/profile/components/` (renombrar `ProfilePageUnkown.tsx` → `ProfilePageUnknown.tsx`) y eliminar `InviteFriendToLobbyForm.tsx` | FE | S | — | Imports actualizados, `make allcheck` en verde y cada módulo con su carpeta clara |
 | CLEAN-03 | ⬜ | ozamora- | **Reorganizar la capa React de `features/game`** (issue #205): dividir la capa React en `components/`, `overlays/`, `sidebar/` y `hud/` sin tocar PixiJS ni la demo | FE | S | — | Capa React de `features/game/` separada por responsabilidad y `make allcheck` en verde |
 | FE-14 | ⬜ | ozamora- | **Traducción sin anglicismos en español e italiano** (issue #206): traducir `SOCKET CONECTADO/CONNESSO`, `Potenciadores/Potenziamenti`, `Sala de espera/Sala d'attesa`, `Emparejamiento/Abbinamento` y completar textos pendientes en `AboutUs`, `notFound`, `app.common`, `host` y reglas | FE | XS | — | ES e IT sin anglicismos innecesarios, coherentes en toda la app y con `locales.spec.ts` + `make allcheck` en verde |
+| STAT-F-01 | ⬜ | enogueir | **`StatsPage` real y reactivación de `/stats`** (issue #209, _feature extra no reclamada; solo FE, BE ya listo en #208_): descomentar `/stats` en `App.tsx` y enlace en `SideDrawer.tsx`; construir `StatsPage.tsx` con tokens de `layoutStyles.ts` + `index.css` consumiendo `/api/users/me/stats` (totales, victorias, derrotas, empates, kills, winrate, XP — **sin mostrar `score`**) y `/api/users/me/matches` (historial paginado con modo, mapa, fechas, resultado, posición, kills y rivales) con estados de carga, vacío y error; traducciones EN/ES/IT y tests. _Opcional a criterio de `enogueir`:_ mostrar stats en perfil público con `/api/users/:username/stats` y/o quitar la columna `MatchPlayer.score` (siempre vale `0`) | FE | M | GAME-B-27, GAME-B-28 | `/stats` accesible desde `SideDrawer`, muestra datos reales e historial paginado sin `score`, en EN/ES/IT y con tests y `make allcheck` en verde |
+| USER-F-11 | ⬜ | enogueir | **Presencia en vivo en perfiles y lista de amigos:** suscribir el perfil público (`ProfilePagePublic`) y la lista de amigos del perfil privado (`ProfilePagePrivate`) a `friend:status` en `/chat` (hoy solo el Lobby escucha el evento) para actualizar `online`/`offline`/`in_game` en tiempo real sin recargar | FE | XS | USER-F-04 | Al conectar/desconectar o entrar en partida un amigo, su estado cambia al instante en perfiles y lista de amigos sin F5 |
 
 _La consola limpia es `QA-04`; la confirmación al abandonar es `GAME-F-17` (✅ #151)._
 
@@ -481,21 +484,22 @@ _No suman puntos. Se cogen solo si todo lo anterior está validado. En el README
 | STAT-B-01 | ✅ | enogueir, raperez- | Servicio de estadísticas con victorias, derrotas y **empates** (PRs #83 y #107) | BE | M | — | Cálculo correcto con datos de prueba |
 | STAT-B-02 | ✅ | enogueir | `GET /api/users/:username/stats`, `/me/stats` y `/me/matches` (PR #83) | BE | S | STAT-B-01 | Endpoints responden y paginan |
 | STAT-B-08 | ✅ | raperez- | Empate en BD y stats: `MatchPlayerResult.DRAW` (PR #107) | DB, BE | S | — | Un empate cuenta como empate |
-| STAT-F-05 | ✅ | ozamora- | `LevelProgress` en el perfil propio y público — _decidido no ponerlo en la navbar_ (el XP solo viene del seed) | FE | S | — | Barra de progreso visible |
-| GAME-B-13 | ❌ | — | _Sustituida el 06/12 por `GAME-B-27` (#198) y `GAME-B-28` (#202) en [Bloque 6](#bloque-6)_ | DB, BE | M | GAME-B-09 | Ver `GAME-B-27` y `GAME-B-28` |
+| STAT-F-05 | ✅ | ozamora- | `LevelProgress` en el perfil propio y público — _decidido no ponerlo en la navbar_ (desde #208 el XP ya se actualiza con partidas reales) | FE | S | — | Barra de progreso visible |
+| GAME-B-13 | ❌ | — | _Sustituida el 06/12 por `GAME-B-27` (#198) y `GAME-B-28` (#202) en [Bloque 6](#bloque-6) (✅ #208)_ | DB, BE | M | GAME-B-09 | Ver `GAME-B-27` y `GAME-B-28` |
 | STAT-B-03 | ⬜ | — | `GET /api/leaderboard` | BE | S | GAME-B-27 | Ranking con paginación |
-| STAT-B-04 | ❌ | — | _Absorbida el 06/12 por `GAME-B-27` (#198: +40 victoria, +20 empate, +5 derrota)_ | BE | S | GAME-B-27 | Ver `GAME-B-27` |
-| STAT-F-01..03 | ⬜ | — | `StatsPage` con datos reales y empates, historial paginado y leaderboard con tu fila resaltada (y volver a mostrar el enlace, `FE-11`) | FE | M | STAT-B-03 | Datos reales en la página |
+| STAT-B-04 | ❌ | — | _Absorbida el 06/12 por `GAME-B-27` (#198: +40 victoria, +20 empate, +5 derrota, ✅ #208)_ | BE | S | GAME-B-27 | Ver `GAME-B-27` |
+| STAT-F-01 | — | enogueir | _Promovida a [Bloque 6](#bloque-6): `StatsPage` real + reactivación de `/stats` y `SideDrawer` (sin mostrar `score`)_ | FE | M | GAME-B-27 | Ver [Bloque 6](#bloque-6) |
+| STAT-F-03 | ⬜ | — | Leaderboard en `StatsPage` con tu fila resaltada (requiere `STAT-B-03`) | FE | S | STAT-B-03, STAT-F-01 | Ranking visible con datos reales |
 
-### Otros extras (solo si sobra tiempo)
+### Otros extras (ordenados de más a menos recomendados si sobra tiempo)
 
 | ID     | Check | Login | Tarea | Capas | Est. | Depende de | Hecho cuando |
 | :----- | :---- | :---- | :---- | :---- | :---: | :--------- | :----------- |
-| FE-07 | 🟡 | ozamora- | Accesibilidad básica — navegación por teclado en drawer/dropdown (issue #120) — _decisión (30/11): no se considera necesaria la navegación con teclado; dejar para el final solo si sobra tiempo_ | FE | M | FE-02 | Se navega todo con teclado |
-| QA-09 | ⬜ | ozamora- | Accesibilidad (QA final): teclado, lector y contraste (issue #121) — _extra; solo si sobra tiempo_ | QA | S | FE-07 | Sin bloqueos para teclado |
-| INF-14 | ⬜ | enogueir | Túnel con dominio fijo (p. ej. Cloudflare Tunnel) para registrar en Google una redirect URI que no dependa de la IP del PC | INFRA | M | QA-13 | Login con Google desde un PC que no es el servidor |
-| NOTIF-F-01 | ⬜ | — | Notificaciones globales con toasts (`sonner`, ya montado) para invitaciones y solicitudes fuera del lobby | FE | S | — | Una invitación se ve en cualquier vista |
-| GAME-F-31 | ⬜ | — | Pulido de fluidez de movimiento y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27`)*: en `PlayerSprite.ts`, margen de gracia (~100 ms) antes de volver a *idle* ante jitter de red, conservar la fase del ciclo al girar y evitar micro-giros de `directionFromDelta`; en `movement-system.ts`, si el *snap* de esquina de 4 px sigue notándose *twitchy*, cambiarlo por deslizamiento gradual en el eje perpendicular | FE, BE | S | GAME-B-26 | Giros en esquinas y animación de caminar fluidos sin micro-saltos ni parpadeos de dirección |
+| NOTIF-F-01 | ⬜ | — | **1.° recomendado:** Notificaciones globales con toasts (`sonner`, ya montado) para invitaciones y solicitudes fuera del lobby _(alto impacto en demo 2 PCs, bajo esfuerzo)_ | FE | S | — | Una invitación se ve en cualquier vista |
+| GAME-F-31 | ⬜ | — | **2.° recomendado:** Pulido de fluidez de movimiento y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27`)*: en `PlayerSprite.ts`, margen de gracia (~100 ms) antes de volver a *idle* ante jitter de red, conservar la fase del ciclo al girar y evitar micro-giros de `directionFromDelta`; en `movement-system.ts`, si el *snap* de esquina de 4 px sigue notándose *twitchy*, cambiarlo por deslizamiento gradual en el eje perpendicular | FE, BE | S | GAME-B-26 | Giros en esquinas y animación de caminar fluidos sin micro-saltos ni parpadeos de dirección |
+| INF-14 | ⬜ | enogueir | **4.° recomendado** *(tras `STAT-B-03`/`STAT-F-03`)*: Túnel con dominio fijo (p. ej. Cloudflare Tunnel) para registrar en Google una redirect URI que no dependa de la IP del PC | INFRA | M | QA-13 | Login con Google desde un PC que no es el servidor |
+| FE-07 | 🟡 | ozamora- | **5.° recomendado:** Accesibilidad básica — navegación por teclado en drawer/dropdown (issue #120) — _decisión (30/11): no se considera necesaria la navegación con teclado; dejar para el final solo si sobra tiempo_ | FE | M | FE-02 | Se navega todo con teclado |
+| QA-09 | ⬜ | ozamora- | **5.° recomendado (con `FE-07`):** Accesibilidad (QA final): teclado, lector y contraste (issue #121) — _extra; solo si sobra tiempo_ | QA | S | FE-07 | Sin bloqueos para teclado |
 | GAME-B-20 | ❌ | — | No reenviar el mapa completo en cada tick (deltas) — _opcional; en el README se explica que se manda el snapshot completo_ | RT | M | — | — |
 
 ### Descartados

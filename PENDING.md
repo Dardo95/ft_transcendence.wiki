@@ -1,6 +1,6 @@
 # `ft_transcendence` — Guía de pendientes y cierre
 
-> **Estado sincronizado a 06/12/2026** con `main` @ `4bd73e8`, PRs mergeados (hasta `#208`) e issues (hasta `#206`).
+> **Estado sincronizado a 06/12/2026** con `main` @ `fa45f5d`, PRs mergeados (hasta `#208`) e issues (hasta `#209`).
 >
 > *Fuente de verdad de estados:* [[TO-DO]] · *Lista detallada por ID y bloques de ejecución:* [[TASKS]] · *Criterios de corrección:* [[SUBJECT]], [[EVAL]], [[SET-UP]].
 
@@ -18,7 +18,7 @@
 
 El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#146`–`#208` mergeados). Lo que falta, en este orden (lista detallada en [[TASKS]]):
 
-1. **Terminar el código:** backend (`GAME-B-29` overtime `WALL` encima de todo y `GAME-B-25` motor puro en `shared`) y frontend (`FE-08` `#194`, `FE-05` `#195`, `GAME-F-11` `#196`, `GAME-F-27` `#197`, `GAME-F-30` `#204`, `CLEAN-02` `#200`, `CLEAN-03` `#205`, `FE-14` `#206` y, la última, la pasada final de i18n `FE-06`). ⚠️ Tras el pull de `#208` (`DB-14`/`GAME-B-27`), ejecutar `make clean-db && make` (o `make fclean && make`).
+1. **Terminar el código:** backend/infra (`INF-19` `.NOTPARALLEL: allcheck`, `GAME-B-29` overtime `WALL` encima de todo y `GAME-B-25` motor puro en `shared`) y frontend (`STAT-F-01` `#209` y `USER-F-11` presencia en vivo en perfiles asignadas a `enogueir`, `FE-08` `#194`, `FE-05` `#195`, `GAME-F-11` `#196`, `GAME-F-27` `#197`, `GAME-F-30` `#204`, `CLEAN-02` `#200`, `CLEAN-03` `#205`, `FE-14` `#206` y, la última, la pasada final de i18n `FE-06`). ⚠️ Tras el pull de `#208` (`DB-14`/`GAME-B-27`), ejecutar `make clean-db && make` (o `make fclean && make`).
 2. **QA sobre el código final:** primero en local con `make` (seguridad, consola limpia, reconexión) y después la sesión en 42 con ≥2 PCs (clon limpio + OAuth, partida de 3–4 jugadores, espectador, checklist final).
 3. **Documentación:** completar y mergear el `README.md` (`DOC-02`..`06`, PR `#179` abierta por `enogueir`, pendiente de `DB-12` —ya desbloqueada tras `#208`— y contribuciones individuales) y ensayo de defensa (`DOC-09`).
 
@@ -51,8 +51,8 @@ El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#14
 > El detalle de cada tarea, con su *Hecho cuando*, está en [[TASKS]].
 
 ### 1. Código (primero)
-* **Backend:** `GAME-B-29` *(antes `GAME-B-27`)* (overtime `WALL` encima de todo, BE+FE) → `GAME-B-25` (motor puro en `shared` + demo). *(Ya mergeadas: `AUTH-B-18` y `USER-B-18` `#185`, `GAME-B-26` `#199`, `SHR-09` `#203`, `DB-14` + `GAME-B-27` + `GAME-B-28` `#208`.)*
-* **Frontend:** `FE-08` (`#194`, responsive) → `FE-05` (`#195`, carga y errores) → `GAME-F-11` (`#196`, overlay reconectando) → `GAME-F-27` (`#197`, predicción local) → `GAME-F-30` (`#204`, animación power-ups y sombra) → `CLEAN-02` (`#200`) y `CLEAN-03` (`#205`, reorganizar carpetas frontend/game) → `FE-14` (`#206`, sin anglicismos ES/IT) → `FE-06` (i18n final, la última). *(Ya mergeadas: `#186` lobby/colores/sidebar y `#207` con `FE-04`, `CLEAN-01`, `FE-13`, `GAME-F-28`, `GAME-F-29` + limpieza i18n.)*
+* **Backend / Infra:** `INF-19` (`enogueir`, `.NOTPARALLEL: allcheck` en `Makefile`) → `GAME-B-29` *(antes `GAME-B-27`)* (overtime `WALL` encima de todo, BE+FE) → `GAME-B-25` (motor puro en `shared` + demo). *(Ya mergeadas: `AUTH-B-18` y `USER-B-18` `#185`, `GAME-B-26` `#199`, `SHR-09` `#203`, `DB-14` + `GAME-B-27` + `GAME-B-28` `#208`.)*
+* **Frontend:** `STAT-F-01` (`#209`, `enogueir`, `StatsPage` real + reactivar `/stats`) → `USER-F-11` (`enogueir`, presencia en vivo en perfiles) → `FE-08` (`#194`, responsive) → `FE-05` (`#195`, carga y errores) → `GAME-F-11` (`#196`, overlay reconectando) → `GAME-F-27` (`#197`, predicción local) → `GAME-F-30` (`#204`, animación power-ups y sombra) → `CLEAN-02` (`#200`) y `CLEAN-03` (`#205`, reorganizar carpetas frontend/game) → `FE-14` (`#206`, sin anglicismos ES/IT) → `FE-06` (i18n final, la última). *(Ya mergeadas: `#186` lobby/colores/sidebar y `#207` con `FE-04`, `CLEAN-01`, `FE-13`, `GAME-F-28`, `GAME-F-29` + limpieza i18n.)*
 * **Git/GitHub:** enlace a GitHub Projects en `HOME.md` (`SHR-08`). *(Issue `#106` ya cerrada.)*
 
 ### 2. QA (con el código cerrado)
@@ -62,6 +62,8 @@ El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#14
 ### 3. Documentación (al final)
 * `README.md` (`DOC-02`..`06`, PR `#179` abierta por `enogueir`) con `DB-12` (tras `DB-14`), `INF-01`, `INF-08`, `INF-12`; las *Individual Contributions* las escribe cada uno.
 * `DOC-09`: guion de 5–8 min + FAQ y ensayo en equipo. `DOC-07`: `HOME.md` de la wiki.
+
+*(Nota sobre `MatchPlayer.score`: siempre vale `0`; queda a criterio de `enogueir` en `#209` `STAT-F-01` quitarla o dejarla sin mostrar en la UI.)*
 
 ---
 
