@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-06** con `main` @ `7c80ecb`, PRs mergeados (hasta `#182`) e issues (hasta `#176`).
+> **Sincronizado: 2026-12-06** con `main` @ `11c2526`, PRs mergeados (hasta `#207`) e issues (hasta `#206`).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -12,52 +12,41 @@
 
 ### Backend
 
-- [ ] **`AUTH-B-18` · JWT y cookie de 24 h fijas** (XS) — decidido el 04/12 (opción b). Quitar `JWT_EXPIRES_IN` de `backend/src/auth/auth.module.ts:25` y de `.env.example:11`; sacar la duración de una sola constante que usen `signOptions.expiresIn` y el `maxAge` de `backend/src/auth/auth-cookie.ts:12`.
-  *Hecho cuando:* `grep -r JWT_EXPIRES_IN` no encuentra nada y JWT y cookie caducan a las 24 h desde la misma constante.
-- [ ] **`USER-B-18` · Longitud máxima del username en el perfil** (XS) — en `backend/src/users/dto/update-profile.dto.ts:6`, cambiar `@MaxLength(64)` por `@MaxLength(USERNAME_MAX_LENGTH)` (20, de `@transcendence/shared`).
-  *Hecho cuando:* `PATCH /api/users/me` con un username de 21+ caracteres → 400.
-- [ ] **`DB-14` · Limpiar la base de datos de todo lo que no se va a usar** (S–M) — revisar `backend/prisma/schema.prisma`, `backend/prisma/seed.mjs` y el código asociado. Empezar eliminando lo claramente sin uso (`Match`, `MatchPlayer`, enums `MatchStatus`, `GameMode`, `MatchPlayerResult`, y `StatsModule`/`StatsPage` muertos si no se mantienen); dejar a criterio de quien la implemente qué hacer con los casos límite (`User.xp` / `LevelProgress` en perfiles y `User.isOnline` en Prisma frente a presencia en memoria). ⚠️ Tras borrar tablas o columnas, avisar al equipo para ejecutar `make clean-db && make` (o `make fclean && make`). *(Desbloquea `DB-12`.)*
-  *Hecho cuando:* el schema y el seed no contienen tablas ni campos muertos sin uso real, `make clean-db && make` levanta limpio y `make allcheck` pasa en verde.
-- [ ] **`GAME-B-26` · Corrección de movimiento en esquinas (corner sliding)** (S) — ampliar y mejorar la corrección de esquinas en `backend/src/game/engine/movement-system.ts` (hoy `MAX_CORNER_CORRECTION` es solo `4/64` px hacia el centro de la casilla) para que los personajes no se queden atorados al doblar esquinas junto a pilares, cajas o bombas, con tests en `movement-system.spec.ts`. *(Si se completa `GAME-B-25`, la demo la hereda automáticamente desde `@transcendence/shared`.)*
-  *Hecho cuando:* rozar la esquina de un pilar, caja o bomba desliza suavemente al jugador al pasillo sin bloquearse ni atravesar muros, y los specs pasan en verde.
-- [ ] **`GAME-B-27` · Overtime: `WALL` se superpone a todo (incluido `INDESTRUCTIBLE`)** (XS, BE + FE) — en `backend/src/game/engine/overtime-system.ts` y `frontend/src/features/game/demo/demoOvertime.ts`, sobrescribir también las casillas `INDESTRUCTIBLE` con `WALL` durante la espiral (saltando solo las que ya sean `WALL`); además, en `frontend/src/features/game/pixi/GameScene.ts`, colocar `wallLayer` en la última capa (encima de `indestructibleLayer`, `powerUpLayer`, `bombLayer`, `playerLayer` y `explosionLayer`) para que los muros de cierre tapen cualquier capa. Actualizar specs (`overtime-system.spec.ts`, `demoOvertime.spec.ts`, `GameScene.spec.ts`).
+- [ ] **`DB-14` (`#187`, `enogueir`) · Limpiar campos heredados de la base de datos** (S) — se mantienen `Match`, `MatchPlayer` y `StatsModule` como feature extra (no reclamada). Eliminar lo heredado o duplicado: `MatchPlayer.isWinner`, migrar enum `GameMode` (`CLASSIC`/`TOURNAMENT` → `PUBLIC`/`PRIVATE`/`PRACTICE` sin default) y eliminar columna `User.isOnline` (presencia solo en memoria; `toUserPublic` exige presencia en vivo). ⚠️ Tras el merge, avisar al equipo para ejecutar `make clean-db && make` (o `make fclean && make`). *(Va en el mismo PR que `GAME-B-27` y `GAME-B-28`; desbloquea `DB-12`.)*
+  *Hecho cuando:* el schema y el seed no contienen campos heredados ni duplicados, `make clean-db && make` levanta limpio y `make allcheck` pasa en verde.
+- [ ] **`GAME-B-27` (`#198`, `enogueir`) · Guardar las partidas terminadas en la base de datos** (M, feature extra no reclamada) — nuevo `MatchRecorderService` en `stats` que guarda `Match` y `MatchPlayer` por jugador humano al acabar una partida (sin `PRACTICE` ni bots), con `eliminatedAtMs` para resultado (`WIN`/`DRAW`/`LOSS`) y posición, XP en la misma transacción (`+40` victoria, `+20` empate, `+5` derrota), eliminando `MatchStatus`, `status` y `maxPlayers` y haciendo `finishedAt` obligatorio. *(Mismo PR que `DB-14` `#187` y `GAME-B-28` `#202`.)*
+  *Hecho cuando:* tras una partida real, `GET /api/users/me/stats` y `GET /api/users/me/matches` la devuelven con resultado, posición y XP correctos.
+- [ ] **`GAME-B-28` (`#202`, `enogueir`) · Contar las kills de cada jugador** (S, feature extra no reclamada) — cada explosión recuerda al dueño de la bomba y asigna la kill en `MatchPlayer.kills` (suicidio, muerte súbita y desconexión no suman kill; en cadenas cuenta el dueño de la bomba cuya explosión impacta). Sin cambios de schema; con tests unitarios. *(Mismo PR que `DB-14` `#187` y `GAME-B-27` `#198`.)*
+  *Hecho cuando:* tras una partida real, `GET /api/users/me/matches` muestra las kills correctas por jugador.
+- [ ] **`GAME-B-29` *(antes `GAME-B-27`)* · Overtime: `WALL` se superpone a todo (incluido `INDESTRUCTIBLE`)** (XS, BE + FE) — en `backend/src/game/engine/overtime-system.ts` y `frontend/src/features/game/demo/demoOvertime.ts`, sobrescribir también las casillas `INDESTRUCTIBLE` con `WALL` durante la espiral (saltando solo las que ya sean `WALL`); además, en `frontend/src/features/game/pixi/GameScene.ts`, colocar `wallLayer` en la última capa (encima de `indestructibleLayer`, `powerUpLayer`, `bombLayer`, `playerLayer` y `explosionLayer`) para que los muros de cierre tapen cualquier capa. Actualizar specs (`overtime-system.spec.ts`, `demoOvertime.spec.ts`, `GameScene.spec.ts`).
   *Hecho cuando:* al cerrarse el overtime en partida real y demo, el muro cubre también las mesas/pilares indestructibles y se pinta siempre por encima de todas las demás capas.
-- [ ] **`SHR-09` · Constantes de tiempos y límites en `shared`** (M, BE + FE) — centralizar en `@transcendence/shared` los tiempos de espera (cuenta atrás lobby 15 s, cuenta atrás partida 3 s, gracia de desconexión 30 s, gracia de presencia 1 s, cooldown chat 500 ms, aviso lobby 5 s, toasts, debounce búsqueda 300 ms) y los límites repetidos entre front y back (chat 500, jugadores 2–4, ajustes del lobby, email 254, avatar 2 MB, contraseña 128).
-  *Hecho cuando:* `grep` de esos valores solo los encuentra definidos en `shared/` y tanto backend como frontend los importan desde ahí.
 - [ ] **`GAME-B-25` · Motor puro en `shared` (y consumo desde la demo)** (L, BE + FE) — extraer a `@transcendence/shared` la lógica pura del motor (movimiento con `GAME-B-26`, colisiones, explosiones con cadena y recogida de power-ups) para que tanto el servidor como la demo de `RulesPage` ejecuten exactamente el mismo código.
   *Hecho cuando:* el backend y la demo importan la física/colisiones/explosiones desde `shared/`, el comportamiento es idéntico y todos los tests pasan en verde.
 
 ### Frontend
 
-- [ ] **`FE-04` · Error boundary global** (XS) — envolver las rutas de `frontend/src/App.tsx` con un `ErrorBoundary` mínimo (hoy no hay ninguno; la 404 ya existe desde `#125`). El diseño de la pantalla se decide al hacerlo, según cómo quede.
-  *Hecho cuando:* un error de render enseña una pantalla de error con botón para volver, nunca una página en blanco.
-- [ ] **`CLEAN-01` · Restos de 2FA y código muerto** (XS)
-  - Borrar el código comentado de 2FA en `frontend/src/features/auth/components/ProfilePagePrivate.tsx` (`:113-115` y `:332-334`).
-  - Borrar las claves `twoFactor`, `twoFactorEnabled` y `twoFactorDisabled` en `frontend/src/locales/{en,es,it}/profile.ts`.
-  - Borrar `createLobby` sin uso en `frontend/src/features/chat/store/useLobbyStore.ts` (`:36` y `:176`).
-  - Quitar la línea redundante `.make/*` de `.gitignore` (ya está `.make/`).
-  *Hecho cuando:* `grep -rn "twoFactor\|createLobby" frontend/src` no encuentra nada y `make allcheck` sigue en verde.
-- [ ] **`FE-13` · Conectar el logo en una sola línea** (XS) — `frontend/src/assets/ui_logo_line.svg` ya se añadió en `#182`, pero `Header.tsx:26` y `HeaderPublic.tsx:2` todavía importan `ui_logo.svg`. Conectarlo donde corresponda y comprobar también `LandingPage.tsx`.
-  *Hecho cuando:* el logo en una línea se muestra en las cabeceras y no se parte en ningún ancho.
-- [ ] **`GAME-F-28` · Unificar mensajes finales de ganador (partida, demo y espectador)** (XS) — unificar `endScreen.ts`, `GameEngine.ts` y `EndScreenOverlay.tsx` en los 3 modos (EN/ES/IT): si gana el jugador local → `"¡Ganaste!"` / `"You win"`; si gana otro jugador o bot → nombrar al ganador (`"Ganó <nombre>"`) con subtítulo de derrota opcional si eras jugador; si hay empate → `"Empate"` / `"Draw"`.
-  *Hecho cuando:* demo, partida real y espectador comparten el mismo criterio y formato de pantalla final en los 3 idiomas.
-- [ ] **`GAME-F-29` · Botón "Empezar demo" antes de arrancar en `RulesPage`** (S) — hoy `<GameViewport demo />` en `RulesPage.tsx:285` arranca solo al cargar la página mientras se leen las reglas. Mostrar el tablero visible en pausa (sin arrancar bots, sin cuenta atrás ni capturar teclas) con un overlay encima y un botón `"Empezar demo"` (EN/ES/IT); al pulsarlo, empieza la cuenta atrás `3-2-1-GO!` y la demo.
-  *Hecho cuando:* entrar en `RulesPage` muestra el tablero pausado con overlay y no mueve nada ni intercepta teclas hasta pulsar `"Empezar demo"`.
-- [ ] **`FE-08` · Responsive** (S) — revisar en Chrome DevTools (escritorio, tablet y móvil) landing, login/registro, lobby, perfil, amigos, partida, espectador y Rules, y corregir los desbordes horizontales.
+- [ ] **`FE-08` (`#194`, `ozamora-`) · Responsive** (S) — revisar en Chrome DevTools (escritorio, tablet y móvil) landing, login/registro, lobby, perfil, amigos, partida, espectador y Rules, y corregir los desbordes horizontales.
   *Hecho cuando:* ninguna pantalla tiene scroll horizontal en al menos 2 tamaños (`EVAL.md`).
-- [ ] **`FE-05` · Estados de carga y errores** (S) — revisar en el navegador las vistas que no cubrió `#141` (lobby, partida, espectador, Rules) y que ninguna acción deje la UI colgada.
+- [ ] **`FE-05` (`#195`, `ozamora-`) · Estados de carga y errores** (S) — revisar en el navegador las vistas que no cubrió `#141` (lobby, partida, espectador, Rules) y que ninguna acción deje la UI colgada.
   *Hecho cuando:* cada acción con red enseña carga y, si falla, un error traducido.
-- [ ] **`GAME-F-11` · Overlay de "reconectando…"** (S) — mostrar un overlay claro en partida durante una caída temporal de red/socket mientras se reconecta dentro de la ventana de gracia (`RT-08` / `GAME-B-14`).
+- [ ] **`GAME-F-11` (`#196`, `ozamora-`) · Overlay de "reconectando…"** (S) — mostrar un overlay claro en partida durante una caída temporal de red/socket mientras se reconecta dentro de la ventana de gracia (`RT-08` / `GAME-B-14`).
   *Hecho cuando:* al perder conexión en partida aparece el aviso traducido y desaparece al recuperar el snapshot.
-- [ ] **`GAME-F-27` · Predicción local y reconciliación de movimiento** (L, FE + RT, depende de `GAME-B-25`) — añadir número de secuencia al input y aplicar predicción local del jugador propio con la lógica de `GAME-B-25` + reconciliación con el snapshot del servidor (hoy solo hay interpolación).
+- [ ] **`GAME-F-27` (`#197`, `ozamora-`) · Predicción local y reconciliación de movimiento** (L, FE + RT, depende de `GAME-B-25`) — añadir número de secuencia al input y aplicar predicción local del jugador propio con la lógica de `GAME-B-25` + reconciliación con el snapshot del servidor (hoy solo hay interpolación).
   *Hecho cuando:* el jugador propio responde al instante al teclado sin saltos ni desync con el servidor.
-- [ ] **`FE-06` · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado: buscar textos fijos fuera de `locales/` y claves que falten en EN/ES/IT (incluidos `GAME-F-28`, `GAME-F-29`, `GAME-F-11`, `#150`, `#151`, `#166`, `#177`, `#182` y `feat/frontend-ui`) y traducirlos.
+- [ ] **`GAME-F-30` (`#204`, `ozamora-`) · Animación de power-ups y sombra animada de jugadores en partida** (S) — módulo puro de animaciones en `frontend/src/features/game/` (sin alocaciones por frame, con tests Vitest); en `PowerUpLayer.ts`, flote vertical suave (`±2.5px`), sombra elíptica y halo/borde sutil respirando por tipo; en `PlayerSprite.ts`, sombra elíptica animada bajo los pies al moverse/en reposo.
+  *Hecho cuando:* los power-ups flotan y respiran suavemente, los jugadores tienen sombra animada en partida y demo, y se mantienen 60 FPS con `make allcheck` en verde.
+- [ ] **`CLEAN-02` (`#200`, `ozamora-`) · Reorganizar carpetas de frontend por módulo y limpiar componente sin uso** (S) — mover `useLobbyStore` (+ spec) a `features/lobby/store/`, separar componentes de perfil a `features/profile/components/` corrigiendo `ProfilePageUnkown.tsx` → `ProfilePageUnknown.tsx`, y eliminar `InviteFriendToLobbyForm.tsx` sin uso (y claves huérfanas validadas por `locales.spec.ts`).
+  *Hecho cuando:* todos los imports están actualizados, `make allcheck` pasa en verde y cada módulo tiene su carpeta clara en `frontend/src/features/`.
+- [ ] **`CLEAN-03` (`#205`, `ozamora-`) · Reorganizar la capa React de `features/game`** (S) — dividir la capa React de `frontend/src/features/game/` por responsabilidad (`components/`, `overlays/`, `sidebar/` y `hud/`) sin tocar las carpetas de PixiJS ni de la demo.
+  *Hecho cuando:* `features/game/` queda separado limpiamente por responsabilidad y `make allcheck` pasa en verde.
+- [ ] **`FE-14` (`#206`, `ozamora-`) · Traducción sin anglicismos en español e italiano** (XS–S) — eliminar anglicismos visibles en ES e IT (`SOCKET CONECTADO/CONNESSO`, `Potenciadores/Potenziamenti`, `Sala de espera/Sala d'attesa`, `Emparejamiento/Abbinamento`, roles/textos pendientes en `AboutUs`, `notFound`, `app.common`, `host` y reglas).
+  *Hecho cuando:* ES e IT tienen tono natural y coherente sin anglicismos innecesarios, con `locales.spec.ts` y `make allcheck` en verde.
+- [ ] **`FE-06` (`#30`) · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado (incluyendo `FE-14` `#206` y las pantallas pendientes): buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas. *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ya hechos en `#207`.)*
   *Hecho cuando:* cambiar de idioma en caliente traduce todas las vistas, incluida la partida, y la preferencia sigue tras F5.
 
 ### Git y GitHub
 
-- [ ] **Cerrar la issue `#106`** — resuelta en `#144` y `#153` (acordado el 04/12).
-- [ ] **`SHR-08` · Enlace al tablero de GitHub Projects** en `wiki/HOME.md`.
+- [ ] **`SHR-08` · Enlace al tablero de GitHub Projects** en `wiki/HOME.md`. *(Issue `#106` ya cerrada.)*
 
 ---
 
@@ -83,7 +72,7 @@
 
 ## 3. Documentación *(al final)*
 
-- [ ] **`README.md` (`DOC-02`..`DOC-06`)** — en inglés, primera línea exacta en cursiva: `*This project has been created as part of the 42 curriculum by brivera, raperez-, enogueir, ozamora-.*`, con las secciones obligatorias de `SUBJECT.md` Cap. VI:
+- [ ] **`README.md` (`DOC-02`..`DOC-06`, `#178`, PR `#179` abierta por `enogueir`)** — en inglés, primera línea exacta en cursiva: `*This project has been created as part of the 42 curriculum by brivera, raperez-, enogueir, ozamora-.*`, con las secciones obligatorias de `SUBJECT.md` Cap. VI:
   - `DOC-02`: Description, Instructions (prerrequisitos, `.env`, `make`, `make dev`), Resources y uso de IA.
   - `DOC-03`: Team Information (PO `brivera`, PM `ozamora-`, Tech Lead `enogueir`, Full Stack `raperez-`) y Project Management (metodología, convenciones, GitHub Issues/Projects, Discord/WhatsApp).
   - `DOC-04`: Technical Stack justificado, Database Schema y Features List con responsables.
@@ -97,12 +86,18 @@
 
 ## 4. Solo si sobra tiempo *(0 puntos)*
 
-- **Stats:** `GAME-B-13` (guardar partidas), `STAT-B-03/04`, `STAT-F-01..03`. *(A revisar si `DB-14` elimina `Match`/`MatchPlayer` y `StatsModule`.)*
+- **Stats (resto tras `GAME-B-27`/`GAME-B-28`):** `STAT-B-03` (`GET /api/leaderboard`) y `STAT-F-01..03` (`StatsPage` con datos reales, historial y leaderboard, y volver a mostrar el enlace `FE-11`).
 - **Otros:** `FE-07` (`#120`) + `QA-09` (`#121`) (accesibilidad con teclado), `NOTIF-F-01` (toasts globales), `INF-14` (túnel con dominio fijo), que `make` genere también `POSTGRES_PASSWORD` (`INF-16`).
 
 ---
 
 ## Referencia — Cerrado recientemente
+
+- [x] **`FE-04` (`#189`) · `CLEAN-01` (`#190`) · `FE-13` (`#191`) · `GAME-F-28` (`#192`) · `GAME-F-29` (`#193`) + limpieza i18n (`Refs #30`)** — error boundary global, limpieza de restos 2FA/`createLobby`/`.make/*`, logo en una sola línea, pantalla final unificada (partida, demo y espectador), demo pausada en `RulesPage` con botón "Empezar demo", `brand.ts` y `locales.spec.ts` — `ozamora-` (`#207`, `11c2526`).
+- [x] **`SHR-09` (`#201`)** — constantes de tiempos y límites centralizadas en `shared/src/timings.ts` y `shared/src/limits.ts` — `raperez-` (`#203`, `72752cc`).
+- [x] **`GAME-B-26` (`#188`)** — corrección de movimiento (corner sliding y prioridades de entrada) — `raperez-` (`#199`, `1c2cead`).
+- [x] **`feat/frontend-ui`** — rediseño de `LobbyStatusCard` y `GameModeSelector`, selector de color de personaje sincronizado, botón "Empezar ya" en matchmaking público, refactor `GameSidebar` (`GsbPlayers`/`GsbStats`/`GsbLegend`), fondo mosaico y power-ups en leyenda/Rules — `ozamora-` (`#186`, `88f6922`).
+- [x] **`AUTH-B-18` (`#183`) · `USER-B-18` (`#184`)** — JWT y cookie 24 h fijos desde una sola constante (fuera `JWT_EXPIRES_IN`) y límite `USERNAME_MAX_LENGTH` en `UpdateProfileDto` — `enogueir` (`#185`, `4b083a5`).
 
 - [x] **`LOBBY-B-05`** — desconexión en sala libera slot y estado para el resto, con tests e2e (`chat.gateway.e2e-spec.ts`) — `raperez-` (`#181`, `4587ad8`).
 - [x] **`LOBBY-F-05` + `feat/f-game-assets`** — miniaturas por mapa (`map1/2/3_lobby.png`), sprites direccionales, explosiones direccionales, decoración de mesas y `ui_logo_line.svg` — `brivera` (`#182`, `f99e236`).
