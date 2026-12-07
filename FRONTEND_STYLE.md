@@ -3,7 +3,7 @@
 
 Juego web tipo Bomberman con temática de cocina industrial. Los chefs compiten usando ollas a presión que sueltan vapor. El mapa tiene mesas de acero inoxidables (irrompibles) y cajas de provisiones (rompibles) que sueltan café espresso (velocidad), fuego (alcance de vapor) y ollas extra.
 
-- **Idea de Estética:** Dark industrial bistro (negro, gris acero, marrón claro madera y acentos de fuego rojo/naranja/ámbar) con vapor sutil subiendo de fondo (blur + gris transparente)
+- **Idea de Estética:** Custom Dark Theme (negro, gris acero, marrón claro madera y acentos de fuego rojo/naranja/ámbar) con vapor sutil subiendo de fondo (blur + gris transparente)
   - Texto blanco
   - Fondo negro
   - Paneles gris acero, con borde más claro

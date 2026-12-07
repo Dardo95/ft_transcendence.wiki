@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-06** con `main` @ `fa45f5d`, PRs mergeados (hasta `#208`) e issues (hasta `#209`).
+> **Sincronizado: 2026-12-07** con `main` @ `de94557`, PRs mergeados (hasta `#213`), PR `#214` abierta e issues (hasta `#211`).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -12,7 +12,7 @@
 
 ### Backend / Infra
 
-- [ ] **`INF-19` (`enogueir`) · Evitar warnings falsos de lint en `make -j allcheck`** (XS, INFRA) — añadir `.NOTPARALLEL: allcheck` en el `Makefile` para que el lint no lea `shared/dist` mientras `build` lo recompila en paralelo (warnings falsos en `game-settings.ts` y `movement-system.ts`).
+- [ ] **`INF-19` (`#211`, `enogueir`) · Evitar warnings falsos de lint en `make -j allcheck`** (XS, INFRA) — añadir `.NOTPARALLEL: allcheck` en el `Makefile` para que el lint no lea `shared/dist` mientras `build` lo recompila en paralelo (warnings falsos en `game-settings.ts` y `movement-system.ts`).
   *Hecho cuando:* `make -j allcheck` ejecuta las comprobaciones en orden y pasa limpio sin warnings falsos.
 - [ ] **`GAME-B-29` *(antes `GAME-B-27`)* · Overtime: `WALL` se superpone a todo (incluido `INDESTRUCTIBLE`)** (XS, BE + FE) — en `backend/src/game/engine/overtime-system.ts` y `frontend/src/features/game/demo/demoOvertime.ts`, sobrescribir también las casillas `INDESTRUCTIBLE` con `WALL` durante la espiral (saltando solo las que ya sean `WALL`); además, en `frontend/src/features/game/pixi/GameScene.ts`, colocar `wallLayer` en la última capa (encima de `indestructibleLayer`, `powerUpLayer`, `bombLayer`, `playerLayer` y `explosionLayer`) para que los muros de cierre tapen cualquier capa. Actualizar specs (`overtime-system.spec.ts`, `demoOvertime.spec.ts`, `GameScene.spec.ts`).
   *Hecho cuando:* al cerrarse el overtime en partida real y demo, el muro cubre también las mesas/pilares indestructibles y se pinta siempre por encima de todas las demás capas.
@@ -21,27 +21,19 @@
 
 ### Frontend
 
-- [ ] **`FE-08` (`#194`, `ozamora-`) · Responsive** (S) — revisar en Chrome DevTools (escritorio, tablet y móvil) landing, login/registro, lobby, perfil, amigos, partida, espectador y Rules, y corregir los desbordes horizontales.
-  *Hecho cuando:* ninguna pantalla tiene scroll horizontal en al menos 2 tamaños (`EVAL.md`).
-- [ ] **`FE-05` (`#195`, `ozamora-`) · Estados de carga y errores** (S) — revisar en el navegador las vistas que no cubrió `#141` (lobby, partida, espectador, Rules) y que ninguna acción deje la UI colgada.
-  *Hecho cuando:* cada acción con red enseña carga y, si falla, un error traducido.
-- [ ] **`GAME-F-11` (`#196`, `ozamora-`) · Overlay de "reconectando…"** (S) — mostrar un overlay claro en partida durante una caída temporal de red/socket mientras se reconecta dentro de la ventana de gracia (`RT-08` / `GAME-B-14`).
-  *Hecho cuando:* al perder conexión en partida aparece el aviso traducido y desaparece al recuperar el snapshot.
 - [ ] **`GAME-F-27` (`#197`, `ozamora-`) · Predicción local y reconciliación de movimiento** (L, FE + RT, depende de `GAME-B-25`) — añadir número de secuencia al input y aplicar predicción local del jugador propio con la lógica de `GAME-B-25` + reconciliación con el snapshot del servidor (hoy solo hay interpolación).
   *Hecho cuando:* el jugador propio responde al instante al teclado sin saltos ni desync con el servidor.
-- [ ] **`GAME-F-30` (`#204`, `ozamora-`) · Animación de power-ups y sombra animada de jugadores en partida** (S) — módulo puro de animaciones en `frontend/src/features/game/` (sin alocaciones por frame, con tests Vitest); en `PowerUpLayer.ts`, flote vertical suave (`±2.5px`), sombra elíptica y halo/borde sutil respirando por tipo; en `PlayerSprite.ts`, sombra elíptica animada bajo los pies al moverse/en reposo.
+- [ ] **`GAME-F-30` (`#204`, `ozamora-`, `brivera`) · Animación de power-ups y sombra animada de jugadores en partida** (S) — módulo puro de animaciones en `frontend/src/features/game/` (sin alocaciones por frame, con tests Vitest); en `PowerUpLayer.ts`, flote vertical suave (`±2.5px`), sombra elíptica y halo/borde sutil respirando por tipo; en `PlayerSprite.ts`, sombra elíptica animada bajo los pies al moverse/en reposo.
   *Hecho cuando:* los power-ups flotan y respiran suavemente, los jugadores tienen sombra animada en partida y demo, y se mantienen 60 FPS con `make allcheck` en verde.
 - [ ] **`CLEAN-02` (`#200`, `ozamora-`) · Reorganizar carpetas de frontend por módulo y limpiar componente sin uso** (S) — mover `useLobbyStore` (+ spec) a `features/lobby/store/`, separar componentes de perfil a `features/profile/components/` corrigiendo `ProfilePageUnkown.tsx` → `ProfilePageUnknown.tsx`, y eliminar `InviteFriendToLobbyForm.tsx` sin uso (y claves huérfanas validadas por `locales.spec.ts`).
   *Hecho cuando:* todos los imports están actualizados, `make allcheck` pasa en verde y cada módulo tiene su carpeta clara en `frontend/src/features/`.
 - [ ] **`CLEAN-03` (`#205`, `ozamora-`) · Reorganizar la capa React de `features/game`** (S) — dividir la capa React de `frontend/src/features/game/` por responsabilidad (`components/`, `overlays/`, `sidebar/` y `hud/`) sin tocar las carpetas de PixiJS ni de la demo.
   *Hecho cuando:* `features/game/` queda separado limpiamente por responsabilidad y `make allcheck` pasa en verde.
-- [ ] **`FE-14` (`#206`, `ozamora-`) · Traducción sin anglicismos en español e italiano** (XS–S) — eliminar anglicismos visibles en ES e IT (`SOCKET CONECTADO/CONNESSO`, `Potenciadores/Potenziamenti`, `Sala de espera/Sala d'attesa`, `Emparejamiento/Abbinamento`, roles/textos pendientes en `AboutUs`, `notFound`, `app.common`, `host` y reglas).
-  *Hecho cuando:* ES e IT tienen tono natural y coherente sin anglicismos innecesarios, con `locales.spec.ts` y `make allcheck` en verde.
 - [ ] **`STAT-F-01` (`#209`, `enogueir`) · `StatsPage` real y reactivación de `/stats`** (M, feature extra no reclamada; solo FE, backend listo en `#208`) — reactivar la ruta `/stats` en `App.tsx` y el enlace en `SideDrawer.tsx` (comentados en `FE-11`); construir `StatsPage.tsx` reutilizando/creando tokens en `layoutStyles.ts` + `index.css` consumiendo `/api/users/me/stats` (partidas, victorias, derrotas, empates, kills, winrate, XP — **sin mostrar `score`**, que siempre vale `0`) y `/api/users/me/matches` (historial paginado con modo, mapa, fechas, resultado, posición, kills y rivales), con estados de carga, sin partidas y error; traducciones EN/ES/IT y tests de la página. *(Opcional a criterio del implementador: mostrar stats en perfil público con `/api/users/:username/stats` y/o eliminar `MatchPlayer.score`.)*
   *Hecho cuando:* `/stats` está accesible desde `SideDrawer`, muestra totales reales e historial paginado sin `score`, en EN/ES/IT, y pasan los tests + `make allcheck`.
-- [ ] **`USER-F-11` (`enogueir`) · Presencia en vivo (`friend:status`) en perfiles y lista de amigos** (XS–S, FE) — suscribir el perfil público (`ProfilePagePublic`) y la lista de amigos del perfil privado (`ProfilePagePrivate`) al evento `friend:status` del socket `/chat` (hoy solo el Lobby lo escucha) para que el indicador `online`/`offline`/`in_game` se actualice solo sin recargar.
+- [ ] **`USER-F-11` (`#210`, `enogueir`) · Presencia en vivo (`friend:status`) en perfiles y lista de amigos** (XS–S, FE) — suscribir el perfil público (`ProfilePagePublic`) y la lista de amigos del perfil privado (`ProfilePagePrivate`) al evento `friend:status` del socket `/chat` (hoy solo el Lobby lo escucha) para que el indicador `online`/`offline`/`in_game` se actualice solo sin recargar.
   *Hecho cuando:* al conectar, desconectar o entrar en partida un amigo en otro navegador, su estado cambia al instante en el perfil público y en la lista de amigos del perfil privado sin F5.
-- [ ] **`FE-06` (`#30`) · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado (incluyendo `FE-14` `#206`, `STAT-F-01` y las pantallas pendientes): buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas. *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ya hechos en `#207`.)*
+- [ ] **`FE-06` · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado (incluyendo `STAT-F-01` y vistas finales): buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas. *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ✅ en `#207`; `FE-14` `#206` sin anglicismos ES/IT ✅ en `#213`; issue `#30` cerrada.)*
   *Hecho cuando:* cambiar de idioma en caliente traduce todas las vistas, incluida la partida, y la preferencia sigue tras F5.
 
 ### Git y GitHub
@@ -86,16 +78,18 @@
 
 ## 4. Solo si sobra tiempo *(0 puntos — ordenados de más a menos recomendados)*
 
-1. **`NOTIF-F-01`** (FE, S) — toasts globales (`sonner`, ya montado) para invitaciones de sala y solicitudes de amistad fuera del Lobby *(alto impacto en demo 2 PCs, poco esfuerzo)*.
-2. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
-3. **`STAT-B-03` + `STAT-F-03`** (BE+FE, S+S) — `GET /api/leaderboard` y tabla de ranking en `StatsPage` con tu fila resaltada *(complemento opcional tras `STAT-F-01` `#209`)*.
-4. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
-5. **`FE-07` (`#120`) + `QA-09` (`#121`)** (FE+QA, M+S) — navegación completa por teclado y auditoría de accesibilidad *(descartada como prioridad el 30/11)*.
-6. **`INF-16` (opcional)** (INFRA, XS) — que `make` autogenere `POSTGRES_PASSWORD` como `JWT_SECRET` *(menos recomendable por riesgo de desincronizar volúmenes locales)*.
+1. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
+2. **`STAT-B-03` + `STAT-F-03`** (BE+FE, S+S) — `GET /api/leaderboard` y tabla de ranking en `StatsPage` con tu fila resaltada *(complemento opcional tras `STAT-F-01` `#209`)*.
+3. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
+4. **`INF-16` (opcional)** (INFRA, XS) — que `make` autogenere `POSTGRES_PASSWORD` como `JWT_SECRET` *(menos recomendable por riesgo de desincronizar volúmenes locales)*.
 
 ---
 
 ## Referencia — Cerrado recientemente
+
+- [x] **`FE-07` (`#120`) · `QA-09` (`#121`) · `NOTIF-F-01` + persistencia de sockets y pulido UX** — teclado/ARIA en `SideDrawer`/`Header`/`LanguageSwitcher`, toasts globales `sonner` abajo a la derecha (`15 s` en `shared/src/timings.ts`), `AuthenticatedSessionBridge` en `App.tsx` + `presenceDisconnectGraceMs` a `3 s`, orden de amigos online-first, `useAutoDismiss` (`5 s`), fix de scroll en `GlobalChat` y `/about-us` compacto — `ozamora-` (PR `#214` abierta, lista para mergear).
+- [x] **`GAME-F-11` (`#196`) · `FE-05` (`#195`) · `FE-08` (`#194`) · `FE-14` (`#206`) + pulido UI/i18n** — `ReconnectingOverlay`, estados de carga/error, responsive completo + `MapSelector` compacto, pills/modales (`ConfirmDialog`/`SessionReplacedDialog`)/7 overlays unificados, `hudStyles` absorbido en `UI.hud` y `layoutStyles` aplanado, `ProjectPage` responsive + 8 Extra Features + `Custom Dark Theme`, y ES/IT sin anglicismos — `ozamora-` (`#213`, `de94557`).
+- [x] **`[GAME-assets]` (`GAME-F-21`)** — texturas de bordes de muro, dos nuevos estilos de decoración de mesas, actualización de tiles/power-ups/bomba y `GameScene.spec.ts` en `happy-dom` — `brivera` (`#212`, `1d0394c`).
 
 - [x] **`DB-14` (`#187`) · `GAME-B-27` (`#198`) · `GAME-B-28` (`#202`)** — limpieza de campos heredados en Prisma (`MatchPlayer.isWinner`, `GameMode`, `User.isOnline`, `MatchStatus`/`status`/`maxPlayers`), persistencia de partidas terminadas con XP (`MatchRecorderService`) y conteo de kills por jugador (`MatchPlayer.kills`) — `enogueir` (`#208`, `4bd73e8`). ⚠️ Ejecutar `make clean-db && make` tras el pull.
 - [x] **`FE-04` (`#189`) · `CLEAN-01` (`#190`) · `FE-13` (`#191`) · `GAME-F-28` (`#192`) · `GAME-F-29` (`#193`) + limpieza i18n (`Refs #30`)** — error boundary global, limpieza de restos 2FA/`createLobby`/`.make/*`, logo en una sola línea, pantalla final unificada (partida, demo y espectador), demo pausada en `RulesPage` con botón "Empezar demo", `brand.ts` y `locales.spec.ts` — `ozamora-` (`#207`, `11c2526`).
