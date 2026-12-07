@@ -8,6 +8,7 @@ This project fulfills the 42 curriculum requirements by delivering a fully funct
 
 - **Target Score:** 19 Points (14 mandatory + 5 bonus, see [[SET-UP]])
 - **Architecture:** React + Pixi.js (Client) / NestJS + Socket.io (Server) / PostgreSQL + Prisma (Data)
+- **Project Board:** [ft_bomberman (GitHub Projects)](https://github.com/users/Dardo95/projects/1)
 
 ---
 

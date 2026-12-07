@@ -38,7 +38,7 @@
 
 ### Git y GitHub
 
-- [ ] **`SHR-08` · Enlace al tablero de GitHub Projects** en `wiki/HOME.md`. *(Issue `#106` ya cerrada.)*
+- *(Sin tareas abiertas; `SHR-08` enlazado en `wiki/HOME.md` y `#106` cerrada.)*
 
 ---
 
@@ -86,6 +86,8 @@
 ---
 
 ## Referencia — Cerrado recientemente
+
+- [x] **`SHR-08`** — enlace al tablero de GitHub Projects ([ft_bomberman](https://github.com/users/Dardo95/projects/1)) añadido en `wiki/HOME.md` — `ozamora-`.
 
 - [x] **`FE-07` (`#120`) · `QA-09` (`#121`) · `NOTIF-F-01` + persistencia de sockets y pulido UX** — teclado/ARIA en `SideDrawer`/`Header`/`LanguageSwitcher`, toasts globales `sonner` abajo a la derecha (`15 s` en `shared/src/timings.ts`), `AuthenticatedSessionBridge` en `App.tsx` + `presenceDisconnectGraceMs` a `3 s`, orden de amigos online-first, `useAutoDismiss` (`5 s`), fix de scroll en `GlobalChat` y `/about-us` compacto — `ozamora-` (PR `#214` abierta, lista para mergear).
 - [x] **`GAME-F-11` (`#196`) · `FE-05` (`#195`) · `FE-08` (`#194`) · `FE-14` (`#206`) + pulido UI/i18n** — `ReconnectingOverlay`, estados de carga/error, responsive completo + `MapSelector` compacto, pills/modales (`ConfirmDialog`/`SessionReplacedDialog`)/7 overlays unificados, `hudStyles` absorbido en `UI.hud` y `layoutStyles` aplanado, `ProjectPage` responsive + 8 Extra Features + `Custom Dark Theme`, y ES/IT sin anglicismos — `ozamora-` (`#213`, `de94557`).

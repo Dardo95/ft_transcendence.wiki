@@ -53,7 +53,7 @@ El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#14
 ### 1. Código (primero)
 * **Backend / Infra:** `INF-19` (`#211`, `enogueir`, `.NOTPARALLEL: allcheck` en `Makefile`) → `GAME-B-29` *(antes `GAME-B-27`)* (overtime `WALL` encima de todo, BE+FE) → `GAME-B-25` (motor puro en `shared` + demo). *(Ya mergeadas: `AUTH-B-18` y `USER-B-18` `#185`, `GAME-B-26` `#199`, `SHR-09` `#203`, `DB-14` + `GAME-B-27` + `GAME-B-28` `#208`.)*
 * **Frontend:** `STAT-F-01` (`#209`, `enogueir`, `StatsPage` real + reactivar `/stats`) → `USER-F-11` (`#210`, `enogueir`, presencia en vivo en perfiles) → `GAME-F-27` (`#197`, predicción local) → `GAME-F-30` (`#204`, animación power-ups y sombra, `ozamora-`/`brivera`) → `CLEAN-02` (`#200`) y `CLEAN-03` (`#205`, reorganizar carpetas frontend/game) → `FE-06` (i18n final, la última). *(Ya mergeadas: `#212` assets/decoración y `#213` con `GAME-F-11`, `FE-05`, `FE-08`, `FE-14` + UI unificada; en PR `#214` abierta: `FE-07`, `NOTIF-F-01`, sockets persistentes y pulido UX.)*
-* **Git/GitHub:** enlace a GitHub Projects en `HOME.md` (`SHR-08`). *(Issue `#106` ya cerrada.)*
+* **Git/GitHub:** `SHR-08` ✅ (enlace al tablero de GitHub Projects en `HOME.md`) e issue `#106` cerrada.
 
 ### 2. QA (con el código cerrado)
 * **Local, sobre `make`:** `INF-05` + `QA-07` (HTTPS/WSS, 429, cabeceras, CSP, cookies, inputs) → `QA-04` (consola limpia) → `INF-06` + `INF-09` → `LOBBY-B-07`, `RT-08`, `RT-F-02` → `QA-06` (reconexión).

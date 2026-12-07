@@ -166,7 +166,7 @@ _Núcleo compartido._
 | SHR-02 | ✅ | — | Tipos base en `shared/` — _recortado: `UserPublic`/`UserPrivate`, auth, snapshots de juego y settings; los eventos están documentados en [[SOCKET_EVENTS]]_ | BE, FE | M | SHR-01 | El mismo tipo compila en ambos proyectos |
 | SHR-05 | ✅ | ozamora-, brivera | Estructura frontend `src/{api,components,pages,stores,locales,features/*}` (PRs #45 y #105) — _recortado: sin README por carpeta_ | FE | S | SHR-03 | Carpetas creadas y en uso |
 | SHR-07 | ❌ | — | Checklist de revisión por capa | — | XS | SHR-06 | — |
-| SHR-08 | 🟡 | — | Tablero en GitHub Projects — 🔍 _parece existir (issue #19, [[GUIDE_GHPROJECTS]]): poner el enlace en `HOME` y pasar a ✅_ | — | XS | SHR-06 | Enlace al tablero en la wiki |
+| SHR-08 | ✅ | ozamora- | Tablero en GitHub Projects ([ft_bomberman](https://github.com/users/Dardo95/projects/1), issue #19, [[GUIDE_GHPROJECTS]]) enlazado en [[HOME]] | — | XS | SHR-06 | Enlace al tablero en la wiki |
 | DB-02 | ✅ | raperez- | Decidir el modelado de OAuth (`oauthProvider`/`oauthId`) | DB | S | DB-01 | Decisión documentada + aplicada |
 | DB-03 | ❌ | — | Índices y constraints extra — _no aporta en la evaluación; `ChatMessage` se elimina (`DB-13`)_ | DB | S | DB-01 | — |
 | DB-04 | ❌ | — | Tabla de configuración de partida — _la configuración vive en memoria por sesión (`GAME-B-16`)_ | DB | S | DB-01 | — |
