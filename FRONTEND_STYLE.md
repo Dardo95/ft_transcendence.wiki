@@ -222,10 +222,10 @@ Tokens reales actuales del tema (`frontend/src/index.css`, estilo shadcn sobre T
 --background: rgba(9, 9, 11, 1);          /* Zinc 950: fondo general */
 --foreground: rgba(250, 250, 250, 1);     /* texto principal */
 --card: rgba(24, 24, 27, 1);              /* Zinc 900: tarjetas, modales, popovers */
---primary: rgba(249, 115, 22, 1);         /* Orange 500: Juego, acción principal y marca */
---info: rgba(56, 189, 248, 1);            /* Sky 400 (Cian eléctrico): módulo Social en Lobby */
---secondary: rgba(39, 39, 42, 1);         /* Zinc 800: superficies neutras y píldoras (pendiente migrar a --tertiary en FE-15) */
---accent: rgba(245, 158, 11, 1);          /* Amber 500: brillo cálido */
+--primary: rgba(249, 115, 22, 1);         /* Orange 500: Juego, acción principal, Demo, Política y marca */
+--secondary: rgba(56, 189, 248, 1);       /* Sky 400 (Cian eléctrico): Social, Comunidad, Espectador, Términos y Crear cuenta */
+--tertiary: rgba(39, 39, 42, 1);          /* Zinc 800: superficies neutras, píldoras base, botones neutros y mensajes Sistema */
+--accent: rgba(245, 158, 11, 1);          /* Amber 500: brillo cálido (Bonus / Subject) */
 --destructive: rgba(220, 38, 38, 1);      /* Red 600: errores, derrota */
 --success: rgba(5, 150, 105, 1);          /* Emerald 600: éxito, victoria */
 --border: rgba(39, 39, 42, 1);            /* Zinc 800 */
@@ -236,18 +236,22 @@ Tokens reales actuales del tema (`frontend/src/index.css`, estilo shadcn sobre T
 --font-sans: 'Lekton', monospace;         /* texto */
 ```
 
-### Plan de sistema de color global Naranja + Cian (`FE-15`, en Extras)
+### Sistema de color global Naranja + Cian (`FE-15` ✅)
 
-Para extender la identidad bicromática del Lobby a toda la app con tokens semánticos limpios:
+La identidad bicromática ~50/50 (naranja / cian, con superficies neutras en `--tertiary`) se aplica de forma coherente en toda la aplicación:
 
-- **Refactor de tokens (`index.css`, `layoutStyles.ts` y `shadcn/ui`):**
-  - `--primary`: **Naranja llama** (`rgba(249, 115, 22, 1)`) → Juego, acciones principales y marca.
-  - `--secondary`: **Cian eléctrico** (`rgba(56, 189, 248, 1)`, sustituyendo `--info`) → Social, comunidad, cuenta y estados informativos.
-  - `--tertiary`: **Gris acero / Zinc 800** (`rgba(39, 39, 42, 1)`, antiguo `--secondary`) → Superficies neutras, píldoras base y botones secundarios neutros (`Cancelar`, `Volver`, etc.).
-- **Mapa de color propuesto por vista:**
-  - **Lobby (`/lobby`)**: Juego en **naranja** · Social (`NotificationBoard`, `FriendList`, `AddFriend`, `GlobalChat`) en **cian** · `TopBanner` con blur bitono (expandido) y blurs opuestos naranja/cian (minimizado) *(ya aplicado)*.
-  - **Perfil (`/profile` y `/profile/:username`)**: bloque social (lista de amigos, solicitudes entrantes, bloqueados, badges de amistad/presencia) en **cian**; barra de nivel/XP y acciones de edición/guardado en **naranja**.
-  - **Toasts globales (`useGlobalNotifications`)**: borde y botón de acción para invitaciones de grupo y solicitudes de amistad en **cian**.
-  - **Espectador (`/game/:id?mode=spectator`)**: cabecera, badge de modo espectador y controles de enfoque en **cian** (diferenciándolo visualmente de la vista de jugador activo en **naranja**).
-  - **About Us (`/about-us`)**: enlaces sociales del equipo y acentos de tarjeta en **cian** (además de `FE-16`: reducir márgenes/paddings y añadir 1 línea más de contribuciones por integrante sin scroll en 1080p).
-  - **Project (`/project`) y Stats (`/stats`)**: etiquetas de módulos sociales/tiempo real y métricas de comunidad/ranking en **cian**; módulos de motor/juego y victorias destacadas en **naranja**.
+- **Tokens (`index.css`, `layoutStyles.ts` y `shadcn/ui`):**
+  - `--primary`: **Naranja llama** (`rgba(249, 115, 22, 1)`) → Juego, partida activa, demo, Política de privacidad, Log in y marca.
+  - `--secondary`: **Cian eléctrico** (`rgba(56, 189, 248, 1)`) → Social, comunidad, Perfil social, Espectador, Términos de uso, Crear cuenta y `LanguageSwitcher`.
+  - `--tertiary`: **Gris acero / Zinc 800** (`rgba(39, 39, 42, 1)`) → Superficies neutras, píldoras base, botones neutros (`Cancelar`, `Rechazar`, `Reintentar`) y burbujas de `Sistema` en el chat.
+- **Mapa de color aplicado por vista:**
+  - **Chrome global**: `LanguageSwitcher`, anillo del avatar en `Header` y hover del scrollbar en **cian**; iconos del `SideDrawer` y separadores `✦` de ambos footers alternando **naranja / cian**.
+  - **Lobby (`/lobby`)**: columna Juego en **naranja** (huecos vacíos `+ Invitar amigo` e icono de envío en **cian**); columna Social (`NotificationBoard`, `FriendList`, `AddFriend`, `GlobalChat`) en **cian** (chat: otros en naranja, propios en cian, Sistema en `tertiary` neutro, todos los nombres de emisor en neutro claro); `TopBanner` con blur bitono (expandido) y blurs opuestos naranja/cian (minimizado).
+  - **Partida y Demo vs Espectador**: juego activo y demo de `Rules` 100% **naranja** (demo sin mapa en `GameTopBar`); modo **Espectador** 100% **cian** (cabecera, pill *En directo*, borde/sombra del viewport, `GameTopBar` y `SpectatorScoreboard`).
+  - **Landing (`/login`)**: *Log in* y CTAs principales en **naranja**; pestaña *Crear cuenta*, focus de sus inputs, enlace *Registrarse* y botón de envío en **cian**.
+  - **Perfil (`/profile` y `/profile/:username`)**: Avatar/Cámara, Guardar y XP/Nivel en **naranja**; badges `Editable Data`, `Authentication`, `Player Profile`, `Add Friend`, `Friend List` y `Blocked-users List` en **cian**.
+  - **Toasts globales (`useGlobalNotifications`)**: borde y botón de acción en **cian**.
+  - **Rules (`/rules`)**: Movimiento (`WASD`/Flechas) en **cian**, Bomba (`SPACE`) en **naranja**, mecánicas y modos alternando **cian / naranja**.
+  - **Legal (`/terms` y `/privacy`)**: **Términos** 100% **cian** y **Política de privacidad** 100% **naranja**.
+  - **About Us (`/about-us`)**: badge de equipo en **cian**, Frontend/Diseño (Oliver y Brenda) en **naranja**, Backend/DevOps (Raúl y Eduardo) en **cian**, enlaces sociales en `tertiary` con hover **cian** y layout compacto sin scroll en 1080p (`FE-16` ✅).
+  - **Project (`/project`) y 404**: *Mandatory* en **naranja**, *Bonus / From SUBJECT* en **ámbar**, *Extra Features / Custom* (`8 Features` y hover de `Repository`) en **cian**; 404 con `Rules` en naranja y `Project`/`About Us` en cian.

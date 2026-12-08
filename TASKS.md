@@ -86,19 +86,17 @@
 
 ### B. Pulido UI y features extra *(0 puntos)*
 
-4. **`FE-16` · Pulido compacto de `AboutUsPage` sin scroll** (XS, FE) — ajustar `margin`/`padding` de la cabecera y tarjetas y añadir 1 línea extra de contribuciones recientes por integrante en EN/ES/IT manteniendo la vista sin scroll en 1080p.
-5. **`FE-15` · Sistema de color global Naranja + Cian (`--primary` / `--secondary` / `--tertiary`)** (M, FE) — renombrar tokens en `index.css`/`layoutStyles.ts`/`shadcn` (`--primary` naranja Juego/Marca, `--secondary` cian Social/Comunidad sustituyendo `--info`, `--tertiary` Zinc 800 antiguo `--secondary`) y extender Cian a Perfil social, Toasts sociales, Espectador, `AboutUsPage`, `ProjectPage` y `StatsPage` (especificación en [[FRONTEND_STYLE]]).
-6. **`AI-10` · Modo Práctica configurable (1–3 bots + Estáticos/Activos)** (M, BE+FE+DOC) — elegir entre `1` y `3` bots y alternar entre estáticos o activos (piloto básico tipo `demoPilot` en servidor), actualizando todas las referencias `"1 vs Bot"` en EN/ES/IT y wiki.
-7. **`GAME-F-32` · Extras rápidos de UX/Juego** (S, FE+BE) — sonido Web Audio API + toggle silencio en `GameTopBar`, contador de espectadores en directo (`N viendo`) y botón "Revancha" en `EndScreenOverlay` para Privada/Práctica.
-8. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
-9. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
-10. **`INF-16` (opcional)** (INFRA, XS) — que `make` autogenere `POSTGRES_PASSWORD` como `JWT_SECRET` *(menos recomendable por riesgo de desincronizar volúmenes locales)*.
+4. **`AI-10` · Modo Práctica configurable (1–3 bots + Estáticos/Activos)** (M, BE+FE+DOC) — elegir entre `1` y `3` bots y alternar entre estáticos o activos (piloto básico tipo `demoPilot` en servidor), actualizando todas las referencias `"1 vs Bot"` en EN/ES/IT y wiki.
+5. **`GAME-F-32` · Extras rápidos de UX/Juego** (S, FE+BE) — sonido Web Audio API + toggle silencio en `GameTopBar`, contador de espectadores en directo (`N viendo`) y botón "Revancha" en `EndScreenOverlay` para Privada/Práctica.
+6. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
+7. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
+8. **`INF-16` (opcional)** (INFRA, XS) — que `make` autogenere `POSTGRES_PASSWORD` como `JWT_SECRET` *(menos recomendable por riesgo de desincronizar volúmenes locales)*.
 
 ---
 
 ## Referencia — Cerrado recientemente
 
-- [x] **`feat/lobby-redesign` (9 commits atómicos, lista para PR)** — 6 `GameSettings` completos con 4 presets + Reset, split 2 columnas Juego (naranja) / Social (cian), selector de color e invitaciones rápidas en `LobbyGroupCard`, nomenclatura de grupo unificada, `LobbyNotificationBoard` fijo con auto-despliegue, paneles colapsables con presets `[Compacto | Equilibrado | Expandido]` y columnas niveladas, `LobbyTopBanner` con toggle fijo y blurs bitono/opuestos, `lobby:setConfig` en vivo desde el host y calavera en derrota con `"El ganador es {name}"` — `ozamora-`.
+- [x] **`feat/lobby-redesign` (11 commits atómicos, lista para PR)** — 6 `GameSettings` completos con 4 presets + Reset, split 2 columnas Juego (naranja) / Social (cian), selector de color e invitaciones rápidas en `LobbyGroupCard`, nomenclatura de grupo unificada, `LobbyNotificationBoard` fijo con auto-despliegue, paneles colapsables con presets `[Compacto | Equilibrado | Expandido]` y columnas niveladas, `LobbyTopBanner` con toggle fijo y blurs bitono/opuestos, `lobby:setConfig` en vivo desde el host, calavera en derrota con `"El ganador es {name}"`, **`FE-15`** (sistema global `--primary` naranja / `--secondary` cian / `--tertiary` acero ~50/50 en toda la app) y **`FE-16`** (`AboutUsPage` compacto sin scroll en 1080p + 1 línea extra de contribuciones en EN/ES/IT) — `ozamora-`.
 - [x] **`SHR-08`** — enlace al tablero de GitHub Projects ([ft_bomberman](https://github.com/users/Dardo95/projects/1)) añadido en `wiki/HOME.md` — `ozamora-`.
 
 - [x] **`FE-07` (`#120`) · `QA-09` (`#121`) · `NOTIF-F-01` + persistencia de sockets y pulido UX** — teclado/ARIA en `SideDrawer`/`Header`/`LanguageSwitcher`, toasts globales `sonner` abajo a la derecha (`15 s` en `shared/src/timings.ts`), `AuthenticatedSessionBridge` en `App.tsx` + `presenceDisconnectGraceMs` a `3 s`, orden de amigos online-first, `useAutoDismiss` (`5 s`), fix de scroll en `GlobalChat` y `/about-us` compacto — `ozamora-` (`#214`, `cc55803`).
