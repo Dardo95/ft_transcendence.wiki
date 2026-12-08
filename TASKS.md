@@ -60,15 +60,16 @@
 
 ---
 
-## 3. Documentación *(al final)*
+## 3. Documentación *(al terminar todo el código — estilo corto, directo y sin relleno)*
 
-- [ ] **`README.md` (`DOC-02`..`DOC-06`, `#178`, PR `#179` abierta por `enogueir`)** — en inglés, primera línea exacta en cursiva: `*This project has been created as part of the 42 curriculum by brivera, raperez-, enogueir, ozamora-.*`, con las secciones obligatorias de `SUBJECT.md` Cap. VI:
-  - `DOC-02`: Description, Instructions (prerrequisitos, `.env`, `make`, `make dev`), Resources y uso de IA.
-  - `DOC-03`: Team Information (PO `brivera`, PM `ozamora-`, Tech Lead `enogueir`, Full Stack `raperez-`) y Project Management (metodología, convenciones, GitHub Issues/Projects, Discord/WhatsApp).
-  - `DOC-04`: Technical Stack justificado, Database Schema y Features List con responsables.
-  - `DOC-05`: Modules — 7 Major (14) + 5 Minor (5) = 19, con justificación honesta (snapshot completo a 20 Hz, chat global en memoria solo en sala, `prisma db push`, rate limit y cabeceras en Nginx, OAuth en `localhost`, `"1 vs Bot"` solo como *Feature*).
-  - `DOC-06`: Individual Contributions (un párrafo concreto por persona; **lo escribe cada uno**).
-- [ ] **Piezas técnicas para el README** — `DB-12` (ERD en Mermaid desde `backend/prisma/schema.prisma`, **ya desbloqueada tras `#208`**), `INF-01` (versiones de Node, pnpm y Docker), `INF-08` (tabla variable → servicio → obligatoria) e `INF-12` (HTTPS en local con certificados autofirmados).
+- [ ] **`README.md` (PR `#179` `docs/doc-02-readme`, 1 commit por task)** — en inglés, primera línea exacta en cursiva: `*This project has been created as part of the 42 curriculum by brivera, raperez-, enogueir, ozamora-.*`, actualizando el borrador existente de `enogueir` tras mergear `main` (sin mentiras aunque se resuma):
+  1. **`INF-01` + `INF-08` + `INF-12`**: versiones exactas (Node, pnpm, Docker/Compose), tabla `.env` desde `.env.example` (sin `JWT_EXPIRES_IN`) y nota breve de HTTPS/WSS local con certificados autofirmados.
+  2. **`DOC-02`**: `Description` (qué es el juego + objetivo), `Key features` (*bullet list* rápida de 4–6 líneas para presentar la app — **no** tabla con responsables como `DOC-04`), comandos reales de `Makefile` (`make`, `make dev`, `make seed`, `make allcheck`, `make fclean`), `Resources` y `Use of AI` concreto.
+  3. **`DOC-03`**: `Team Information` (solo tabla corta de 4 filas con rol oficial `PO`/`PM`/`Tech Lead`/`Developer` y área general desde `AboutUsPage.tsx` — **sin** párrafos de features como `DOC-06`) + `Project Management` (metodología, PRs/Issues/`wiki/`, **Slack y WhatsApp**).
+  4. **`DB-12`**: ERD en Mermaid regenerado desde `backend/prisma/schema.prisma` actual (tras `#208` y `#224`) + resumen breve de tablas.
+  5. **`DOC-04`**: `Technical Stack` en tabla resumida con justificación técnica breve (desde `SET-UP.md`) + `Features List` funcional (*qué hace el usuario en la app + quién la implementó*, reutilizando/resumiendo `en/project.ts` — **no** puntos ni reglas de evaluación como `DOC-05`).
+  6. **`DOC-05`**: `Modules` — solo desglose de evaluación (**7 Major = 14 + 5 Minor = 5 = 19 pts**) reutilizando/resumiendo `en/project.ts`, con justificación técnica honesta (snapshot 20 Hz, chat global en memoria, `prisma db push`, rate limit/cabeceras en Nginx, OAuth en `localhost`, Práctica `1–3 bots` marcada como *Feature* y **no** módulo *AI Opponent*).
+  7. **`DOC-06`**: `Individual Contributions` (1 párrafo concreto por persona con features/módulos implementados y reto técnico superado, condensado de `AboutUsPage.tsx` para defenderlo en `EVAL.md` — **no** tabla de roles como `DOC-03`).
 - [ ] **`DOC-09` · Ensayo de defensa** — guion de 5–8 min + FAQ (OAuth en `localhost`, esquema Prisma limpio, snapshot a 20 Hz, Argon2id + cookie HttpOnly + CSP, `db push`) y quién explica cada módulo.
 - [ ] **`DOC-07` · Wiki** — `HOME.md` con el estado real y enlaces.
 
