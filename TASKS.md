@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-08** con `main` @ `cc55803` (PR `#214` mergeada), rama `feat/lobby-redesign` lista para PR e issues (hasta `#211`).
+> **Sincronizado: 2026-12-08** con `main` (PRs `#214`, `#215` `feat/lobby-redesign`, `INF-19` `#211` y `USER-F-11` `#210` completadas).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -12,7 +12,7 @@
 
 ### Backend / Infra
 
-- [ ] **`INF-19` (`#211`, `enogueir`) · Evitar warnings falsos de lint en `make -j allcheck`** (XS, INFRA) — añadir `.NOTPARALLEL: allcheck` en el `Makefile` para que el lint no lea `shared/dist` mientras `build` lo recompila en paralelo (warnings falsos en `game-settings.ts` y `movement-system.ts`).
+- [x] **`INF-19` (`#211`, `ozamora-`) · Evitar warnings falsos de lint en `make -j allcheck`** (XS, INFRA) — añadido `.NOTPARALLEL: allcheck` en el `Makefile` para que el lint no lea `shared/dist` mientras `build` lo recompila en paralelo (warnings falsos en `game-settings.ts` y `movement-system.ts`).
   *Hecho cuando:* `make -j allcheck` ejecuta las comprobaciones en orden y pasa limpio sin warnings falsos.
 - [ ] **`GAME-B-29` *(antes `GAME-B-27`)* · Overtime: `WALL` se superpone a todo (incluido `INDESTRUCTIBLE`)** (XS, BE + FE) — en `backend/src/game/engine/overtime-system.ts` y `frontend/src/features/game/demo/demoOvertime.ts`, sobrescribir también las casillas `INDESTRUCTIBLE` con `WALL` durante la espiral (saltando solo las que ya sean `WALL`); además, en `frontend/src/features/game/pixi/GameScene.ts`, colocar `wallLayer` en la última capa (encima de `indestructibleLayer`, `powerUpLayer`, `bombLayer`, `playerLayer` y `explosionLayer`) para que los muros de cierre tapen cualquier capa. Actualizar specs (`overtime-system.spec.ts`, `demoOvertime.spec.ts`, `GameScene.spec.ts`).
   *Hecho cuando:* al cerrarse el overtime en partida real y demo, el muro cubre también las mesas/pilares indestructibles y se pinta siempre por encima de todas las demás capas.
@@ -31,7 +31,7 @@
   *Hecho cuando:* `features/game/` queda separado limpiamente por responsabilidad y `make allcheck` pasa en verde.
 - [ ] **`STAT-F-01` (`#209`, `enogueir`) · `StatsPage` real y reactivación de `/stats`** (M, feature extra no reclamada; solo FE, backend listo en `#208`) — reactivar la ruta `/stats` en `App.tsx` y el enlace en `SideDrawer.tsx` (comentados en `FE-11`); construir `StatsPage.tsx` reutilizando/creando tokens en `layoutStyles.ts` + `index.css` consumiendo `/api/users/me/stats` (partidas, victorias, derrotas, empates, kills, winrate, XP — **sin mostrar `score`**, que siempre vale `0`) y `/api/users/me/matches` (historial paginado con modo, mapa, fechas, resultado, posición, kills y rivales), con estados de carga, sin partidas y error; traducciones EN/ES/IT y tests de la página. *(Opcional a criterio del implementador: mostrar stats en perfil público con `/api/users/:username/stats` y/o eliminar `MatchPlayer.score`.)*
   *Hecho cuando:* `/stats` está accesible desde `SideDrawer`, muestra totales reales e historial paginado sin `score`, en EN/ES/IT, y pasan los tests + `make allcheck`.
-- [ ] **`USER-F-11` (`#210`, `enogueir`) · Presencia en vivo (`friend:status`) en perfiles y lista de amigos** (XS–S, FE) — suscribir el perfil público (`ProfilePagePublic`) y la lista de amigos del perfil privado (`ProfilePagePrivate`) al evento `friend:status` del socket `/chat` (hoy solo el Lobby lo escucha) para que el indicador `online`/`offline`/`in_game` se actualice solo sin recargar.
+- [x] **`USER-F-11` (`#210`, `ozamora-`) · Presencia en vivo (`friend:status`) en perfiles y lista de amigos** (XS–S, FE) — listeners de `useFriendsStore` movidos a `AuthenticatedSessionBridge` (`App.tsx`) con actualización optimista en `friend:status`, perfil público (`ProfilePagePublic`) suscrito con estado `online`/`in_game`/`offline` (`UI.badge.statusInGame`), `onSpectate` conectado en `ProfilePagePrivate` y spec mínima (`ProfilePagePublic.spec.tsx`).
   *Hecho cuando:* al conectar, desconectar o entrar en partida un amigo en otro navegador, su estado cambia al instante en el perfil público y en la lista de amigos del perfil privado sin F5.
 - [ ] **`FE-06` · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado (incluyendo `STAT-F-01` y vistas finales): buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas. *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ✅ en `#207`; `FE-14` `#206` sin anglicismos ES/IT ✅ en `#213`; issue `#30` cerrada.)*
   *Hecho cuando:* cambiar de idioma en caliente traduce todas las vistas, incluida la partida, y la preferencia sigue tras F5.

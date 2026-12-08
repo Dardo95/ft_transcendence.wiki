@@ -106,16 +106,16 @@ Orden dentro de cada persona: de arriba (más urgente) a abajo. **La lista de tr
 | Persona      | Tareas |
 | ------------ | ------ |
 | **raperez-** | LOBBY-B-07 🔍 · RT-08 + RT-F-02 🔍 |
-| **enogueir** | STAT-F-01 (#209, `StatsPage` real, FE) · USER-F-11 (#210, presencia en vivo en perfiles, FE) · INF-19 (#211, `.NOTPARALLEL: allcheck`) · DOC-02 (#178, PR #179 abierta) · DB-12 (ya desbloqueada) · INF-05/06/09 |
+| **enogueir** | STAT-F-01 (#209, `StatsPage` real, FE) · DOC-02 (#178, PR #179 abierta) · DB-12 (ya desbloqueada) · INF-05/06/09 |
 
-### Bloque 6 y tareas de código (07/12)
+### Bloque 6 y tareas de código (08/12)
 
-_Ya cerradas en `main`: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAME-F-26` (#150, #151), `INF-18` (#160), `INF-17` (#162), `GAME-B-21..24`, `GAME-F-20/22/23/24` (#177), `LOBBY-B-05` (#181), `LOBBY-F-05` (#182), `AUTH-B-18` y `USER-B-18` (#185), `feat/frontend-ui` (#186), `GAME-B-26` (#199), `SHR-09` (#203), `FE-04`/`CLEAN-01`/`FE-13`/`GAME-F-28`/`GAME-F-29` (#207), `DB-14`/`GAME-B-27`/`GAME-B-28` (#208), actualización de assets (#212), `FE-08`/`FE-05`/`GAME-F-11`/`FE-14` (#213), y `SHR-10` / `GAME-F-19` (04/12). En PR #214 abierta: `FE-07` (#120), `NOTIF-F-01` y pulido realtime/UX (`QA-09` #121 cerrada)._
+_Ya cerradas en `main`: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAME-F-26` (#150, #151), `INF-18` (#160), `INF-17` (#162), `GAME-B-21..24`, `GAME-F-20/22/23/24` (#177), `LOBBY-B-05` (#181), `LOBBY-F-05` (#182), `AUTH-B-18` y `USER-B-18` (#185), `feat/frontend-ui` (#186), `GAME-B-26` (#199), `SHR-09` (#203), `FE-04`/`CLEAN-01`/`FE-13`/`GAME-F-28`/`GAME-F-29` (#207), `DB-14`/`GAME-B-27`/`GAME-B-28` (#208), actualización de assets (#212), `FE-08`/`FE-05`/`GAME-F-11`/`FE-14` (#213), `FE-07` (#120)/`NOTIF-F-01`/sockets persistentes (#214), rediseño de Lobby + `FE-15`/`FE-16` (#215), `INF-19` (#211) y `USER-F-11` (#210), y `SHR-10` / `GAME-F-19` (04/12)._
 
 | Área | Tareas |
 | ---- | ------ |
-| Backend / Infra | INF-19 (#211, `enogueir`) · GAME-B-29 (BE+FE, antes `GAME-B-27`) · GAME-B-25 (BE+FE) · INF-16 (cada uno en su PC) |
-| Frontend | STAT-F-01 (#209, `enogueir`) · USER-F-11 (#210, `enogueir`) · GAME-F-27 (#197) · GAME-F-30 (#204, `ozamora-`/`brivera`) · CLEAN-02 (#200) · CLEAN-03 (#205) · QA-04 |
+| Backend / Infra | GAME-B-29 (BE+FE, antes `GAME-B-27`) · GAME-B-25 (BE+FE) · INF-16 (cada uno en su PC) |
+| Frontend | STAT-F-01 (#209, `enogueir`) · GAME-F-27 (#197) · GAME-F-30 (#204, `ozamora-`/`brivera`) · CLEAN-02 (#200) · CLEAN-03 (#205) · QA-04 |
 
 ### QA, documentación y cierre
 
@@ -414,7 +414,7 @@ _Al cerrar este bloque: los 7 Major validados en demo, los 5 Minor de bonus func
 
 ## Bloque 6
 
-_Revisión del juego del 27/11 y ajustes del 06/12–07/12 (lista `TASKS`). **07/12:** `FE-08` (#194), `FE-05` (#195), `GAME-F-11` (#196) y `FE-14` (#206) cerradas (#213); quedan `INF-19` (#211), `GAME-B-29` (overtime `WALL`), `GAME-B-25`, `STAT-F-01` (#209), `USER-F-11` (#210), `GAME-F-27` (#197), `GAME-F-30` (#204), `CLEAN-02` (#200) y `CLEAN-03` (#205)._
+_Revisión del juego del 27/11 y ajustes del 06/12–08/12 (lista `TASKS`). **07/12–08/12:** `FE-08` (#194), `FE-05` (#195), `GAME-F-11` (#196) y `FE-14` (#206) cerradas (#213); `INF-19` (#211) y `USER-F-11` (#210) cerradas; quedan `GAME-B-29` (overtime `WALL`), `GAME-B-25`, `STAT-F-01` (#209), `GAME-F-27` (#197), `GAME-F-30` (#204), `CLEAN-02` (#200) y `CLEAN-03` (#205)._
 
 > "Sistema de comisiones" en las notas se lee como **sistema de colisiones**.
 
@@ -436,7 +436,7 @@ _Revisión del juego del 27/11 y ajustes del 06/12–07/12 (lista `TASKS`). **07
 | INF-16 | ⬜ | Los 4 | **`.env` propio sin `changeme`** (cada uno en su PC, no va en PR): contraseña de Postgres y `DATABASE_URL`, y credenciales de Google con callback `https://localhost:8443/...` (_variables sin uso de 42, GitHub y 2FA ya limpiadas de `.env.example` por `ozamora-` en (PR #162)_). Opcional: que `make` genere también `POSTGRES_PASSWORD` como hace con `JWT_SECRET`. ⚠️ Cambiar la contraseña de la BD obliga a `make fclean` | INFRA | XS | — | `grep changeme .env` no devuelve nada |
 | INF-17 | ✅ | enogueir, ozamora- | **Relink del Makefile:** stamps en `.make/` (ignorado por git y Docker) por imagen y `up`; si no hay cambios, un segundo `make` devuelve `Nothing to be done for 'all'` (issue #161, (PR #162)) | INFRA | S | — | `make` dos veces seguidas: la segunda no hace nada |
 | INF-18 | ✅ | enogueir | **Nginx re-resuelve `backend` y `frontend` tras un rebuild** (issue #159, PR #160 mergeada): `resolver 127.0.0.11` y `upstream` con `resolve` | INFRA | XS | — | Recrear `backend` y `frontend` sin reiniciar nginx no da 502 |
-| INF-19 | ⬜ | enogueir | **`make allcheck` seguro en paralelo** (issue #211): añadir `.NOTPARALLEL: allcheck` en el `Makefile` para evitar warnings falsos de lint en `game-settings.ts` y `movement-system.ts` al ejecutar `make -j` (el lint lee `shared/dist` mientras se recompila) | INFRA | XS | — | `make -j allcheck` corre los checks en orden y pasa sin warnings falsos |
+| INF-19 | ✅ | ozamora- | **`make allcheck` seguro en paralelo** (issue #211): añadido `.NOTPARALLEL: allcheck` en el `Makefile` para evitar warnings falsos de lint en `game-settings.ts` y `movement-system.ts` al ejecutar `make -j` (el lint leía `shared/dist` mientras se recompilaba) | INFRA | XS | — | `make -j allcheck` corre los checks en orden y pasa sin warnings falsos |
 
 ### Frontend
 
@@ -460,7 +460,7 @@ _Revisión del juego del 27/11 y ajustes del 06/12–07/12 (lista `TASKS`). **07
 | CLEAN-03 | ⬜ | ozamora- | **Reorganizar la capa React de `features/game`** (issue #205): dividir la capa React en `components/`, `overlays/`, `sidebar/` y `hud/` sin tocar PixiJS ni la demo | FE | S | — | Capa React de `features/game/` separada por responsabilidad y `make allcheck` en verde |
 | FE-14 | ✅ | ozamora- | **Traducción sin anglicismos en español e italiano** (issue #206, PR #213): `SOCKET CONECTADO/CONNESSO`, `Potenciadores/Potenziamenti`, `Sala de espera/Sala d'attesa`, `Emparejamiento/Abbinamento`, `AboutUs`, `notFound`, `Rules`, `Project`, `Legal` y ajustes gramaticales en IT | FE | XS | — | ES e IT sin anglicismos innecesarios, coherentes en toda la app y con `locales.spec.ts` + `make allcheck` en verde |
 | STAT-F-01 | ⬜ | enogueir | **`StatsPage` real y reactivación de `/stats`** (issue #209, _feature extra no reclamada; solo FE, BE ya listo en #208_): descomentar `/stats` en `App.tsx` y enlace en `SideDrawer.tsx`; construir `StatsPage.tsx` con tokens de `layoutStyles.ts` + `index.css` consumiendo `/api/users/me/stats` (totales, victorias, derrotas, empates, kills, winrate, XP — **sin mostrar `score`**) y `/api/users/me/matches` (historial paginado con modo, mapa, fechas, resultado, posición, kills y rivales) con estados de carga, vacío y error; traducciones EN/ES/IT y tests. _Opcional a criterio de `enogueir`:_ mostrar stats en perfil público con `/api/users/:username/stats` y/o quitar la columna `MatchPlayer.score` (siempre vale `0`) | FE | M | GAME-B-27, GAME-B-28 | `/stats` accesible desde `SideDrawer`, muestra datos reales e historial paginado sin `score`, en EN/ES/IT y con tests y `make allcheck` en verde |
-| USER-F-11 | ⬜ | enogueir | **Presencia en vivo en perfiles y lista de amigos** (issue #210): suscribir el perfil público (`ProfilePagePublic`) y la lista de amigos del perfil privado (`ProfilePagePrivate`) a `friend:status` en `/chat` (hoy solo el Lobby escucha el evento) para actualizar `online`/`offline`/`in_game` en tiempo real sin recargar | FE | XS | USER-F-04 | Al conectar/desconectar o entrar en partida un amigo, su estado cambia al instante en perfiles y lista de amigos sin F5 |
+| USER-F-11 | ✅ | ozamora- | **Presencia en vivo en perfiles y lista de amigos** (issue #210): listeners de `useFriendsStore` movidos a `AuthenticatedSessionBridge` (`App.tsx`) con actualización optimista en `friend:status`, perfil público (`ProfilePagePublic`) con estado en vivo `online`/`in_game`/`offline` (`UI.badge.statusInGame`) + `onSpectate` en `ProfilePagePrivate` y spec (`ProfilePagePublic.spec.tsx`) | FE | XS | USER-F-04 | Al conectar/desconectar o entrar en partida un amigo, su estado cambia al instante en perfiles y lista de amigos sin F5 |
 
 _La consola limpia es `QA-04`; la confirmación al abandonar es `GAME-F-17` (✅ #151)._
 
