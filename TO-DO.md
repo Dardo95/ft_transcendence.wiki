@@ -105,8 +105,8 @@ Orden dentro de cada persona: de arriba (más urgente) a abajo. **La lista de tr
 
 | Persona      | Tareas |
 | ------------ | ------ |
-| **raperez-** | LOBBY-B-07 🔍 · RT-08 + RT-F-02 🔍 |
-| **enogueir** | STAT-F-01 (#209, `StatsPage` real, FE) · DOC-02 (#178, PR #179 abierta) · DB-12 (ya desbloqueada) · INF-05/06/09 |
+| **raperez-** | **QA Realtime & Gameplay** ([[QA_CHECKLIST]]): LOBBY-B-07 🔍 · RT-08 + RT-F-02 🔍 · QA-06 🔍 · QA-11 🔍 · QA-08/GAME-F-09 🔍 · QA-04 (juego/lobby) 🔍 |
+| **enogueir** | STAT-F-01 (#209, `StatsPage` real, FE) · **QA Infra & Seguridad** ([[QA_CHECKLIST]]): INF-05 + QA-07 🔍 · INF-06 + INF-09 🔍 · QA-04 (auth/perfil) 🔍 · QA-14 🔍 · DOC-02 (#178, PR #179 abierta) · DB-12 |
 
 ### Bloque 6 y tareas de código (08/12)
 
@@ -121,7 +121,7 @@ _Ya cerradas en `main`: `SPEC-F-04`, `GAME-F-21`, `GAME-F-25`, `GAME-F-26` (#150
 
 | Alcance             | Tareas |
 | ------------------- | ------ |
-| **Sin reparto individual** *(IA + quien esté libre)* | QA-04 · QA-06 · QA-07 · QA-08 · QA-11 · DB-12 · INF-01/08/12 |
+| **Sin reparto individual** *(IA + quien esté libre)* | INF-01/08/12 |
 | **Los 4**           | QA-13 (prueba en 42) · QA-05 (≥2 PCs) · QA-10 · DOC-09 · DOC-02..07 (README, PR #179 abierta + edición de los 4) |
 
 ⚠️ **Dependencias:** `DB-12` ya desbloqueada (`DB-14` ✅ `#208`) · `GAME-B-25` cubre el motor compartido y consumo de la demo (`GAME-B-26` ✅ `#199`) · `GAME-F-27` depende de `GAME-B-25` · `FE-06` (i18n) es la última tarea de código.

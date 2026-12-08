@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-08** con `main` (PRs `#214`, `#215` `feat/lobby-redesign`, `INF-19` `#211` y `USER-F-11` `#210` completadas).
+> **Sincronizado: 2026-12-08** con `main` (PRs `#214`, `#215` `feat/lobby-redesign`, `#217` overtime backend, `#219` `INF-19` + `USER-F-11` mergeadas).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -12,10 +12,8 @@
 
 ### Backend / Infra
 
-- [x] **`INF-19` (`#211`, `ozamora-`) · Evitar warnings falsos de lint en `make -j allcheck`** (XS, INFRA) — añadido `.NOTPARALLEL: allcheck` en el `Makefile` para que el lint no lea `shared/dist` mientras `build` lo recompila en paralelo (warnings falsos en `game-settings.ts` y `movement-system.ts`).
-  *Hecho cuando:* `make -j allcheck` ejecuta las comprobaciones en orden y pasa limpio sin warnings falsos.
-- [ ] **`GAME-B-29` *(antes `GAME-B-27`)* · Overtime: `WALL` se superpone a todo (incluido `INDESTRUCTIBLE`)** (XS, BE + FE) — en `backend/src/game/engine/overtime-system.ts` y `frontend/src/features/game/demo/demoOvertime.ts`, sobrescribir también las casillas `INDESTRUCTIBLE` con `WALL` durante la espiral (saltando solo las que ya sean `WALL`); además, en `frontend/src/features/game/pixi/GameScene.ts`, colocar `wallLayer` en la última capa (encima de `indestructibleLayer`, `powerUpLayer`, `bombLayer`, `playerLayer` y `explosionLayer`) para que los muros de cierre tapen cualquier capa. Actualizar specs (`overtime-system.spec.ts`, `demoOvertime.spec.ts`, `GameScene.spec.ts`).
-  *Hecho cuando:* al cerrarse el overtime en partida real y demo, el muro cubre también las mesas/pilares indestructibles y se pinta siempre por encima de todas las demás capas.
+- [ ] **`GAME-B-29` *(resto FE + spec tras `#217`)* · Overtime: `WALL` en demo, `wallLayer` encima y actualizar spec** (XS, BE + FE) — backend (`overtime-system.ts`) ya sobrescribe `INDESTRUCTIBLE` con `WALL` en `#217`; falta actualizar `overtime-system.spec.ts:236`, replicar en `frontend/src/features/game/demo/demoOvertime.ts` y colocar `wallLayer` en la última capa de `GameScene.ts`.
+  *Hecho cuando:* al cerrarse el overtime en partida real y demo, el muro cubre también las mesas/pilares indestructibles encima de todas las capas y `make allcheck` pasa en verde.
 - [ ] **`GAME-B-25` · Motor puro en `shared` (y consumo desde la demo)** (L, BE + FE) — extraer a `@transcendence/shared` la lógica pura del motor (movimiento con `GAME-B-26`, colisiones, explosiones con cadena y recogida de power-ups) para que tanto el servidor como la demo de `RulesPage` ejecuten exactamente el mismo código.
   *Hecho cuando:* el backend y la demo importan la física/colisiones/explosiones desde `shared/`, el comportamiento es idéntico y todos los tests pasan en verde.
 
@@ -31,8 +29,6 @@
   *Hecho cuando:* `features/game/` queda separado limpiamente por responsabilidad y `make allcheck` pasa en verde.
 - [ ] **`STAT-F-01` (`#209`, `enogueir`) · `StatsPage` real y reactivación de `/stats`** (M, feature extra no reclamada; solo FE, backend listo en `#208`) — reactivar la ruta `/stats` en `App.tsx` y el enlace en `SideDrawer.tsx` (comentados en `FE-11`); construir `StatsPage.tsx` reutilizando/creando tokens en `layoutStyles.ts` + `index.css` consumiendo `/api/users/me/stats` (partidas, victorias, derrotas, empates, kills, winrate, XP — **sin mostrar `score`**, que siempre vale `0`) y `/api/users/me/matches` (historial paginado con modo, mapa, fechas, resultado, posición, kills y rivales), con estados de carga, sin partidas y error; traducciones EN/ES/IT y tests de la página. *(Opcional a criterio del implementador: mostrar stats en perfil público con `/api/users/:username/stats` y/o eliminar `MatchPlayer.score`.)*
   *Hecho cuando:* `/stats` está accesible desde `SideDrawer`, muestra totales reales e historial paginado sin `score`, en EN/ES/IT, y pasan los tests + `make allcheck`.
-- [x] **`USER-F-11` (`#210`, `ozamora-`) · Presencia en vivo (`friend:status`) en perfiles y lista de amigos** (XS–S, FE) — listeners de `useFriendsStore` movidos a `AuthenticatedSessionBridge` (`App.tsx`) con actualización optimista en `friend:status`, perfil público (`ProfilePagePublic`) suscrito con estado `online`/`in_game`/`offline` (`UI.badge.statusInGame`), `onSpectate` conectado en `ProfilePagePrivate` y spec mínima (`ProfilePagePublic.spec.tsx`).
-  *Hecho cuando:* al conectar, desconectar o entrar en partida un amigo en otro navegador, su estado cambia al instante en el perfil público y en la lista de amigos del perfil privado sin F5.
 - [ ] **`FE-06` · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado (incluyendo `STAT-F-01` y vistas finales): buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas. *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ✅ en `#207`; `FE-14` `#206` sin anglicismos ES/IT ✅ en `#213`; issue `#30` cerrada.)*
   *Hecho cuando:* cambiar de idioma en caliente traduce todas las vistas, incluida la partida, y la preferencia sigue tras F5.
 
@@ -42,22 +38,23 @@
 
 ---
 
-## 2. QA *(cuando el código esté cerrado)*
+## 2. QA *(guía paso a paso con comandos en [[QA_CHECKLIST]])*
 
 ### Local, sobre `make` (Nginx + CSP), nunca solo `make dev`
 
-- [ ] **`INF-05` + `QA-07` · HTTPS, WSS y seguridad** — `curl -k https://localhost:8443/api/health` → 200; WSS en DevTools; `429` en JSON al pasar el rate limit de `POST /api/auth/login` y `/register`; cabeceras (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, CSP sin bloqueos); cookies `HttpOnly`/`SameSite=Lax`/`Secure`; inputs vacíos, inválidos, XSS y SQLi; cero secretos en el repo.
-- [ ] **`QA-04` · Consola de Chrome limpia** — 0 errores y 0 warnings en login, lobby, partida, espectador y Rules (carga de assets en `GameScene.ts`/`textures.ts`, Pixi en StrictMode, avatar, sockets).
-- [ ] **`INF-06` + `INF-09` · Higiene del repo** — `grep` confirma un solo nombre `postgres` para la BD; `git status` limpio tras `make` (`.env`, `certs/`, `node_modules/`, logs, `dist/`, `.make/` ignorados).
-- [ ] **`LOBBY-B-07` · `RT-08` · `RT-F-02` · Lobby y reconexión con 2 cuentas** — invitación directa y unión en un clic; F5 en el lobby mantiene grupo y matchmaking; reconexión con backoff tras cortar la red. *(Desconexión en sala `LOBBY-B-05` ya cubierta en `#181`.)*
-- [ ] **`QA-06` · Reconexión en partida** — cortar la red o reiniciar `backend` en mitad de una partida y volver dentro de la gracia de 30 s con el tablero completo.
+- [ ] **`INF-05` + `QA-07` (`enogueir`) · HTTPS, WSS y seguridad** — `curl -k https://localhost:8443/api/health` → 200; WSS en DevTools; `429` en JSON al pasar el rate limit de `POST /api/auth/login` y `/register`; cabeceras (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, CSP sin bloqueos); cookies `HttpOnly`/`SameSite=Lax`/`Secure`; inputs vacíos, inválidos, XSS y SQLi; cero secretos en el repo.
+- [ ] **`INF-06` + `INF-09` (`enogueir`) · Higiene del repo** — `grep` confirma un solo nombre `postgres` para la BD; `git status` limpio tras `make` (`.env`, `certs/`, `node_modules/`, logs, `dist/`, `.make/` ignorados) y 2.º `make` sin relink.
+- [ ] **`QA-04` (`enogueir` auth/perfil/públicas · `raperez-` lobby/juego/espectador) · Consola de Chrome limpia** — 0 errores y 0 warnings en login, lobby, partida, espectador y Rules (carga de assets en `GameScene.ts`/`textures.ts`, Pixi en StrictMode, avatar, sockets).
+- [ ] **`QA-14` (`enogueir`, bonus Subject §IV.2) · Navegadores extra** — validar flujo completo (login, lobby, demo PixiJS y práctica) en Firefox y/o Edge y anotar resultados.
+- [ ] **`LOBBY-B-07` · `RT-08` · `RT-F-02` (`raperez-`) · Lobby y reconexión con 2 cuentas** — invitación directa y unión en un clic; F5 en el lobby mantiene grupo y matchmaking; reconexión con backoff tras cortar la red. *(Desconexión en sala `LOBBY-B-05` ya cubierta en `#181`.)*
+- [ ] **`QA-06` (`raperez-`) · Reconexión en partida** — cortar la red o reiniciar `backend` en mitad de una partida y volver dentro de la gracia de 30 s con el tablero completo.
+- [ ] **`QA-11` (`raperez-`) · Espectador** — entrar desde la lista de amigos a una partida en curso: tablero completo, `GameTopBar`, zoom, fullscreen, sin input y salida limpia.
+- [ ] **`QA-08` + `GAME-F-09` (`raperez-`, `brivera`) · Rendimiento** — FPS con `?debug=1` con 4 personajes (objetivo ~60 FPS estables) y anotarlos.
 
 ### Sesión en 42 (los 4, ≥2 PCs)
 
 - [ ] **`INF-16` + `QA-13` · Clon limpio y OAuth** — `git clone` en carpeta vacía → `.env` propio sin `changeme` → `make` (el 2.º `make` → `Nothing to be done`) → login con Google por `https://localhost:8443` en el PC servidor → desde otro PC por IP, el botón de Google no rompe la app.
 - [ ] **`QA-05` · Partida de 3–4 jugadores en ≥2 PCs** — chat global, invitación y partida completa hasta ganador o muerte súbita, sin desync. Anotar fecha, PCs y fallos.
-- [ ] **`QA-11` · Espectador** — entrar desde la lista de amigos a una partida en curso: tablero completo, `GameTopBar`, zoom, fullscreen, sin input y salida limpia.
-- [ ] **`QA-08` + `GAME-F-09` · Rendimiento** — FPS con `?debug=1` durante `QA-05` (objetivo 60 con 4 jugadores) y anotarlos.
 - [ ] **`QA-10` · Checklist final** — cada punto de `EVAL.md` con su evidencia (captura o log) y `make allcheck` en verde.
 
 ---
@@ -96,7 +93,9 @@
 
 ## Referencia — Cerrado recientemente
 
-- [x] **`feat/lobby-redesign` (11 commits atómicos, lista para PR)** — 6 `GameSettings` completos con 4 presets + Reset, split 2 columnas Juego (naranja) / Social (cian), selector de color e invitaciones rápidas en `LobbyGroupCard`, nomenclatura de grupo unificada, `LobbyNotificationBoard` fijo con auto-despliegue, paneles colapsables con presets `[Compacto | Equilibrado | Expandido]` y columnas niveladas, `LobbyTopBanner` con toggle fijo y blurs bitono/opuestos, `lobby:setConfig` en vivo desde el host, calavera en derrota con `"El ganador es {name}"`, **`FE-15`** (sistema global `--primary` naranja / `--secondary` cian / `--tertiary` acero ~50/50 en toda la app) y **`FE-16`** (`AboutUsPage` compacto sin scroll en 1080p + 1 línea extra de contribuciones en EN/ES/IT) — `ozamora-`.
+- [x] **`INF-19` (`#211`) · `USER-F-11` (`#210`)** — `.NOTPARALLEL: allcheck` en `Makefile` (0 warnings falsos en paralelo), listeners de `useFriendsStore` subidos a `AuthenticatedSessionBridge` (`App.tsx`) con actualización optimista en `friend:status`, presencia en vivo `online`/`in_game`/`offline` en `ProfilePagePublic` (`UI.badge.statusInGame`), `onSpectate` en `ProfilePagePrivate` y spec mínima (`ProfilePagePublic.spec.tsx`) — `ozamora-` (`#219`, `801ab29`).
+- [x] **`GAME-B-29` (backend)** — `overtime-system.ts` sobrescribe también `INDESTRUCTIBLE` con `WALL` — `raperez-` (`#217`, `8239a41`).
+- [x] **`feat/lobby-redesign` (`FE-15` · `FE-16` + foco blanco)** — 6 `GameSettings` completos con 4 presets + Reset, split 2 columnas Juego (naranja) / Social (cian), selector de color e invitaciones rápidas en `LobbyGroupCard`, nomenclatura de grupo unificada, `LobbyNotificationBoard` fijo con auto-despliegue y contador cian, paneles colapsables con presets `[Compacto | Equilibrado | Expandido]`, `LobbyTopBanner` con toggle fijo y blurs bitono/opuestos, `lobby:setConfig` en vivo, calavera en derrota, sistema global `--primary` naranja / `--secondary` cian / `--tertiary` acero + `--ring` blanco de teclado y `AboutUsPage` compacto sin scroll en 1080p — `ozamora-` (`#215`, `e910f97`).
 - [x] **`SHR-08`** — enlace al tablero de GitHub Projects ([ft_bomberman](https://github.com/users/Dardo95/projects/1)) añadido en `wiki/HOME.md` — `ozamora-`.
 
 - [x] **`FE-07` (`#120`) · `QA-09` (`#121`) · `NOTIF-F-01` + persistencia de sockets y pulido UX** — teclado/ARIA en `SideDrawer`/`Header`/`LanguageSwitcher`, toasts globales `sonner` abajo a la derecha (`15 s` en `shared/src/timings.ts`), `AuthenticatedSessionBridge` en `App.tsx` + `presenceDisconnectGraceMs` a `3 s`, orden de amigos online-first, `useAutoDismiss` (`5 s`), fix de scroll en `GlobalChat` y `/about-us` compacto — `ozamora-` (`#214`, `cc55803`).
