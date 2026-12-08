@@ -59,7 +59,11 @@ A lobby is an in-memory group (max 4) with a host. Every user always has one: if
 ```json
 {
   "id": "uuid", "hostUserId": 1, "createdAt": "...",
-  "members": [{ "userId": 1, "username": "brivera", "joinedAt": "...", "isHost": true }]
+  "config": {
+    "mode": "PUBLIC", "mapId": "map3",
+    "settings": { "initialBombs": 1, "initialSpeed": 1, "initialBlastRadius": 1, "fuseTime": 3, "powerUpDropRate": 60, "matchDurationSeconds": 150 }
+  },
+  "members": [{ "userId": 1, "username": "brivera", "joinedAt": "...", "color": "blue", "isHost": true }]
 }
 ```
 **`LobbyInvitationView`**
@@ -76,6 +80,8 @@ Invitations expire after 5 minutes.
 | `lobby:accept` | `{ invitationId }` | `lobby:joined` `LobbySnapshot` | new lobby: `lobby:updated` | invitation id required · invitation not found · lobby no longer exists · lobby full |
 | `lobby:reject` | `{ invitationId }` | `lobby:invitationRejected` `{ invitationId }` | — | invitation id required · invitation not found |
 | `lobby:leave` | — | `lobby:left` `{ lobbyId }`, then `lobby:state` with your new solo lobby | old lobby: `lobby:updated` | — |
+| `lobby:setColor` | `{ color: 'blue' \| 'green' \| 'red' \| 'yellow' }` | — | lobby: `lobby:updated` | invalid character color · not in a lobby · color is already taken |
+| `lobby:setConfig` | `{ mode?, mapId?, settings? }` (host only) | — | lobby: `lobby:updated` | not in a lobby · only the host can update group settings · invalid lobby configuration · invalid game mode · invalid map selected · invalid settings |
 
 - `lobby:sync` is what the lobby page sends on load. `lobby:create` returns the same lobby if you already have one.
 - `lobby:invite` matches the username without case (`Raul` finds `raul`, PR #131).
@@ -106,7 +112,7 @@ Invitations expire after 5 minutes.
 | `game:matchmaking` | `{ mapId, mode: 'PUBLIC' \| 'PRIVATE' \| 'PRACTICE', settings? }` | `game:matchmakingStatus` (see below) |
 | `game:cancelMatchmaking` | — | `game:matchmakingCancelled` `{ cancelled: boolean }` |
 
-**`settings`** (`GameSettings`, optional, ignored in `PUBLIC`): `{ initialBombs: 1–3, initialSpeed: 1–3, fuseTime: 2–5 }` (integers; `fuseTime` in seconds). Missing fields take the defaults (`1`, `1`, `3`).
+**`settings`** (`GameSettings`, optional, ignored in `PUBLIC`): `{ initialBombs: 1–5, initialSpeed: 1–8, initialBlastRadius: 1–8, fuseTime: 1–5, powerUpDropRate: 0–100 (step 10), matchDurationSeconds: 30–300 (step 30) }` (integers; `fuseTime` and `matchDurationSeconds` in seconds). Missing fields take `DEFAULT_GAME_SETTINGS`.
 
 **Modes**
 
