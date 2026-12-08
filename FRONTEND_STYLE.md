@@ -254,4 +254,4 @@ La identidad bicromática ~50/50 (naranja / cian, con superficies neutras en `--
   - **Rules (`/rules`)**: Movimiento (`WASD`/Flechas) en **cian**, Bomba (`SPACE`) en **naranja**, mecánicas y modos alternando **cian / naranja**.
   - **Legal (`/terms` y `/privacy`)**: **Términos** 100% **cian** y **Política de privacidad** 100% **naranja**.
   - **About Us (`/about-us`)**: badge de equipo en **cian**, Frontend/Diseño (Oliver y Brenda) en **naranja**, Backend/DevOps (Raúl y Eduardo) en **cian**, enlaces sociales en `tertiary` con hover **cian** y layout compacto sin scroll en 1080p (`FE-16` ✅).
-  - **Project (`/project`) y 404**: *Mandatory* en **naranja**, *Bonus / From SUBJECT* en **ámbar**, *Extra Features / Custom* (`8 Features` y hover de `Repository`) en **cian**; 404 con `Rules` en naranja y `Project`/`About Us` en cian.
+  - **Project (`/project`) y 404**: *Mandatory* en **naranja**, *Bonus / From SUBJECT* en **ámbar**, *Extra Features / Custom* (`8 Features` y hover de `Repository`) en **cian**; 404 con todos los accesos rápidos (`About the Game`, `About the Project`, `About Us`) en **cian**.
