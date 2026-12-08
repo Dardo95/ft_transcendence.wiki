@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-08 (cierre de sesión)** con `main` (PRs `#214`, `#215`, `#217`, `#219`, `#220` `GAME-B-25`, `#224` `STAT-F-01`, `#225` `LOBBY-F-06` mergeadas; PR `#230` `feat/fe-lobby-polish` abierta).
+> **Sincronizado: 2026-12-08 (cierre de sesión)** con `main` (PRs `#214`, `#215`, `#217`, `#219`, `#220` `GAME-B-25`, `#224` `STAT-F-01`, `#225` `LOBBY-F-06`, `#230` `feat/fe-lobby-polish` cerradas).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -24,6 +24,12 @@
   *Hecho cuando:* todos los imports están actualizados, `make allcheck` pasa en verde y cada módulo tiene su carpeta clara en `frontend/src/features/`.
 - [ ] **`CLEAN-03` (`#205`, `ozamora-`) · Reorganizar la capa React de `features/game`** (S) — dividir la capa React de `frontend/src/features/game/` por responsabilidad (`components/`, `overlays/`, `sidebar/` y `hud/`) sin tocar las carpetas de PixiJS ni de la demo.
   *Hecho cuando:* `features/game/` queda separado limpiamente por responsabilidad y `make allcheck` pasa en verde.
+- [ ] **`FE-17` (`ozamora-`) · Scroll arriba al pulsar enlaces del footer (`FooterPublic` y `Footer`)** (XS) — al hacer clic en cualquier `<Link>` del footer (público o privado), ejecutar `window.scrollTo({ top: 0, behavior: 'auto' })` incluso si ya estás en esa misma ruta.
+  *Hecho cuando:* al navegar desde el footer (estando o no loggeado), la página aparece siempre arriba del todo.
+- [ ] **`FE-18` (`ozamora-`) · Unfriend + rediseño simétrico de `ProfilePagePublic` / `ProfilePagePrivate` (`ProfileStatsSection`)** (S) — en `ProfilePagePublic`, badge `Amigos` en Card 1 + botón `Eliminar amigo` con `ConfirmDialog` (`removeFriend`); mover `"Registered on"` a Card 1 junto a `#id` en **ambos** perfiles; y unificar Card 2 en los dos con `LevelProgress` + `border-t` + `ProfileStatsSection` (`Statistics` + botón `View full stats` a `/stats` + `PlayerStatsSummary`).
+  *Hecho cuando:* se puede hacer unfriend desde `/profile/:username`, ambos perfiles muestran `"Registered on"` en Card 1 y comparten exactamente la misma Card 2.
+- [ ] **`FE-19` (`ozamora-`) · Experimento visual de colocación en Card 1 (`ProfilePagePublic`)** (XS, tras `FE-18`) — Avatar a la izquierda + bloque de info arriba en escritorio (`lg:`, centrado en móvil y *split-view* igual que `ProfilePagePrivate`) + barra inferior (`border-t pt-4`) con Estado/`Amigos` a la izquierda y botones de acción en fila horizontal a la derecha.
+  *Hecho cuando:* la cabecera de `ProfilePagePublic` queda equilibrada, compacta en altura y coherente en móvil/*split-view*.
 - [ ] **`FE-06` · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado: buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas (incluido `/stats`). *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ✅ en `#207`; `FE-14` `#206` sin anglicismos ES/IT ✅ en `#213`; issue `#30` cerrada.)*
   *Hecho cuando:* cambiar de idioma en caliente traduce todas las vistas, incluida la partida, y la preferencia sigue tras F5.
 
@@ -68,28 +74,17 @@
 
 ---
 
-## 4. Solo si sobra tiempo *(extras y colchones opcionales — ordenados por impacto/esfuerzo)*
+## 4. Solo si sobra tiempo *(extras opcionales — ordenados por criticidad y rapidez)*
 
-### A. Extras rápidos del Subject *(posible colchón +1 pt Minor si se deciden reclamar)*
-
-1. **`QA-14` · Compatibilidad con navegadores adicionales (Subject §IV.2)** (XS–S, QA/FE/DOC, asignada a `enogueir` en [[QA_CHECKLIST]]) — validar flujo completo y PixiJS/WebSockets en al menos 2 navegadores extra (Firefox y Edge/Safari), corregir cualquier ajuste menor y documentar resultados en `README.md`.
-2. ~~`STAT-B-03` + `STAT-F-03` · Leaderboard y estadísticas globales~~ — 🟡 **En PR `#230`** (`GET /api/stats/global`, resumen de arena + Top 10 en `/stats`, resumen personal + barra W/D/L en perfil privado, y `seed.mjs` con XP coherente).
-3. ~~`GDPR-01`~~ — ❌ **Descartado** (decisión 08/12).
-
-### B. Pulido UI y features extra *(0 puntos)*
-
-4. ~~`AI-10` · Modo Práctica configurable (1–3 bots + Estáticos/Activos)~~ — 🟡 **En PR `#230`** (IA compartida `shared/src/bot-ai.ts`, tarjetas gemelas en `GameSettingsCard`, EN/ES/IT actualizados).
-5. **`GAME-F-32` · Extras rápidos de UX/Juego** (S, FE+BE) — sonido Web Audio API + toggle silencio en `GameTopBar`, contador de espectadores en directo (`N viendo`) y botón "Revancha" en `EndScreenOverlay` para Privada/Práctica.
-6. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
-7. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
-8. **`INF-16` (opcional)** (INFRA, XS) — que `make` autogenere `POSTGRES_PASSWORD` como `JWT_SECRET` *(menos recomendable por riesgo de desincronizar volúmenes locales)*.
-9. **`FE-17` · Scroll arriba al pulsar enlaces del footer (`FooterPublic` y `Footer`)** (XS, FE) — al hacer clic en cualquier enlace del footer (público o privado), hacer `window.scrollTo({ top: 0, behavior: 'auto' })` para empezar siempre arriba del todo incluso al repetir la misma ruta.
+1. **`GAME-F-31` · Fluidez de movimiento/esquinas y dirección del sprite** (S, FE/BE — **prioridad alta**) — importante a velocidades altas para evitar enganches al girar: margen de gracia (~100 ms) antes de volver a *idle* en `PlayerSprite.ts`, conservar fase de ciclo y deslizamiento gradual en esquinas en `movement-system.ts` *(re-evaluar junto a `GAME-F-27` en red real)*.
+2. **`INF-14` (`enogueir`) · Túnel con dominio fijo para OAuth** (M, INFRA) — p. ej. Cloudflare Tunnel en su servidor para usar login de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
+3. **`GAME-F-32` · Extras rápidos de UX/Juego** (S, FE+BE — **prioridad baja**) — sonido Web Audio API + toggle silencio en `GameTopBar`, contador de espectadores en directo (`N viendo`) y botón "Revancha" en `EndScreenOverlay` para Privada/Práctica.
 
 ---
 
 ## Referencia — Cerrado recientemente
 
-- [ ] **🟡 PR abierta `#230` (`feat/fe-lobby-polish`, `ozamora-`)** — `AI-10` (1–3 bots `Static`/`Active` + IA compartida `shared/src/bot-ai.ts`), `STAT-B-03`/`STAT-F-03` (`GET /api/stats/global`, Arena overview + Top 10 Leaderboard en `/stats`, resumen personal + barra W/D/L en `ProfilePagePrivate` y `seed.mjs` con 12 partidas/XP coherente), `GAME-B-29` demo overtime (`INDESTRUCTIBLE` → `WALL`, conservando `wallLayer` bajo `playerLayer` para no tapar name tags de fila 1), fin de demo congelado + Oliver amarillo, `--header-card-bg` bitono + espaciado unificado, paridad de altura 2 columnas en `/game` + leyenda (`Muro`, `Mesa indestructible`, `Caja destructible`, `Bomba`, `Mejoras`, `Controles`) + tira demo equilibrada, y Extra Features de `ProjectPage` alineadas a `SUBJECT.md` (`Reclamable · Menor (1 pt)` en `gameStats` y `themeTokens`).
+- [x] **PR `#230` (`feat/fe-lobby-polish`, `ozamora-`)** — `AI-10` (1–3 bots `Static`/`Active` + IA compartida `shared/src/bot-ai.ts`), `STAT-B-03`/`STAT-F-03` (`GET /api/stats/global`, Arena overview + Top 10 Leaderboard en `/stats`, resumen personal + barra W/D/L en `ProfilePagePrivate` y `seed.mjs` con 12 partidas/XP coherente), `GAME-B-29` demo overtime (`INDESTRUCTIBLE` → `WALL`, conservando `wallLayer` bajo `playerLayer` para no tapar name tags de fila 1), fin de demo congelado + Oliver amarillo, `--header-card-bg` bitono + espaciado unificado, paridad de altura 2 columnas en `/game` + leyenda (`Muro`, `Mesa indestructible`, `Caja destructible`, `Bomba`, `Mejoras`, `Controles`) + tira demo equilibrada, y Extra Features de `ProjectPage` alineadas a `SUBJECT.md` (`Reclamable · Menor (1 pt)` en `gameStats` y `themeTokens`).
 - [x] **`LOBBY-F-06` (`#223`)** — corrige `SOCKET OFFLINE` en `/lobby` leyendo `gameSocket.connected` con `useSyncExternalStore` + 2 tests de regresión — `brivera` (`#225`).
 - [x] **`STAT-F-01` (`#209`)** — `/stats` reactivada con resumen, historial paginado, stats en perfil público, `MAP_NAMES` compartido y eliminación de `MatchPlayer.score` (⚠️ `make clean-db && make && make seed`) — `brivera` (`#224`).
 - [x] **`GAME-B-25`** — motor puro de física, colisiones, explosiones con cadena y power-ups movido a `shared/src/physics.ts` y compartido por backend y demo + `shared-physics.spec.ts` — `raperez-` (`#220`, `f23ea9f`).
