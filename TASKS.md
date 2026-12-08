@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-07** con `main` @ `de94557`, PRs mergeados (hasta `#213`), PR `#214` abierta e issues (hasta `#211`).
+> **Sincronizado: 2026-12-08** con `main` @ `cc55803` (PR `#214` mergeada), rama `feat/lobby-redesign` lista para PR e issues (hasta `#211`).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -76,20 +76,32 @@
 
 ---
 
-## 4. Solo si sobra tiempo *(0 puntos — ordenados de más a menos recomendados)*
+## 4. Solo si sobra tiempo *(extras y colchones opcionales — ordenados por impacto/esfuerzo)*
 
-1. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
-2. **`STAT-B-03` + `STAT-F-03`** (BE+FE, S+S) — `GET /api/leaderboard` y tabla de ranking en `StatsPage` con tu fila resaltada *(complemento opcional tras `STAT-F-01` `#209`)*.
-3. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
-4. **`INF-16` (opcional)** (INFRA, XS) — que `make` autogenere `POSTGRES_PASSWORD` como `JWT_SECRET` *(menos recomendable por riesgo de desincronizar volúmenes locales)*.
+### A. Extras rápidos del Subject *(posible colchón +1 pt Minor si se deciden reclamar)*
+
+1. **`QA-14` · Compatibilidad con navegadores adicionales (Subject §IV.2)** (XS–S, QA/FE/DOC) — validar flujo completo y PixiJS/WebSockets en al menos 2 navegadores extra (Firefox y Edge/Safari), corregir cualquier ajuste menor y documentar resultados en `README.md`.
+2. **`STAT-B-03` + `STAT-F-03` · Leaderboard y cierre de Estadísticas (Subject §IV.3)** (S+S, BE+FE, tras `STAT-F-01` `#209`) — `GET /api/leaderboard` y tabla de ranking en `StatsPage` con tu fila resaltada.
+3. **`GDPR-01` · Exportación de datos y borrado de cuenta (Subject §IV.8)** (S–M, BE+FE) — `GET /api/users/me/export` (descarga JSON de perfil, amigos e historial) + `DELETE /api/users/me` con modal de confirmación en perfil.
+
+### B. Pulido UI y features extra *(0 puntos)*
+
+4. **`FE-16` · Pulido compacto de `AboutUsPage` sin scroll** (XS, FE) — ajustar `margin`/`padding` de la cabecera y tarjetas y añadir 1 línea extra de contribuciones recientes por integrante en EN/ES/IT manteniendo la vista sin scroll en 1080p.
+5. **`FE-15` · Sistema de color global Naranja + Cian (`--primary` / `--secondary` / `--tertiary`)** (M, FE) — renombrar tokens en `index.css`/`layoutStyles.ts`/`shadcn` (`--primary` naranja Juego/Marca, `--secondary` cian Social/Comunidad sustituyendo `--info`, `--tertiary` Zinc 800 antiguo `--secondary`) y extender Cian a Perfil social, Toasts sociales, Espectador, `AboutUsPage`, `ProjectPage` y `StatsPage` (especificación en [[FRONTEND_STYLE]]).
+6. **`AI-10` · Modo Práctica configurable (1–3 bots + Estáticos/Activos)** (M, BE+FE+DOC) — elegir entre `1` y `3` bots y alternar entre estáticos o activos (piloto básico tipo `demoPilot` en servidor), actualizando todas las referencias `"1 vs Bot"` en EN/ES/IT y wiki.
+7. **`GAME-F-32` · Extras rápidos de UX/Juego** (S, FE+BE) — sonido Web Audio API + toggle silencio en `GameTopBar`, contador de espectadores en directo (`N viendo`) y botón "Revancha" en `EndScreenOverlay` para Privada/Práctica.
+8. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
+9. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
+10. **`INF-16` (opcional)** (INFRA, XS) — que `make` autogenere `POSTGRES_PASSWORD` como `JWT_SECRET` *(menos recomendable por riesgo de desincronizar volúmenes locales)*.
 
 ---
 
 ## Referencia — Cerrado recientemente
 
+- [x] **`feat/lobby-redesign` (9 commits atómicos, lista para PR)** — 6 `GameSettings` completos con 4 presets + Reset, split 2 columnas Juego (naranja) / Social (cian), selector de color e invitaciones rápidas en `LobbyGroupCard`, nomenclatura de grupo unificada, `LobbyNotificationBoard` fijo con auto-despliegue, paneles colapsables con presets `[Compacto | Equilibrado | Expandido]` y columnas niveladas, `LobbyTopBanner` con toggle fijo y blurs bitono/opuestos, `lobby:setConfig` en vivo desde el host y calavera en derrota con `"El ganador es {name}"` — `ozamora-`.
 - [x] **`SHR-08`** — enlace al tablero de GitHub Projects ([ft_bomberman](https://github.com/users/Dardo95/projects/1)) añadido en `wiki/HOME.md` — `ozamora-`.
 
-- [x] **`FE-07` (`#120`) · `QA-09` (`#121`) · `NOTIF-F-01` + persistencia de sockets y pulido UX** — teclado/ARIA en `SideDrawer`/`Header`/`LanguageSwitcher`, toasts globales `sonner` abajo a la derecha (`15 s` en `shared/src/timings.ts`), `AuthenticatedSessionBridge` en `App.tsx` + `presenceDisconnectGraceMs` a `3 s`, orden de amigos online-first, `useAutoDismiss` (`5 s`), fix de scroll en `GlobalChat` y `/about-us` compacto — `ozamora-` (PR `#214` abierta, lista para mergear).
+- [x] **`FE-07` (`#120`) · `QA-09` (`#121`) · `NOTIF-F-01` + persistencia de sockets y pulido UX** — teclado/ARIA en `SideDrawer`/`Header`/`LanguageSwitcher`, toasts globales `sonner` abajo a la derecha (`15 s` en `shared/src/timings.ts`), `AuthenticatedSessionBridge` en `App.tsx` + `presenceDisconnectGraceMs` a `3 s`, orden de amigos online-first, `useAutoDismiss` (`5 s`), fix de scroll en `GlobalChat` y `/about-us` compacto — `ozamora-` (`#214`, `cc55803`).
 - [x] **`GAME-F-11` (`#196`) · `FE-05` (`#195`) · `FE-08` (`#194`) · `FE-14` (`#206`) + pulido UI/i18n** — `ReconnectingOverlay`, estados de carga/error, responsive completo + `MapSelector` compacto, pills/modales (`ConfirmDialog`/`SessionReplacedDialog`)/7 overlays unificados, `hudStyles` absorbido en `UI.hud` y `layoutStyles` aplanado, `ProjectPage` responsive + 8 Extra Features + `Custom Dark Theme`, y ES/IT sin anglicismos — `ozamora-` (`#213`, `de94557`).
 - [x] **`[GAME-assets]` (`GAME-F-21`)** — texturas de bordes de muro, dos nuevos estilos de decoración de mesas, actualización de tiles/power-ups/bomba y `GameScene.spec.ts` en `happy-dom` — `brivera` (`#212`, `1d0394c`).
 

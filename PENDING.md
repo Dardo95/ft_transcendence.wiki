@@ -1,6 +1,6 @@
 # `ft_transcendence` — Guía de pendientes y cierre
 
-> **Estado sincronizado a 07/12/2026** con `main` @ `de94557`, PRs mergeados (hasta `#213`), PR `#214` abierta e issues (hasta `#211`).
+> **Estado sincronizado a 08/12/2026** con `main` @ `cc55803` (PR `#214` mergeada), rama `feat/lobby-redesign` lista para PR e issues (hasta `#211`).
 >
 > *Fuente de verdad de estados:* [[TO-DO]] · *Lista detallada por ID y bloques de ejecución:* [[TASKS]] · *Criterios de corrección:* [[SUBJECT]], [[EVAL]], [[SET-UP]].
 
@@ -16,7 +16,7 @@
 
 ## 🧭 Resumen ejecutivo: dónde estamos
 
-El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#146`–`#213` mergeados + PR `#214` abierta). Lo que falta, en este orden (lista detallada en [[TASKS]]):
+El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#146`–`#214` mergeados + `feat/lobby-redesign` lista para PR). Lo que falta, en este orden (lista detallada en [[TASKS]]):
 
 1. **Terminar el código:** backend/infra (`INF-19` `#211` `.NOTPARALLEL: allcheck`, `GAME-B-29` overtime `WALL` encima de todo y `GAME-B-25` motor puro en `shared`) y frontend (`STAT-F-01` `#209` y `USER-F-11` `#210` presencia en vivo en perfiles asignadas a `enogueir`, `GAME-F-27` `#197`, `GAME-F-30` `#204` con `brivera`, `CLEAN-02` `#200`, `CLEAN-03` `#205` y, la última, la pasada final de i18n `FE-06`). ⚠️ Tras el pull de `#208` (`DB-14`/`GAME-B-27`), ejecutar `make clean-db && make` (o `make fclean && make`).
 2. **QA sobre el código final:** primero en local con `make` (seguridad, consola limpia, reconexión) y después la sesión en 42 con ≥2 PCs (clon limpio + OAuth, partida de 3–4 jugadores, espectador, checklist final).
@@ -26,7 +26,7 @@ El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#14
 
 ## 📊 Estado de los módulos reclamados (14 mandatory + 5 bonus = 19 pts)
 
-> ⚠️ **Sin colchón de reserva:** si falla **1 solo Major** (bajar de 14 pts), el proyecto **suspende** (y los bonus pasan a 0). Si falla **1 Minor**, se pierde 1 punto directamente (18/19).
+> ⚠️ **Sin colchón de reserva actualmente:** si falla **1 solo Major** (bajar de 14 pts), el proyecto **suspende** (y los bonus pasan a 0). Si falla **1 Minor**, se pierde 1 punto directamente (18/19). En [[TASKS]] §4A hay 3 candidatos rápidos del Subject para añadir colchón (+1 pt Minor cada uno) si sobra tiempo: `QA-14` (navegadores adicionales), `STAT-B-03`+`STAT-F-03` (leaderboard) y `GDPR-01` (exportar datos y borrar cuenta).
 
 | Módulo | Tipo | Pts | Estado | Qué falta para blindarlo en la defensa |
 | :--- | :--- | :-: | :-: | :--- |

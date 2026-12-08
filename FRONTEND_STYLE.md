@@ -216,14 +216,15 @@ Aparece en todas las páginas como Home, Reglas, etc.
 └─────────────────────────────────────────────────────────────┘
 ```
 
-Tokens reales del tema (`frontend/src/index.css`, estilo shadcn sobre Tailwind; solo hay tema oscuro):
+Tokens reales actuales del tema (`frontend/src/index.css`, estilo shadcn sobre Tailwind; solo hay tema oscuro):
 
 ```css
 --background: rgba(9, 9, 11, 1);          /* Zinc 950: fondo general */
 --foreground: rgba(250, 250, 250, 1);     /* texto principal */
 --card: rgba(24, 24, 27, 1);              /* Zinc 900: tarjetas, modales, popovers */
---primary: rgba(249, 115, 22, 1);         /* Orange 500: acción principal y anillo de foco */
---secondary: rgba(39, 39, 42, 1);         /* Zinc 800: superficies secundarias y píldoras */
+--primary: rgba(249, 115, 22, 1);         /* Orange 500: Juego, acción principal y marca */
+--info: rgba(56, 189, 248, 1);            /* Sky 400 (Cian eléctrico): módulo Social en Lobby */
+--secondary: rgba(39, 39, 42, 1);         /* Zinc 800: superficies neutras y píldoras (pendiente migrar a --tertiary en FE-15) */
 --accent: rgba(245, 158, 11, 1);          /* Amber 500: brillo cálido */
 --destructive: rgba(220, 38, 38, 1);      /* Red 600: errores, derrota */
 --success: rgba(5, 150, 105, 1);          /* Emerald 600: éxito, victoria */
@@ -231,6 +232,22 @@ Tokens reales del tema (`frontend/src/index.css`, estilo shadcn sobre Tailwind; 
 --input: rgba(63, 63, 70, 1);             /* Zinc 700 */
 --radius: 0.625rem;
 
---font-heading: 'Jersey 25', sans-serif;  /* títulos */
+--font-heading: 'Gabarito', sans-serif;   /* títulos */
 --font-sans: 'Lekton', monospace;         /* texto */
 ```
+
+### Plan de sistema de color global Naranja + Cian (`FE-15`, en Extras)
+
+Para extender la identidad bicromática del Lobby a toda la app con tokens semánticos limpios:
+
+- **Refactor de tokens (`index.css`, `layoutStyles.ts` y `shadcn/ui`):**
+  - `--primary`: **Naranja llama** (`rgba(249, 115, 22, 1)`) → Juego, acciones principales y marca.
+  - `--secondary`: **Cian eléctrico** (`rgba(56, 189, 248, 1)`, sustituyendo `--info`) → Social, comunidad, cuenta y estados informativos.
+  - `--tertiary`: **Gris acero / Zinc 800** (`rgba(39, 39, 42, 1)`, antiguo `--secondary`) → Superficies neutras, píldoras base y botones secundarios neutros (`Cancelar`, `Volver`, etc.).
+- **Mapa de color propuesto por vista:**
+  - **Lobby (`/lobby`)**: Juego en **naranja** · Social (`NotificationBoard`, `FriendList`, `AddFriend`, `GlobalChat`) en **cian** · `TopBanner` con blur bitono (expandido) y blurs opuestos naranja/cian (minimizado) *(ya aplicado)*.
+  - **Perfil (`/profile` y `/profile/:username`)**: bloque social (lista de amigos, solicitudes entrantes, bloqueados, badges de amistad/presencia) en **cian**; barra de nivel/XP y acciones de edición/guardado en **naranja**.
+  - **Toasts globales (`useGlobalNotifications`)**: borde y botón de acción para invitaciones de grupo y solicitudes de amistad en **cian**.
+  - **Espectador (`/game/:id?mode=spectator`)**: cabecera, badge de modo espectador y controles de enfoque en **cian** (diferenciándolo visualmente de la vista de jugador activo en **naranja**).
+  - **About Us (`/about-us`)**: enlaces sociales del equipo y acentos de tarjeta en **cian** (además de `FE-16`: reducir márgenes/paddings y añadir 1 línea más de contribuciones por integrante sin scroll en 1080p).
+  - **Project (`/project`) y Stats (`/stats`)**: etiquetas de módulos sociales/tiempo real y métricas de comunidad/ranking en **cian**; módulos de motor/juego y victorias destacadas en **naranja**.
