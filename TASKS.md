@@ -83,6 +83,7 @@
 6. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
 7. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
 8. **`INF-16` (opcional)** (INFRA, XS) — que `make` autogenere `POSTGRES_PASSWORD` como `JWT_SECRET` *(menos recomendable por riesgo de desincronizar volúmenes locales)*.
+9. **`FE-17` · Scroll arriba al pulsar enlaces del footer (`FooterPublic` y `Footer`)** (XS, FE) — al hacer clic en cualquier enlace del footer (público o privado), hacer `window.scrollTo({ top: 0, behavior: 'auto' })` para empezar siempre arriba del todo incluso al repetir la misma ruta.
 
 ---
 
