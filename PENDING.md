@@ -1,6 +1,6 @@
 # `ft_transcendence` — Guía de pendientes y cierre
 
-> **Estado sincronizado a 08/12/2026** con `main` (PRs `#214`, `#215` `feat/lobby-redesign`, `INF-19` `#211` y `USER-F-11` `#210` completadas).
+> **Estado sincronizado a 08/12/2026 (cierre de sesión)** con `main` (PRs `#214`–`#225`: `GAME-B-25` `#220`, `STAT-F-01` `#224`, `LOBBY-F-06` `#225` mergeadas; PR `#230` `feat/fe-lobby-polish` abierta).
 >
 > *Fuente de verdad de estados:* [[TO-DO]] · *Lista detallada por ID y bloques de ejecución:* [[TASKS]] · *Criterios de corrección:* [[SUBJECT]], [[EVAL]], [[SET-UP]].
 
@@ -16,9 +16,9 @@
 
 ## 🧭 Resumen ejecutivo: dónde estamos
 
-El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#146`–`#215` + `INF-19` `#211` y `USER-F-11` `#210` completados). Lo que falta, en este orden (lista detallada en [[TASKS]]):
+El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#146`–`#225` mergeadas + PR `#230` abierta). Lo que falta, en este orden (lista detallada en [[TASKS]]):
 
-1. **Terminar el código:** backend/infra (`GAME-B-29` overtime `WALL` encima de todo y `GAME-B-25` motor puro en `shared`) y frontend (`STAT-F-01` `#209` asignada a `enogueir`, `GAME-F-27` `#197`, `GAME-F-30` `#204` con `brivera`, `CLEAN-02` `#200`, `CLEAN-03` `#205` y, la última, la pasada final de i18n `FE-06`). ⚠️ Tras el pull de `#208` (`DB-14`/`GAME-B-27`), ejecutar `make clean-db && make` (o `make fclean && make`).
+1. **Terminar el código (solo FE):** `GAME-F-27` (`#197`, ya desbloqueada tras `#220`), `GAME-F-30` (`#204` con `brivera`), `CLEAN-02` (`#200`), `CLEAN-03` (`#205`) y, la última, la pasada final de i18n `FE-06`. *(Backend de código cerrado: `GAME-B-25` ✅ `#220`, `STAT-F-01` ✅ `#224`, `LOBBY-F-06` ✅ `#225`, `GAME-B-29` FE + `AI-10` + `STAT-B-03`/`STAT-F-03` en PR `#230`.)* ⚠️ Tras el pull de `#224` (`MatchPlayer.score` eliminado), ejecutar `make clean-db && make && make seed`.
 2. **QA sobre el código final:** primero en local con `make` (seguridad, consola limpia, reconexión) y después la sesión en 42 con ≥2 PCs (clon limpio + OAuth, partida de 3–4 jugadores, espectador, checklist final).
 3. **Documentación:** completar y mergear el `README.md` (`DOC-02`..`06`, PR `#179` abierta por `enogueir`, pendiente de `DB-12` —ya desbloqueada tras `#208`— y contribuciones individuales) y ensayo de defensa (`DOC-09`).
 
@@ -42,7 +42,7 @@ El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#14
 | **Game customization** (ajustes, 3 mapas, power-ups) | Minor | 1 | ✅ | Miniaturas (`#182`) y selector de color de personaje sincronizado (`#186`) ✅ |
 | **Spectator mode** | Minor | 1 | ✅ | Probar demo entrando a partida en curso desde amigos (`QA-11`) |
 | **OAuth 2.0** (Google) | Minor | 1 | ✅ | Probar en PC de 42 por `localhost` y botón por IP (`QA-13`) |
-| *Game stats & match history* | *Minor* | *0* | ❌ | *No se reclama (solo Feature extra; persistencia de partidas, XP y kills ✅ en `#208`)* |
+| *Game stats & match history* | *Minor* | *0* | ✅ *(en `#224` + PR `#230`)* | *No se reclama por defecto, pero queda lista como colchón +1 pt si hiciera falta (`/stats` global + Top 10 Leaderboard + historial paginado + stats en perfiles)* |
 
 ---
 
@@ -51,8 +51,8 @@ El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#14
 > El detalle de cada tarea, con su *Hecho cuando*, está en [[TASKS]].
 
 ### 1. Código (primero)
-* **Backend / Infra:** `GAME-B-29` *(antes `GAME-B-27`)* (overtime `WALL` encima de todo, BE+FE) → `GAME-B-25` (motor puro en `shared` + demo). *(Ya mergeadas: `AUTH-B-18` y `USER-B-18` `#185`, `GAME-B-26` `#199`, `SHR-09` `#203`, `DB-14` + `GAME-B-27` + `GAME-B-28` `#208`, `INF-19` `#211`.)*
-* **Frontend:** `STAT-F-01` (`#209`, `enogueir`, `StatsPage` real + reactivar `/stats`) → `GAME-F-27` (`#197`, predicción local) → `GAME-F-30` (`#204`, animación power-ups y sombra, `ozamora-`/`brivera`) → `CLEAN-02` (`#200`) y `CLEAN-03` (`#205`, reorganizar carpetas frontend/game) → `FE-06` (i18n final, la última). *(Ya mergeadas: `#212` assets/decoración, `#213` con `GAME-F-11`/`FE-05`/`FE-08`/`FE-14`, `#214` con `FE-07`/`NOTIF-F-01`/sockets persistentes, `#215` rediseño Lobby + `FE-15`/`FE-16`, y `USER-F-11` `#210` presencia en vivo en perfiles.)*
+* **Backend / Infra:** cerrado en código (`GAME-B-25` ✅ `#220`, `GAME-B-29` BE ✅ `#217` + FE en PR `#230`, `STAT-B-03` en PR `#230`).
+* **Frontend:** `GAME-F-27` (`#197`, predicción local, ya desbloqueada) → `GAME-F-30` (`#204`, animación power-ups y sombra, `ozamora-`/`brivera`) → `CLEAN-02` (`#200`) y `CLEAN-03` (`#205`) → `FE-06` (i18n final, la última). *(Ya mergeadas: `#224` `STAT-F-01`, `#225` `LOBBY-F-06`, `#219` `INF-19`/`USER-F-11`, `#215` rediseño Lobby; en PR `#230`: `AI-10`, `STAT-F-03`, `GAME-B-29` FE y pulido `/game` + `ProjectPage`.)*
 * **Git/GitHub:** `SHR-08` ✅ (enlace al tablero de GitHub Projects en `HOME.md`) e issue `#106` cerrada.
 
 ### 2. QA (con el código cerrado)

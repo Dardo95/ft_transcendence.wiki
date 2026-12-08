@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-08** con `main` (PRs `#214`, `#215` `feat/lobby-redesign`, `#217` overtime backend, `#219` `INF-19` + `USER-F-11` mergeadas).
+> **Sincronizado: 2026-12-08 (cierre de sesión)** con `main` (PRs `#214`, `#215`, `#217`, `#219`, `#220` `GAME-B-25`, `#224` `STAT-F-01`, `#225` `LOBBY-F-06` mergeadas; PR `#230` `feat/fe-lobby-polish` abierta).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -12,24 +12,19 @@
 
 ### Backend / Infra
 
-- [ ] **`GAME-B-29` *(resto FE + spec tras `#217`)* · Overtime: `WALL` en demo, `wallLayer` encima y actualizar spec** (XS, BE + FE) — backend (`overtime-system.ts`) ya sobrescribe `INDESTRUCTIBLE` con `WALL` en `#217`; falta actualizar `overtime-system.spec.ts:236`, replicar en `frontend/src/features/game/demo/demoOvertime.ts` y colocar `wallLayer` en la última capa de `GameScene.ts`.
-  *Hecho cuando:* al cerrarse el overtime en partida real y demo, el muro cubre también las mesas/pilares indestructibles encima de todas las capas y `make allcheck` pasa en verde.
-- [ ] **`GAME-B-25` · Motor puro en `shared` (y consumo desde la demo)** (L, BE + FE) — extraer a `@transcendence/shared` la lógica pura del motor (movimiento con `GAME-B-26`, colisiones, explosiones con cadena y recogida de power-ups) para que tanto el servidor como la demo de `RulesPage` ejecuten exactamente el mismo código.
-  *Hecho cuando:* el backend y la demo importan la física/colisiones/explosiones desde `shared/`, el comportamiento es idéntico y todos los tests pasan en verde.
+- *(Sin tareas de código abiertas: `GAME-B-25` ✅ en `#220`; `GAME-B-29` BE ✅ `#217` + resto FE demo en PR `#230`.)*
 
 ### Frontend
 
-- [ ] **`GAME-F-27` (`#197`, `ozamora-`) · Predicción local y reconciliación de movimiento** (L, FE + RT, depende de `GAME-B-25`) — añadir número de secuencia al input y aplicar predicción local del jugador propio con la lógica de `GAME-B-25` + reconciliación con el snapshot del servidor (hoy solo hay interpolación).
+- [ ] **`GAME-F-27` (`#197`, `ozamora-`) · Predicción local y reconciliación de movimiento** (L, FE + RT, **ya desbloqueada tras `#220`**) — añadir número de secuencia al input y aplicar predicción local del jugador propio con `shared/src/physics.ts` + reconciliación con el snapshot del servidor (hoy solo hay interpolación).
   *Hecho cuando:* el jugador propio responde al instante al teclado sin saltos ni desync con el servidor.
 - [ ] **`GAME-F-30` (`#204`, `ozamora-`, `brivera`) · Animación de power-ups y sombra animada de jugadores en partida** (S) — módulo puro de animaciones en `frontend/src/features/game/` (sin alocaciones por frame, con tests Vitest); en `PowerUpLayer.ts`, flote vertical suave (`±2.5px`), sombra elíptica y halo/borde sutil respirando por tipo; en `PlayerSprite.ts`, sombra elíptica animada bajo los pies al moverse/en reposo.
   *Hecho cuando:* los power-ups flotan y respiran suavemente, los jugadores tienen sombra animada en partida y demo, y se mantienen 60 FPS con `make allcheck` en verde.
-- [ ] **`CLEAN-02` (`#200`, `ozamora-`) · Reorganizar carpetas de frontend por módulo y limpiar componente sin uso** (S) — mover `useLobbyStore` (+ spec) a `features/lobby/store/`, separar componentes de perfil a `features/profile/components/` corrigiendo `ProfilePageUnkown.tsx` → `ProfilePageUnknown.tsx`, y eliminar `InviteFriendToLobbyForm.tsx` sin uso (y claves huérfanas validadas por `locales.spec.ts`).
+- [ ] **`CLEAN-02` (`#200`, `ozamora-`) · Reorganizar carpetas de frontend por módulo y limpiar componente sin uso** (S) — mover `useLobbyStore` (+ spec) a `features/lobby/store/`, separar componentes de perfil a `features/profile/components/` corrigiendo `ProfilePageUnkown.tsx` → `ProfilePageUnknown.tsx` *(conservando `<PlayerStatsSummary />` de `#224`)*, y eliminar `InviteFriendToLobbyForm.tsx` sin uso (y claves huérfanas validadas por `locales.spec.ts`).
   *Hecho cuando:* todos los imports están actualizados, `make allcheck` pasa en verde y cada módulo tiene su carpeta clara en `frontend/src/features/`.
 - [ ] **`CLEAN-03` (`#205`, `ozamora-`) · Reorganizar la capa React de `features/game`** (S) — dividir la capa React de `frontend/src/features/game/` por responsabilidad (`components/`, `overlays/`, `sidebar/` y `hud/`) sin tocar las carpetas de PixiJS ni de la demo.
   *Hecho cuando:* `features/game/` queda separado limpiamente por responsabilidad y `make allcheck` pasa en verde.
-- [ ] **`STAT-F-01` (`#209`, `enogueir`) · `StatsPage` real y reactivación de `/stats`** (M, feature extra no reclamada; solo FE, backend listo en `#208`) — reactivar la ruta `/stats` en `App.tsx` y el enlace en `SideDrawer.tsx` (comentados en `FE-11`); construir `StatsPage.tsx` reutilizando/creando tokens en `layoutStyles.ts` + `index.css` consumiendo `/api/users/me/stats` (partidas, victorias, derrotas, empates, kills, winrate, XP — **sin mostrar `score`**, que siempre vale `0`) y `/api/users/me/matches` (historial paginado con modo, mapa, fechas, resultado, posición, kills y rivales), con estados de carga, sin partidas y error; traducciones EN/ES/IT y tests de la página. *(Opcional a criterio del implementador: mostrar stats en perfil público con `/api/users/:username/stats` y/o eliminar `MatchPlayer.score`.)*
-  *Hecho cuando:* `/stats` está accesible desde `SideDrawer`, muestra totales reales e historial paginado sin `score`, en EN/ES/IT, y pasan los tests + `make allcheck`.
-- [ ] **`FE-06` · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado (incluyendo `STAT-F-01` y vistas finales): buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas. *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ✅ en `#207`; `FE-14` `#206` sin anglicismos ES/IT ✅ en `#213`; issue `#30` cerrada.)*
+- [ ] **`FE-06` · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado: buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas (incluido `/stats`). *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ✅ en `#207`; `FE-14` `#206` sin anglicismos ES/IT ✅ en `#213`; issue `#30` cerrada.)*
   *Hecho cuando:* cambiar de idioma en caliente traduce todas las vistas, incluida la partida, y la preferencia sigue tras F5.
 
 ### Git y GitHub
@@ -77,13 +72,13 @@
 
 ### A. Extras rápidos del Subject *(posible colchón +1 pt Minor si se deciden reclamar)*
 
-1. **`QA-14` · Compatibilidad con navegadores adicionales (Subject §IV.2)** (XS–S, QA/FE/DOC) — validar flujo completo y PixiJS/WebSockets en al menos 2 navegadores extra (Firefox y Edge/Safari), corregir cualquier ajuste menor y documentar resultados en `README.md`.
-2. **`STAT-B-03` + `STAT-F-03` · Leaderboard y cierre de Estadísticas (Subject §IV.3)** (S+S, BE+FE, tras `STAT-F-01` `#209`) — `GET /api/leaderboard` y tabla de ranking en `StatsPage` con tu fila resaltada.
-3. **`GDPR-01` · Exportación de datos y borrado de cuenta (Subject §IV.8)** (S–M, BE+FE) — `GET /api/users/me/export` (descarga JSON de perfil, amigos e historial) + `DELETE /api/users/me` con modal de confirmación en perfil.
+1. **`QA-14` · Compatibilidad con navegadores adicionales (Subject §IV.2)** (XS–S, QA/FE/DOC, asignada a `enogueir` en [[QA_CHECKLIST]]) — validar flujo completo y PixiJS/WebSockets en al menos 2 navegadores extra (Firefox y Edge/Safari), corregir cualquier ajuste menor y documentar resultados en `README.md`.
+2. ~~`STAT-B-03` + `STAT-F-03` · Leaderboard y estadísticas globales~~ — 🟡 **En PR `#230`** (`GET /api/stats/global`, resumen de arena + Top 10 en `/stats`, resumen personal + barra W/D/L en perfil privado, y `seed.mjs` con XP coherente).
+3. ~~`GDPR-01`~~ — ❌ **Descartado** (decisión 08/12).
 
 ### B. Pulido UI y features extra *(0 puntos)*
 
-4. **`AI-10` · Modo Práctica configurable (1–3 bots + Estáticos/Activos)** (M, BE+FE+DOC) — elegir entre `1` y `3` bots y alternar entre estáticos o activos (piloto básico tipo `demoPilot` en servidor), actualizando todas las referencias `"1 vs Bot"` en EN/ES/IT y wiki.
+4. ~~`AI-10` · Modo Práctica configurable (1–3 bots + Estáticos/Activos)~~ — 🟡 **En PR `#230`** (IA compartida `shared/src/bot-ai.ts`, tarjetas gemelas en `GameSettingsCard`, EN/ES/IT actualizados).
 5. **`GAME-F-32` · Extras rápidos de UX/Juego** (S, FE+BE) — sonido Web Audio API + toggle silencio en `GameTopBar`, contador de espectadores en directo (`N viendo`) y botón "Revancha" en `EndScreenOverlay` para Privada/Práctica.
 6. **`GAME-F-31`** (FE/BE, S) — pulido de fluidez de movimiento/esquinas y dirección del sprite *(re-evaluar tras la animación de caminar y `GAME-F-27` en red real)*.
 7. **`INF-14`** (INFRA, M) — túnel con dominio fijo (p. ej. Cloudflare Tunnel) para usar OAuth de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
@@ -93,6 +88,10 @@
 
 ## Referencia — Cerrado recientemente
 
+- [ ] **🟡 PR abierta `#230` (`feat/fe-lobby-polish`, `ozamora-`)** — `AI-10` (1–3 bots `Static`/`Active` + IA compartida `shared/src/bot-ai.ts`), `STAT-B-03`/`STAT-F-03` (`GET /api/stats/global`, Arena overview + Top 10 Leaderboard en `/stats`, resumen personal + barra W/D/L en `ProfilePagePrivate` y `seed.mjs` con 12 partidas/XP coherente), `GAME-B-29` demo overtime (`INDESTRUCTIBLE` → `WALL`, conservando `wallLayer` bajo `playerLayer` para no tapar name tags de fila 1), fin de demo congelado + Oliver amarillo, `--header-card-bg` bitono + espaciado unificado, paridad de altura 2 columnas en `/game` + leyenda (`Muro`, `Mesa indestructible`, `Caja destructible`, `Bomba`, `Mejoras`, `Controles`) + tira demo equilibrada, y Extra Features de `ProjectPage` alineadas a `SUBJECT.md` (`Reclamable · Menor (1 pt)` en `gameStats` y `themeTokens`).
+- [x] **`LOBBY-F-06` (`#223`)** — corrige `SOCKET OFFLINE` en `/lobby` leyendo `gameSocket.connected` con `useSyncExternalStore` + 2 tests de regresión — `brivera` (`#225`).
+- [x] **`STAT-F-01` (`#209`)** — `/stats` reactivada con resumen, historial paginado, stats en perfil público, `MAP_NAMES` compartido y eliminación de `MatchPlayer.score` (⚠️ `make clean-db && make && make seed`) — `brivera` (`#224`).
+- [x] **`GAME-B-25`** — motor puro de física, colisiones, explosiones con cadena y power-ups movido a `shared/src/physics.ts` y compartido por backend y demo + `shared-physics.spec.ts` — `raperez-` (`#220`, `f23ea9f`).
 - [x] **`INF-19` (`#211`) · `USER-F-11` (`#210`)** — `.NOTPARALLEL: allcheck` en `Makefile` (0 warnings falsos en paralelo), listeners de `useFriendsStore` subidos a `AuthenticatedSessionBridge` (`App.tsx`) con actualización optimista en `friend:status`, presencia en vivo `online`/`in_game`/`offline` en `ProfilePagePublic` (`UI.badge.statusInGame`), `onSpectate` en `ProfilePagePrivate` y spec mínima (`ProfilePagePublic.spec.tsx`) — `ozamora-` (`#219`, `801ab29`).
 - [x] **`GAME-B-29` (backend)** — `overtime-system.ts` sobrescribe también `INDESTRUCTIBLE` con `WALL` — `raperez-` (`#217`, `8239a41`).
 - [x] **`feat/lobby-redesign` (`FE-15` · `FE-16` + foco blanco)** — 6 `GameSettings` completos con 4 presets + Reset, split 2 columnas Juego (naranja) / Social (cian), selector de color e invitaciones rápidas en `LobbyGroupCard`, nomenclatura de grupo unificada, `LobbyNotificationBoard` fijo con auto-despliegue y contador cian, paneles colapsables con presets `[Compacto | Equilibrado | Expandido]`, `LobbyTopBanner` con toggle fijo y blurs bitono/opuestos, `lobby:setConfig` en vivo, calavera en derrota, sistema global `--primary` naranja / `--secondary` cian / `--tertiary` acero + `--ring` blanco de teclado y `AboutUsPage` compacto sin scroll en 1080p — `ozamora-` (`#215`, `e910f97`).
