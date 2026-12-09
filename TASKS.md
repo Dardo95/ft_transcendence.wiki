@@ -24,8 +24,7 @@
   *Hecho cuando:* la cabecera de `ProfilePagePublic` queda equilibrada, compacta en altura y coherente en móvil/*split-view*.
 - [ ] **`CLEAN-02` *(reducida)* (`#200`, `ozamora-`) · Limpieza mínima segura de archivos sin uso/typo** (XS) — eliminar `InviteFriendToLobbyForm.tsx` sin uso (+ claves huérfanas validadas por `locales.spec.ts`) y renombrar `ProfilePageUnkown.tsx` → `ProfilePageUnknown.tsx`. *(Se descarta mover carpetas/imports de `CLEAN-02` y `CLEAN-03` `#205`: 0 impacto en eval y alto riesgo de conflictos antes de QA.)*
   *Hecho cuando:* no queda código muerto ni typo en el nombre del componente y `make allcheck` pasa en verde.
-- [ ] **`FE-06` · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado: buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas (incluido `/stats`). *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ✅ en `#207`; `FE-14` `#206` sin anglicismos ES/IT ✅ en `#213`; issue `#30` cerrada.)*
-  *Hecho cuando:* cambiar de idioma en caliente traduce todas las vistas, incluida la partida, y la preferencia sigue tras F5.
+- [x] **`FE-06` · Pasada final de i18n** — cerrada sin código (09/12): escaneo de `frontend/src` limpio (solo `WASD`, nombre de tecla). La comprobación manual de cambio de idioma en caliente pasa a `QA-10`.
 - *(Nota: `GAME-F-30` `#204` se cubre al aprobar/mergear PR `#231`; `GAME-F-27` `#197` pospuesta/descartada — en LAN 42 la interpolación actual ya va fluida y el riesgo de desync/jitter en tamaño L es alto.)*
 
 ### Git y GitHub
@@ -51,7 +50,7 @@
 
 - [ ] **`INF-16` + `QA-13` · Clon limpio y OAuth** — `git clone` en carpeta vacía → `.env` propio sin `changeme` → `make` (el 2.º `make` → `Nothing to be done`) → login con Google por `https://localhost:8443` en el PC servidor → desde otro PC por IP, el botón de Google no rompe la app.
 - [ ] **`QA-05` · Partida de 3–4 jugadores en ≥2 PCs** — chat global, invitación y partida completa hasta ganador o muerte súbita, sin desync. Anotar fecha, PCs y fallos.
-- [ ] **`QA-10` · Checklist final** — cada punto de `EVAL.md` con su evidencia (captura o log) y `make allcheck` en verde.
+- [ ] **`QA-10` · Checklist final** — cada punto de `EVAL.md` con su evidencia (captura o log) y `make allcheck` en verde. Incluye cambiar ES/EN/IT en caliente en todas las vistas (incluidas `/stats` y la partida) y comprobar que el idioma sigue tras F5 (antes `FE-06`).
 
 ---
 
