@@ -16,22 +16,17 @@
 
 ### Frontend
 
-- [ ] **`GAME-F-27` (`#197`, `ozamora-`) · Predicción local y reconciliación de movimiento** (L, FE + RT, **ya desbloqueada tras `#220`**) — añadir número de secuencia al input y aplicar predicción local del jugador propio con `shared/src/physics.ts` + reconciliación con el snapshot del servidor (hoy solo hay interpolación).
-  *Hecho cuando:* el jugador propio responde al instante al teclado sin saltos ni desync con el servidor.
-- [ ] **`GAME-F-30` (`#204`, `ozamora-`, `brivera`) · Animación de power-ups y sombra animada de jugadores en partida** (S) — módulo puro de animaciones en `frontend/src/features/game/` (sin alocaciones por frame, con tests Vitest); en `PowerUpLayer.ts`, flote vertical suave (`±2.5px`), sombra elíptica y halo/borde sutil respirando por tipo; en `PlayerSprite.ts`, sombra elíptica animada bajo los pies al moverse/en reposo.
-  *Hecho cuando:* los power-ups flotan y respiran suavemente, los jugadores tienen sombra animada en partida y demo, y se mantienen 60 FPS con `make allcheck` en verde.
-- [ ] **`CLEAN-02` (`#200`, `ozamora-`) · Reorganizar carpetas de frontend por módulo y limpiar componente sin uso** (S) — mover `useLobbyStore` (+ spec) a `features/lobby/store/`, separar componentes de perfil a `features/profile/components/` corrigiendo `ProfilePageUnkown.tsx` → `ProfilePageUnknown.tsx` *(conservando `<PlayerStatsSummary />` de `#224`)*, y eliminar `InviteFriendToLobbyForm.tsx` sin uso (y claves huérfanas validadas por `locales.spec.ts`).
-  *Hecho cuando:* todos los imports están actualizados, `make allcheck` pasa en verde y cada módulo tiene su carpeta clara en `frontend/src/features/`.
-- [ ] **`CLEAN-03` (`#205`, `ozamora-`) · Reorganizar la capa React de `features/game`** (S) — dividir la capa React de `frontend/src/features/game/` por responsabilidad (`components/`, `overlays/`, `sidebar/` y `hud/`) sin tocar las carpetas de PixiJS ni de la demo.
-  *Hecho cuando:* `features/game/` queda separado limpiamente por responsabilidad y `make allcheck` pasa en verde.
 - [ ] **`FE-17` (`ozamora-`) · Scroll arriba al pulsar enlaces del footer (`FooterPublic` y `Footer`)** (XS) — al hacer clic en cualquier `<Link>` del footer (público o privado), ejecutar `window.scrollTo({ top: 0, behavior: 'auto' })` incluso si ya estás en esa misma ruta.
   *Hecho cuando:* al navegar desde el footer (estando o no loggeado), la página aparece siempre arriba del todo.
 - [ ] **`FE-18` (`ozamora-`) · Unfriend + rediseño simétrico de `ProfilePagePublic` / `ProfilePagePrivate` (`ProfileStatsSection`)** (S) — en `ProfilePagePublic`, badge `Amigos` en Card 1 + botón `Eliminar amigo` con `ConfirmDialog` (`removeFriend`); mover `"Registered on"` a Card 1 junto a `#id` en **ambos** perfiles; y unificar Card 2 en los dos con `LevelProgress` + `border-t` + `ProfileStatsSection` (`Statistics` + botón `View full stats` a `/stats` + `PlayerStatsSummary`).
   *Hecho cuando:* se puede hacer unfriend desde `/profile/:username`, ambos perfiles muestran `"Registered on"` en Card 1 y comparten exactamente la misma Card 2.
 - [ ] **`FE-19` (`ozamora-`) · Experimento visual de colocación en Card 1 (`ProfilePagePublic`)** (XS, tras `FE-18`) — Avatar a la izquierda + bloque de info arriba en escritorio (`lg:`, centrado en móvil y *split-view* igual que `ProfilePagePrivate`) + barra inferior (`border-t pt-4`) con Estado/`Amigos` a la izquierda y botones de acción en fila horizontal a la derecha.
   *Hecho cuando:* la cabecera de `ProfilePagePublic` queda equilibrada, compacta en altura y coherente en móvil/*split-view*.
+- [ ] **`CLEAN-02` *(reducida)* (`#200`, `ozamora-`) · Limpieza mínima segura de archivos sin uso/typo** (XS) — eliminar `InviteFriendToLobbyForm.tsx` sin uso (+ claves huérfanas validadas por `locales.spec.ts`) y renombrar `ProfilePageUnkown.tsx` → `ProfilePageUnknown.tsx`. *(Se descarta mover carpetas/imports de `CLEAN-02` y `CLEAN-03` `#205`: 0 impacto en eval y alto riesgo de conflictos antes de QA.)*
+  *Hecho cuando:* no queda código muerto ni typo en el nombre del componente y `make allcheck` pasa en verde.
 - [ ] **`FE-06` · Pasada final de i18n (última tarea de código)** (M) — cuando todo lo anterior esté mergeado: buscar textos fijos fuera de `locales/` y verificar cambio de idioma en caliente en todas las vistas (incluido `/stats`). *(Limpieza de 54 claves sin uso, `brand.ts` y `locales.spec.ts` ✅ en `#207`; `FE-14` `#206` sin anglicismos ES/IT ✅ en `#213`; issue `#30` cerrada.)*
   *Hecho cuando:* cambiar de idioma en caliente traduce todas las vistas, incluida la partida, y la preferencia sigue tras F5.
+- *(Nota: `GAME-F-30` `#204` se cubre al aprobar/mergear PR `#231`; `GAME-F-27` `#197` pospuesta/descartada — en LAN 42 la interpolación actual ya va fluida y el riesgo de desync/jitter en tamaño L es alto.)*
 
 ### Git y GitHub
 
@@ -77,9 +72,9 @@
 
 ## 4. Solo si sobra tiempo *(extras opcionales — ordenados por criticidad y rapidez)*
 
-1. **`GAME-F-31` · Fluidez de movimiento/esquinas y dirección del sprite** (S, FE/BE — **prioridad alta**) — importante a velocidades altas para evitar enganches al girar: margen de gracia (~100 ms) antes de volver a *idle* en `PlayerSprite.ts`, conservar fase de ciclo y deslizamiento gradual en esquinas en `movement-system.ts` *(re-evaluar junto a `GAME-F-27` en red real)*.
-2. **`INF-14` (`enogueir`) · Túnel con dominio fijo para OAuth** (M, INFRA) — p. ej. Cloudflare Tunnel en su servidor para usar login de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
-3. **`GAME-F-32` · Extras rápidos de UX/Juego** (S, FE+BE — **prioridad baja**) — sonido Web Audio API + toggle silencio en `GameTopBar`, contador de espectadores en directo (`N viendo`) y botón "Revancha" en `EndScreenOverlay` para Privada/Práctica.
+1. **`GAME-F-31` · Fluidez de movimiento/esquinas y dirección del sprite** (S, FE/BE — **prioridad alta**) — importante a velocidades altas para evitar enganches al girar: margen de gracia (~100 ms) antes de volver a *idle* en `PlayerSprite.ts`, conservar fase de ciclo y deslizamiento gradual en esquinas en `movement-system.ts`.
+2. **`GAME-F-30b` · Sombra en suelo bajo `PlayerSprite`** (XS, FE — tras mergear PR `#231`) — añadir sombra elíptica bajo los pies del jugador reusando `createFloorShadow()` de PR `#231` (sin que dé sensación de flotar).
+3. **`INF-14` (`enogueir`) · Túnel con dominio fijo para OAuth** (M, INFRA) — p. ej. Cloudflare Tunnel en su servidor para usar login de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
 
 ---
 
