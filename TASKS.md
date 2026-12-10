@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-08 (cierre de sesión)** con `main` (PRs `#214`, `#215`, `#217`, `#219`, `#220` `GAME-B-25`, `#224` `STAT-F-01`, `#225` `LOBBY-F-06`, `#230` `feat/fe-lobby-polish` cerradas).
+> **Sincronizado: 2026-12-10** con `main` @ `e674c76` (PRs hasta `#233` + README `#179` mergeados).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -8,28 +8,13 @@
 
 ---
 
-## 1. Código
+## 1. Código ✅ *(cerrado el 09/12)*
 
-### Backend / Infra
+- Ya no quedan tareas de código: `FE-17`, `FE-18`, `FE-19` y `CLEAN-02` (reducida) entraron en `#233`; `GAME-F-30` en `#231`; `FE-06` se cerró sin código (el cambio de idioma en caliente se comprueba en `QA-10`).
+- Descartadas: `GAME-F-27` (`#197`, la interpolación ya va fluida en la LAN de 42) y `CLEAN-03` (`#205`, riesgo de conflictos antes de QA).
+- Git/GitHub: `SHR-08` enlazado en `wiki/HOME.md` e issue `#106` cerrada.
 
-- *(Sin tareas de código abiertas: `GAME-B-25` ✅ en `#220`; `GAME-B-29` BE ✅ `#217` + resto FE demo en PR `#230`.)*
-
-### Frontend
-
-- [ ] **`FE-17` (`ozamora-`) · Scroll arriba al pulsar enlaces del footer (`FooterPublic` y `Footer`)** (XS) — al hacer clic en cualquier `<Link>` del footer (público o privado), ejecutar `window.scrollTo({ top: 0, behavior: 'auto' })` incluso si ya estás en esa misma ruta.
-  *Hecho cuando:* al navegar desde el footer (estando o no loggeado), la página aparece siempre arriba del todo.
-- [ ] **`FE-18` (`ozamora-`) · Unfriend + rediseño simétrico de `ProfilePagePublic` / `ProfilePagePrivate` (`ProfileStatsSection`)** (S) — en `ProfilePagePublic`, badge `Amigos` en Card 1 + botón `Eliminar amigo` con `ConfirmDialog` (`removeFriend`); mover `"Registered on"` a Card 1 junto a `#id` en **ambos** perfiles; y unificar Card 2 en los dos con `LevelProgress` + `border-t` + `ProfileStatsSection` (`Statistics` + botón `View full stats` a `/stats` + `PlayerStatsSummary`).
-  *Hecho cuando:* se puede hacer unfriend desde `/profile/:username`, ambos perfiles muestran `"Registered on"` en Card 1 y comparten exactamente la misma Card 2.
-- [ ] **`FE-19` (`ozamora-`) · Experimento visual de colocación en Card 1 (`ProfilePagePublic`)** (XS, tras `FE-18`) — Avatar a la izquierda + bloque de info arriba en escritorio (`lg:`, centrado en móvil y *split-view* igual que `ProfilePagePrivate`) + barra inferior (`border-t pt-4`) con Estado/`Amigos` a la izquierda y botones de acción en fila horizontal a la derecha.
-  *Hecho cuando:* la cabecera de `ProfilePagePublic` queda equilibrada, compacta en altura y coherente en móvil/*split-view*.
-- [ ] **`CLEAN-02` *(reducida)* (`#200`, `ozamora-`) · Limpieza mínima segura de archivos sin uso/typo** (XS) — eliminar `InviteFriendToLobbyForm.tsx` sin uso (+ claves huérfanas validadas por `locales.spec.ts`) y renombrar `ProfilePageUnkown.tsx` → `ProfilePageUnknown.tsx`. *(Se descarta mover carpetas/imports de `CLEAN-02` y `CLEAN-03` `#205`: 0 impacto en eval y alto riesgo de conflictos antes de QA.)*
-  *Hecho cuando:* no queda código muerto ni typo en el nombre del componente y `make allcheck` pasa en verde.
-- [x] **`FE-06` · Pasada final de i18n** — cerrada sin código (09/12): escaneo de `frontend/src` limpio (solo `WASD`, nombre de tecla). La comprobación manual de cambio de idioma en caliente pasa a `QA-10`.
-- *(Nota: `GAME-F-30` `#204` se cubre al aprobar/mergear PR `#231`; `GAME-F-27` `#197` pospuesta/descartada — en LAN 42 la interpolación actual ya va fluida y el riesgo de desync/jitter en tamaño L es alto.)*
-
-### Git y GitHub
-
-- *(Sin tareas abiertas; `SHR-08` enlazado en `wiki/HOME.md` y `#106` cerrada.)*
+> Si el QA encuentra un bug, se arregla en una rama `fix/...` pequeña y se apunta aquí.
 
 ---
 
@@ -56,14 +41,8 @@
 
 ## 3. Documentación *(al terminar todo el código — estilo corto, directo y sin relleno)*
 
-- [ ] **`README.md` (PR `#179` `docs/doc-02-readme`, 1 commit por task)** — en inglés, primera línea exacta en cursiva: `*This project has been created as part of the 42 curriculum by brivera, raperez-, enogueir, ozamora-.*`, actualizando el borrador existente de `enogueir` tras mergear `main` (sin mentiras aunque se resuma):
-  1. **`INF-01` + `INF-08` + `INF-12`**: versiones exactas (Node, pnpm, Docker/Compose), tabla `.env` desde `.env.example` (sin `JWT_EXPIRES_IN`) y nota breve de HTTPS/WSS local con certificados autofirmados.
-  2. **`DOC-02`**: `Description` (qué es el juego + objetivo), `Key features` (*bullet list* rápida de 4–6 líneas para presentar la app — **no** tabla con responsables como `DOC-04`), comandos reales de `Makefile` (`make`, `make dev`, `make seed`, `make allcheck`, `make fclean`), `Resources` y `Use of AI` concreto.
-  3. **`DOC-03`**: `Team Information` (solo tabla corta de 4 filas con rol oficial `PO`/`PM`/`Tech Lead`/`Developer` y área general desde `AboutUsPage.tsx` — **sin** párrafos de features como `DOC-06`) + `Project Management` (metodología, PRs/Issues/`wiki/`, **Slack y WhatsApp**).
-  4. **`DB-12`**: ERD en Mermaid regenerado desde `backend/prisma/schema.prisma` actual (tras `#208` y `#224`) + resumen breve de tablas.
-  5. **`DOC-04`**: `Technical Stack` en tabla resumida con justificación técnica breve (desde `SET-UP.md`) + `Features List` funcional (*qué hace el usuario en la app + quién la implementó*, reutilizando/resumiendo `en/project.ts` — **no** puntos ni reglas de evaluación como `DOC-05`).
-  6. **`DOC-05`**: `Modules` — solo desglose de evaluación (**7 Major = 14 + 5 Minor = 5 = 19 pts**) reutilizando/resumiendo `en/project.ts`, con justificación técnica honesta (snapshot 20 Hz, chat global en memoria, `prisma db push`, rate limit/cabeceras en Nginx, OAuth en `localhost`, Práctica `1–3 bots` marcada como *Feature* y **no** módulo *AI Opponent*).
-  7. **`DOC-06`**: `Individual Contributions` (1 párrafo concreto por persona con features/módulos implementados y reto técnico superado, condensado de `AboutUsPage.tsx` para defenderlo en `EVAL.md` — **no** tabla de roles como `DOC-03`).
+- [x] **`README.md` (`DOC-02`..`DOC-06`, `DB-12`, `INF-01`, `INF-08`, `INF-12`)** — mergeado en `#179` (09/12), con la primera línea en cursiva y todas las secciones del subject.
+- [ ] **Repaso final del `README.md` (los 4)** — tras el QA, comprobar que nada contradice la app real (comandos, `.env`, módulos y contribuciones de cada uno).
 - [ ] **`DOC-09` · Ensayo de defensa** — guion de 5–8 min + FAQ (OAuth en `localhost`, esquema Prisma limpio, snapshot a 20 Hz, Argon2id + cookie HttpOnly + CSP, `db push`) y quién explica cada módulo.
 - [ ] **`DOC-07` · Wiki** — `HOME.md` con el estado real y enlaces.
 
@@ -72,14 +51,20 @@
 ## 4. Solo si sobra tiempo *(extras opcionales — ordenados por criticidad y rapidez)*
 
 1. **`GAME-F-31` · Fluidez de movimiento/esquinas y dirección del sprite** (S, FE/BE — **prioridad alta**) — importante a velocidades altas para evitar enganches al girar: margen de gracia (~100 ms) antes de volver a *idle* en `PlayerSprite.ts`, conservar fase de ciclo y deslizamiento gradual en esquinas en `movement-system.ts`.
-2. **`GAME-F-30b` · Sombra en suelo bajo `PlayerSprite`** (XS, FE — tras mergear PR `#231`) — añadir sombra elíptica bajo los pies del jugador reusando `createFloorShadow()` de PR `#231` (sin que dé sensación de flotar).
+2. **`GAME-F-30b` · Sombra en suelo bajo `PlayerSprite`** (XS, FE — ⚠️ `#231` quitó a propósito las sombras de jugador en `bb8bfbf`: confirmar con `brivera` antes de hacerla) — añadir sombra elíptica bajo los pies del jugador reusando `createFloorShadow()` de PR `#231` (sin que dé sensación de flotar).
 3. **`INF-14` (`enogueir`) · Túnel con dominio fijo para OAuth** (M, INFRA) — p. ej. Cloudflare Tunnel en su servidor para usar login de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
 
 ---
 
 ## Referencia — Cerrado recientemente
 
-- [x] **PR `#230` (`feat/fe-lobby-polish`, `ozamora-`)** — `AI-10` (1–3 bots `Static`/`Active` + IA compartida `shared/src/bot-ai.ts`), `STAT-B-03`/`STAT-F-03` (`GET /api/stats/global`, Arena overview + Top 10 Leaderboard en `/stats`, resumen personal + barra W/D/L en `ProfilePagePrivate` y `seed.mjs` con 12 partidas/XP coherente), `GAME-B-29` demo overtime (`INDESTRUCTIBLE` → `WALL`, conservando `wallLayer` bajo `playerLayer` para no tapar name tags de fila 1), fin de demo congelado + Oliver amarillo, `--header-card-bg` bitono + espaciado unificado, paridad de altura 2 columnas en `/game` + leyenda (`Muro`, `Mesa indestructible`, `Caja destructible`, `Bomba`, `Mejoras`, `Controles`) + tira demo equilibrada, y Extra Features de `ProjectPage` alineadas a `SUBJECT.md` (`Reclamable · Menor (1 pt)` en `gameStats` y `themeTokens`).
+- [x] **Commits directos en `main` (10/12)** — avatares en el HUD de fullscreen (`37b57e0`), espaciado de tarjetas en Rules/Stats/About us (`7c7f297`) y fuera el usuario demo `testuser2` del seed (`e674c76`) — `ozamora-`.
+- [x] **README (`DOC-02`..`06`, `DB-12`, `INF-01/08/12`)** — todas las secciones del subject, ERD actualizado, versiones exactas, tabla `.env` y nota de HTTPS local — `enogueir`, `ozamora-` (`#179`, `b1eeed9`).
+- [x] **`FE-17` · `FE-18` · `FE-19` · `CLEAN-02`** — scroll arriba en enlaces del footer, unfriend en perfil público, perfiles reorganizados con `ProfileStatsSection` común y `ProfilePageUnknown` — `ozamora-` (`#233`, `53eb834`).
+- [x] **`GAME-F-30`** — power-ups animados, y-sort de la capa del mundo, texturas de muro en overtime, escalado lineal y nuevo branding de la landing — `brivera` (`#231`, `1a7d924`).
+- [x] **`INF-20`** — `data:` en `connect-src` de la CSP para el worker de PixiJS — `enogueir` (`#229`, `abd58ef`).
+- [x] **`USER-B-19`** — solo se borra un avatar si lo subió el mismo usuario — `enogueir` (`#227`, `502de81`).
+- [x] **`#230` (`feat/fe-lobby-polish`, `ozamora-`, `ec50ec0`)** — `AI-10` (1–3 bots `Static`/`Active` + IA compartida `shared/src/bot-ai.ts`), `STAT-B-03`/`STAT-F-03` (`GET /api/stats/global`, Arena overview + Top 10 Leaderboard en `/stats`, resumen personal + barra W/D/L en `ProfilePagePrivate` y `seed.mjs` con 12 partidas/XP coherente), `GAME-B-29` demo overtime (`INDESTRUCTIBLE` → `WALL`, conservando `wallLayer` bajo `playerLayer` para no tapar name tags de fila 1), fin de demo congelado + Oliver amarillo, `--header-card-bg` bitono + espaciado unificado, paridad de altura 2 columnas en `/game` + leyenda (`Muro`, `Mesa indestructible`, `Caja destructible`, `Bomba`, `Mejoras`, `Controles`) + tira demo equilibrada, y Extra Features de `ProjectPage` alineadas a `SUBJECT.md` (`Reclamable · Menor (1 pt)` en `gameStats` y `themeTokens`).
 - [x] **`LOBBY-F-06` (`#223`)** — corrige `SOCKET OFFLINE` en `/lobby` leyendo `gameSocket.connected` con `useSyncExternalStore` + 2 tests de regresión — `brivera` (`#225`).
 - [x] **`STAT-F-01` (`#209`)** — `/stats` reactivada con resumen, historial paginado, stats en perfil público, `MAP_NAMES` compartido y eliminación de `MatchPlayer.score` (⚠️ `make clean-db && make && make seed`) — `brivera` (`#224`).
 - [x] **`GAME-B-25`** — motor puro de física, colisiones, explosiones con cadena y power-ups movido a `shared/src/physics.ts` y compartido por backend y demo + `shared-physics.spec.ts` — `raperez-` (`#220`, `f23ea9f`).

@@ -1,6 +1,6 @@
 # `ft_transcendence` — Guía de pendientes y cierre
 
-> **Estado sincronizado a 08/12/2026 (cierre de sesión)** con `main` (PRs `#214`–`#225`: `GAME-B-25` `#220`, `STAT-F-01` `#224`, `LOBBY-F-06` `#225` mergeadas; PR `#230` `feat/fe-lobby-polish` abierta).
+> **Estado sincronizado a 10/12/2026** con `main` @ `e674c76` (PRs hasta `#233` + README `#179` mergeados).
 >
 > *Fuente de verdad de estados:* [[TO-DO]] · *Lista detallada por ID y bloques de ejecución:* [[TASKS]] · *Criterios de corrección:* [[SUBJECT]], [[EVAL]], [[SET-UP]].
 
@@ -16,73 +16,72 @@
 
 ## 🧭 Resumen ejecutivo: dónde estamos
 
-El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#146`–`#225` mergeadas + PR `#230` abierta). Lo que falta, en este orden (lista detallada en [[TASKS]]):
+**El código y el README están cerrados** (PRs hasta `#233` y README `#179` mergeados). Lo que falta, en este orden (detalle en [[TASKS]] y comandos en [[QA_CHECKLIST]]):
 
-1. **Terminar el código (solo FE):** `GAME-F-27` (`#197`, ya desbloqueada tras `#220`), `GAME-F-30` (`#204` con `brivera`), `CLEAN-02` (`#200`), `CLEAN-03` (`#205`) y, la última, la pasada final de i18n `FE-06`. *(Backend de código cerrado: `GAME-B-25` ✅ `#220`, `STAT-F-01` ✅ `#224`, `LOBBY-F-06` ✅ `#225`, `GAME-B-29` FE + `AI-10` + `STAT-B-03`/`STAT-F-03` en PR `#230`.)* ⚠️ Tras el pull de `#224` (`MatchPlayer.score` eliminado), ejecutar `make clean-db && make && make seed`.
-2. **QA sobre el código final:** primero en local con `make` (seguridad, consola limpia, reconexión) y después la sesión en 42 con ≥2 PCs (clon limpio + OAuth, partida de 3–4 jugadores, espectador, checklist final).
-3. **Documentación:** completar y mergear el `README.md` (`DOC-02`..`06`, PR `#179` abierta por `enogueir`, pendiente de `DB-12` —ya desbloqueada tras `#208`— y contribuciones individuales) y ensayo de defensa (`DOC-09`).
+1. **QA en local sobre `make`:** seguridad y HTTPS/WSS, consola limpia, higiene del repo, navegadores extra, lobby/reconexión, espectador y FPS.
+2. **Sesión en 42 (los 4, ≥2 PCs):** clon limpio + OAuth, partida de 3–4 jugadores y checklist final (`QA-10`, incluye i18n en caliente).
+3. **Cierre:** repaso final del `README.md`, ensayo de defensa (`DOC-09`) y `HOME.md` de la wiki (`DOC-07`).
+
+⚠️ Tras el pull, si alguien no lo ha hecho desde `#224`: `make clean-db && make && make seed`.
 
 ---
 
 ## 📊 Estado de los módulos reclamados (14 mandatory + 5 bonus = 19 pts)
 
-> ⚠️ **Sin colchón de reserva actualmente:** si falla **1 solo Major** (bajar de 14 pts), el proyecto **suspende** (y los bonus pasan a 0). Si falla **1 Minor**, se pierde 1 punto directamente (18/19). En [[TASKS]] §4A hay 3 candidatos rápidos del Subject para añadir colchón (+1 pt Minor cada uno) si sobra tiempo: `QA-14` (navegadores adicionales), `STAT-B-03`+`STAT-F-03` (leaderboard) y `GDPR-01` (exportar datos y borrar cuenta).
+> ⚠️ **Sin colchón de reserva actualmente:** si falla **1 solo Major** (bajar de 14 pts), el proyecto **suspende** (y los bonus pasan a 0). Si falla **1 Minor**, se pierde 1 punto directamente (18/19). Posibles colchones (+1 pt Minor) si hiciera falta: *Game stats & match history* (ya hecho en `#224` + `#230`) y navegadores adicionales (`QA-14`).
 
 | Módulo | Tipo | Pts | Estado | Qué falta para blindarlo en la defensa |
 | :--- | :--- | :-: | :-: | :--- |
-| **Frameworks** (React + NestJS) | Major | 2 | ✅ | Explicar arquitectura en `README.md` y defensa (`DOC-02..05`, `DOC-09`) |
-| **WebSockets** (Socket.IO) | Major | 2 | ✅ | Explicar honestamente en `README.md` el snapshot completo por sala a 20 Hz (`DOC-05`) |
+| **Frameworks** (React + NestJS) | Major | 2 | ✅ | README ✅ (`#179`); explicarlo en la defensa (`DOC-09`) |
+| **WebSockets** (Socket.IO) | Major | 2 | ✅ | README ✅ (snapshot completo a 20 Hz explicado); defenderlo en `DOC-09` |
 | **User interaction** (chat, perfiles, amigos) | Major | 2 | ✅ | Confirmar `LOBBY-B-07` y flujo completo en `QA-05` (`LOBBY-B-05` ✅ `#181`) |
 | **User management & auth** | Major | 2 | ✅ | Verificar seguridad/rate limit/CSP en `make` (`QA-07`, `INF-05`); `AUTH-B-18` y `USER-B-18` ✅ (`#185`) |
-| **Complete web-based game** | Major | 2 | ✅ | Consola Chrome limpia (`QA-04`), partida completa (`QA-05`) y ajustes pendientes (`GAME-B-29`, `GAME-F-30`); assets (`#212`) y `ReconnectingOverlay`/overlays unificados (`#213`) ✅ |
+| **Complete web-based game** | Major | 2 | ✅ | Consola Chrome limpia (`QA-04`) y partida completa (`QA-05`); `GAME-B-29` (`#230`) y `GAME-F-30` (`#231`) ✅ |
 | **Remote players** (2+ PCs + reconexión) | Major | 2 | ⚠️ | **Obligatorio probar en ≥2 PCs reales** (`QA-05`) y corte/reconexión (`QA-06`); `ReconnectingOverlay` ✅ (`#213`) y sockets persistentes entre rutas (`#214`) |
 | **Multiplayer 3+** | Major | 2 | ✅ | Confirmar partida de 3–4 jugadores en `QA-05` |
-| **ORM** (Prisma + PostgreSQL) | Minor | 1 | ✅ | Esquema limpio (`DB-14` ✅ `#208`); falta ERD en Mermaid (`DB-12`, desbloqueada) |
-| **i18n** (EN / ES / IT + switcher) | Minor | 1 | ✅ | Limpieza base + `locales.spec.ts` (`#207`) y sin anglicismos ES/IT (`FE-14` `#206` ✅ `#213`); queda pasada final en caliente (`FE-06`) al cierre |
+| **ORM** (Prisma + PostgreSQL) | Minor | 1 | ✅ | Esquema limpio (`DB-14` ✅ `#208`) y ERD en el README (`DB-12` ✅ `#179`) |
+| **i18n** (EN / ES / IT + switcher) | Minor | 1 | ✅ | Limpieza base + `locales.spec.ts` (`#207`) y sin anglicismos ES/IT (`FE-14` `#206` ✅ `#213`); `FE-06` cerrada (09/12); cambio en caliente se comprueba en `QA-10` |
 | **Game customization** (ajustes, 3 mapas, power-ups) | Minor | 1 | ✅ | Miniaturas (`#182`) y selector de color de personaje sincronizado (`#186`) ✅ |
 | **Spectator mode** | Minor | 1 | ✅ | Probar demo entrando a partida en curso desde amigos (`QA-11`) |
 | **OAuth 2.0** (Google) | Minor | 1 | ✅ | Probar en PC de 42 por `localhost` y botón por IP (`QA-13`) |
-| *Game stats & match history* | *Minor* | *0* | ✅ *(en `#224` + PR `#230`)* | *No se reclama por defecto, pero queda lista como colchón +1 pt si hiciera falta (`/stats` global + Top 10 Leaderboard + historial paginado + stats en perfiles)* |
+| *Game stats & match history* | *Minor* | *0* | ✅ *(en `#224` + `#230`)* | *No se reclama por defecto, pero queda lista como colchón +1 pt si hiciera falta (`/stats` global + Top 10 Leaderboard + historial paginado + stats en perfiles)* |
 
 ---
 
 ## 🚀 Plan de cierre
 
-> El detalle de cada tarea, con su *Hecho cuando*, está en [[TASKS]].
+> El detalle de cada tarea, con su *Hecho cuando*, está en [[TASKS]]; los pasos y comandos de QA, en [[QA_CHECKLIST]].
 
-### 1. Código (primero)
-* **Backend / Infra:** cerrado en código (`GAME-B-25` ✅ `#220`, `GAME-B-29` BE ✅ `#217` + FE en PR `#230`, `STAT-B-03` en PR `#230`).
-* **Frontend:** `GAME-F-27` (`#197`, predicción local, ya desbloqueada) → `GAME-F-30` (`#204`, animación power-ups y sombra, `ozamora-`/`brivera`) → `CLEAN-02` (`#200`) y `CLEAN-03` (`#205`) → `FE-06` (i18n final, la última). *(Ya mergeadas: `#224` `STAT-F-01`, `#225` `LOBBY-F-06`, `#219` `INF-19`/`USER-F-11`, `#215` rediseño Lobby; en PR `#230`: `AI-10`, `STAT-F-03`, `GAME-B-29` FE y pulido `/game` + `ProjectPage`.)*
-* **Git/GitHub:** `SHR-08` ✅ (enlace al tablero de GitHub Projects en `HOME.md`) e issue `#106` cerrada.
+### 1. Código ✅ (cerrado el 09/12)
+* Último código: `#227` (`USER-B-19`), `#229` (`INF-20`), `#230` (`AI-10`, `STAT-B-03`/`STAT-F-03`, `GAME-B-29` FE), `#231` (`GAME-F-30`) y `#233` (`FE-17`/`18`/`19`, `CLEAN-02`). Descartadas: `GAME-F-27`, `CLEAN-03`.
+* Si el QA encuentra un bug: rama `fix/...` pequeña y anotarlo en [[TASKS]].
 
-### 2. QA (con el código cerrado)
-* **Local, sobre `make`:** `INF-05` + `QA-07` (HTTPS/WSS, 429, cabeceras, CSP, cookies, inputs) → `QA-04` (consola limpia) → `INF-06` + `INF-09` → `LOBBY-B-07`, `RT-08`, `RT-F-02` → `QA-06` (reconexión).
-* **Sesión en 42 (los 4, ≥2 PCs):** `INF-16` + `QA-13` (clon limpio, `make`, OAuth) → `QA-05` (3–4 jugadores) → `QA-11` (espectador) → `QA-08` (FPS) → `QA-10` (checklist final).
+### 2. QA
+* **Local, sobre `make`:** `INF-05` + `QA-07` → `INF-06` + `INF-09` → `QA-04` → `QA-14` → `LOBBY-B-07`, `RT-08`, `RT-F-02` → `QA-06` → `QA-11` → `QA-08`.
+* **Sesión en 42 (los 4, ≥2 PCs):** `INF-16` + `QA-13` → `QA-05` → `QA-10`.
 
-### 3. Documentación (al final)
-* `README.md` (`DOC-02`..`06`, PR `#179` abierta por `enogueir`) con `DB-12` (tras `DB-14`), `INF-01`, `INF-08`, `INF-12`; las *Individual Contributions* las escribe cada uno.
+### 3. Cierre
+* `README.md` ✅ (`#179`): repaso final de los 4 tras el QA.
 * `DOC-09`: guion de 5–8 min + FAQ y ensayo en equipo. `DOC-07`: `HOME.md` de la wiki.
-
-*(Nota sobre `MatchPlayer.score`: siempre vale `0`; queda a criterio de `enogueir` en `#209` `STAT-F-01` quitarla o dejarla sin mostrar en la UI.)*
 
 ---
 
 ## ⚠️ Auditoría de riesgos técnicos (qué vigilar vs qué asumir)
 
 ### Riesgos reales de suspenso o pérdida de módulo
-1. **`README.md` incompleto o sin cursiva inicial** → penalización directa en *README Verification* (revisar y mergear PR `#179`).
+1. **`README.md` que contradiga la app** → *README Verification*. Ya está mergeado (`#179`) y con la cursiva; falta el repaso final tras el QA.
 2. **Consola de Chrome con errores/warnings bajo Nginx + CSP (`AUTH-B-11` / `QA-04`)** → probar siempre con `make`, nunca solo con `make dev`.
 3. **Secretos o `.env` en el repo (`EVAL.md` *Environment Variables*)** → suspenso inmediato; revisar `git status` y `INF-16` antes de entregar.
 4. **No probar `Remote players` + `Multiplayer 3+` en ≥2 PCs reales (`QA-05`, `QA-06`)** → 4 pts Major en juego.
-5. **Esquema Prisma (`backend/prisma/schema.prisma`):** ya limpiado en `#208` (`DB-14` + `GAME-B-27` + `GAME-B-28` ✅); recordar a todo el equipo ejecutar `make clean-db && make` tras el pull y generar `DB-12` (ERD en Mermaid) ya desbloqueada.
+5. **Esquema Prisma (`backend/prisma/schema.prisma`):** ya limpiado en `#208` (`DB-14` + `GAME-B-27` + `GAME-B-28` ✅); recordar a todo el equipo ejecutar `make clean-db && make && make seed` tras el pull. ERD (`DB-12`) ✅ en el README.
 
 ### Atajos técnicos asumibles sin riesgo (explicándolos con honestidad en el README)
 * `prisma db push` sin migraciones versionadas (`DB-05`/`DB-06`).
 * Sin `@nestjs/config` (`CFG-01`) ni `@Public()` global (`AUTH-B-10`).
 * Sin tests e2e completos en todos los módulos (`DB-10`, `AUTH-B-12`, `USER-B-10`, `QA-02`, `QA-03`): hay 424 unit tests en frontend + 180+ en backend + e2e de lobby/game en verde (`make allcheck`) y `git shortlog` equilibrado.
 * Snapshot completo por sala a 20 Hz sin deltas (`GAME-B-20`).
-* Chat global en memoria solo en sala (`CHAT-B-03`/`CHAT-F-03`) y bot estático `"1 vs Bot"` listado solo como *Feature* (nunca *Module*).
-* `GAME-B-25`, `GAME-F-27`, `GAME-F-30`, `CLEAN-02` y `CLEAN-03` están en §1 Código por quedar poco pendiente, aunque no condicionan los 19 puntos si aprieta el tiempo (`SHR-09` `#203`, stats `#208`, `GAME-F-11`/`FE-05`/`FE-08`/`FE-14` `#213` y `FE-07`/`NOTIF-F-01` `#214` ya completadas).
+* Chat global en memoria solo en sala (`CHAT-B-03`/`CHAT-F-03`) y práctica con 1–3 bots (estáticos o activos, `AI-10`) listada solo como *Feature* (nunca *Module* AI Opponent).
+* `GAME-F-27` (predicción local) y `CLEAN-03` (reorganizar carpetas de `features/game`) descartadas el 09/12: no afectan a ningún módulo.
 
 ---
 
@@ -117,14 +116,15 @@ El **núcleo funcional del proyecto ya está prácticamente completo** (PRs `#14
 | **Estadísticas / Práctica / Design system** | Ninguno se reclama como módulo (solo *Features*). **06/12:** se conservan `Match`/`MatchPlayer` y `StatsModule` como feature extra (**hecho `#208`**: `DB-14`, `GAME-B-27`, `GAME-B-28`); práctica mantiene `"1 vs Bot"` (`AI-09` ❌, 30/11); shadcn no es design system custom. |
 | **Contraseña y username** | Reglas compartidas en `@transcendence/shared`. Backend (`#138`, `#100`, `#185`) y front (`#115`, `#153`) **hechos**. |
 | **HUD, mapas y espectador** | Stats de rivales se dejan como están; velocidad como niveles enteros (`#177`); fullscreen en columna derecha (`#150`); zoom unificado (`#150`); vista neutra espectador (`#150`); mapas hasta `45×29` (`#177`); selector de color de personaje (`#186`); pantalla final unificada y demo pausada con "Empezar demo" (`#207`). |
-| **Ajuste de alcance (06/12–07/12)** | **06/12:** `#185`, `#199`, `#203`, `#207`, `#208` ✅. **07/12:** assets/decoración (`#212`), `FE-08`/`FE-05`/`GAME-F-11`/`FE-14` + `Custom Dark Theme` + `ProjectPage` Extra Features (`#213`) ✅; `FE-07` (`#120`), `NOTIF-F-01`, sockets persistentes en `AuthenticatedSessionBridge` (`presenceDisconnectGraceMs` 3 s) y pulido UX en PR `#214` abierta; `QA-09` (`#121`) cerrada. |
+| **Ajuste de alcance (06/12–07/12)** | **06/12:** `#185`, `#199`, `#203`, `#207`, `#208` ✅. **07/12:** assets/decoración (`#212`), `FE-08`/`FE-05`/`GAME-F-11`/`FE-14` + `Custom Dark Theme` + `ProjectPage` Extra Features (`#213`) ✅; `FE-07` (`#120`), `NOTIF-F-01`, sockets persistentes en `AuthenticatedSessionBridge` (`presenceDisconnectGraceMs` 3 s) y pulido UX en `#214`; `QA-09` (`#121`) cerrada. |
 | **Accesibilidad / i18n** | Teclado/ARIA en `SideDrawer`/`Header`/`LanguageSwitcher` (`FE-07` `#120`) y `QA-09` (`#121`) cerradas (PR `#214`). Limpieza i18n + `locales.spec.ts` (`#207`) y ES/IT sin anglicismos (`FE-14` `#206`, `#213`); queda pasada final `FE-06` al cierre. |
 
 ---
 
-## ✅ Hecho recientemente (20/11 – 07/12)
+## ✅ Hecho recientemente (20/11 – 10/12)
 
+* **08/12 – 10/12:** práctica con 1–3 bots `AI-10`, `/stats` global + Top 10 `STAT-B-03`/`STAT-F-03`, demo overtime `GAME-B-29` (`#230`), perfiles reorganizados + unfriend + footer `FE-17..19` + `CLEAN-02` (`#233`), README completo (`#179`), avatares en HUD fullscreen (`37b57e0`) — `ozamora-`; power-ups animados, y-sort y texturas de overtime `GAME-F-30` + branding de la landing (`#231`) — `brivera`; avatares solo del dueño `USER-B-19` (`#227`), CSP `data:` para Pixi `INF-20` (`#229`) y ERD del README (`DB-12`) — `enogueir`; motor en `shared` `GAME-B-25` (`#220`) y overtime sobre `INDESTRUCTIBLE` (`#217`) — `raperez-`.
 * **Juego (BE), Lobby y `shared`:** muerte súbita (`#109`), abandono y gracia de desconexión 30 s (`#116`), `/api/users/me/active-game` (`#124`), casos límite `GAME-B-08` (`#168`), desconexión en sala `LOBBY-B-05` + e2e (`#181`), corrección de movimiento `GAME-B-26` (`#199`), constantes de tiempos y límites en `shared` `SHR-09` (`#203`), defaults (`87f291e`, `efc1e0f`) — `raperez-`.
 * **Juego (FE) y assets:** muerte súbita en pantalla y demo (`#132`); modal confirmar abandono Sí/No, mecha unificada y sprites kawaii (`#151`); sprites y explosiones direccionales, decoración de mesas, miniaturas por mapa `LOBBY-F-05` y `ui_logo_line.svg` (`#182`); bordes de muro, nuevas decoraciones de mesa y actualización de tiles/power-ups/bomba (`#212`, `1d0394c`) — `brivera`.
-* **Espectador, auth, chat, HUD, mapas y pulido FE:** perfil/stats ocultas/usernames (`#115`), lobby partida activa + 404 + Rules demo (`#125`), estados carga/vacío/error + XSS chat (`#141`), vista espectador + fullscreen HUD + zoom (`#150`), password shared + errores chat (`#153`), `?redirect=` + 401 cleanup + QA auth (`#166`), cuenta atrás `3-2-1-GO!`, velocidad por niveles, 3 arenas, terrenos unificados y cámara dinámica (`#177`, `3109c58`), rediseño lobby + selector color sincronizado + "Empezar ya" público + refactor `GameSidebar` (`#186`), `FE-04` error boundary + `CLEAN-01` + `FE-13` logo en una línea + `GAME-F-28` pantalla final unificada + `GAME-F-29` botón "Empezar demo" + limpieza i18n (`#207`), `GAME-F-11` `ReconnectingOverlay` + `FE-05` carga/errores + `FE-08` responsive + `FE-14` ES/IT sin anglicismos + pills/modales/overlays unificados + `UI.hud`/`Custom Dark Theme`/`ProjectPage` (`#213`, `de94557`), y `FE-07` teclado/ARIA + `NOTIF-F-01` toasts globales + `AuthenticatedSessionBridge` (sockets persistentes + gracia 3 s) + orden amigos + `useAutoDismiss` + fix scroll `GlobalChat` + `AboutUs` compacto (PR `#214` abierta; `QA-09` `#121` cerrada) — `ozamora-`.
+* **Espectador, auth, chat, HUD, mapas y pulido FE:** perfil/stats ocultas/usernames (`#115`), lobby partida activa + 404 + Rules demo (`#125`), estados carga/vacío/error + XSS chat (`#141`), vista espectador + fullscreen HUD + zoom (`#150`), password shared + errores chat (`#153`), `?redirect=` + 401 cleanup + QA auth (`#166`), cuenta atrás `3-2-1-GO!`, velocidad por niveles, 3 arenas, terrenos unificados y cámara dinámica (`#177`, `3109c58`), rediseño lobby + selector color sincronizado + "Empezar ya" público + refactor `GameSidebar` (`#186`), `FE-04` error boundary + `CLEAN-01` + `FE-13` logo en una línea + `GAME-F-28` pantalla final unificada + `GAME-F-29` botón "Empezar demo" + limpieza i18n (`#207`), `GAME-F-11` `ReconnectingOverlay` + `FE-05` carga/errores + `FE-08` responsive + `FE-14` ES/IT sin anglicismos + pills/modales/overlays unificados + `UI.hud`/`Custom Dark Theme`/`ProjectPage` (`#213`, `de94557`), y `FE-07` teclado/ARIA + `NOTIF-F-01` toasts globales + `AuthenticatedSessionBridge` (sockets persistentes + gracia 3 s) + orden amigos + `useAutoDismiss` + fix scroll `GlobalChat` + `AboutUs` compacto (`#214`; `QA-09` `#121` cerrada) — `ozamora-`.
 * **Backend e infra:** `lobby:left`/invitaciones/solo host (`#131`), `.mailmap` (`#127`), amistades cruzadas (`#135`), password shared + JWT 24 h (`#138`), limpieza schema + 2FA (`#140`, `#155`), formato error único + rate limit chat (`#144`), rate limit y headers Nginx (`#146`), sesión realtime por navegador (`#158`, con `ozamora-`), DNS resolver Nginx (`#160`), relink Makefile + `.env.example` limpio (`#162`, con `ozamora-`), JWT/cookie 24 h fijo `AUTH-B-18` + `USERNAME_MAX_LENGTH` `USER-B-18` (`#185`), limpieza BD `DB-14` + persistencia de partidas/XP `GAME-B-27` + kills `GAME-B-28` (`#208`) y borrador de README `DOC-02` (PR `#179` abierta) — `enogueir`.
