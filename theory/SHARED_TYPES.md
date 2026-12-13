@@ -73,7 +73,7 @@ No existen `lobby.ts`, `chat.ts`, `stats.ts` ni `socket-events.ts`: los payloads
 | `GameSettings` | `{ initialBombs, initialSpeed, fuseTime }` (`fuseTime` en segundos) |
 | `MatchmakingRequest` | `{ mapId, mode, settings? }` |
 | `MovementInput` | `{ up, down, left, right }`: como mucho uno a `true` (sin diagonales) |
-| `GameSnapshot` | `{ gameId, mode, status, elapsedMs, board, players, bombs, explosions, powerUps, winnerId }` |
+| `GameSnapshot` | `{ gameId, mode, status, serverNowMs, elapsedMs, board, players, bombs, explosions, powerUps, winnerId }` |
 | `GamePlayerSnapshot`, `BoardSnapshot`, `BombSnapshot`, `ExplosionSnapshot`, `PowerUpSnapshot`, `Position`, `WorldPosition` | Piezas del snapshot (ver el ejemplo JSON en [[SOCKET_EVENTS]]) |
 
 ---

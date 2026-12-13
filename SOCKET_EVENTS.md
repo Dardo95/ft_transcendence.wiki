@@ -177,7 +177,8 @@ Invitations expire after 5 minutes.
 **`GameSnapshot`** (`shared/src/game.ts`)
 ```json
 {
-  "gameId": "uuid", "mode": "PUBLIC", "status": "RUNNING", "elapsedMs": 12000,
+  "gameId": "uuid", "mode": "PUBLIC", "status": "RUNNING",
+  "serverNowMs": 123000, "elapsedMs": 12000,
   "board": { "width": 13, "height": 11, "tiles": [ ["INDESTRUCTIBLE", "FLOOR", "DESTRUCTIBLE"] ] },
   "players": [{ "id": "1", "displayName": "brivera", "isBot": false, "position": { "x": 1.5, "y": 1.5 },
                 "alive": true, "bombCapacity": 1, "blastRadius": 2, "speed": 4 }],
@@ -189,7 +190,7 @@ Invitations expire after 5 minutes.
 ```
 - `status`: `COUNTDOWN` · `RUNNING` · `OVERTIME` · `FINISHED`. `powerUps[].type`: `EXTRA_BOMB` · `BLAST_RADIUS` · `SPEED`.
 - Player `id` is the user id as a string (bots have their own id). Positions are in tiles; players move continuously, bombs sit on whole tiles.
-- `detonateAt` / `expiresAt` are server clock values (milliseconds), only meaningful compared with each other.
+- `serverNowMs` is the server's monotonic clock when the snapshot was emitted. `detonateAt` / `expiresAt` are in that same clock, so the client maps them to its own scene clock (which starts at 0) with `serverNowMs - scene.timeMs` before animating the fuse and the flames (`frontend/src/features/game/engine/sceneClock.ts`).
 - **Sudden death** (`GAME-B-09`, PR #109): when `matchDurationMs` (90 s, `shared/src/defaults.ts`) runs out the status goes to `OVERTIME`. After 1 s, the board closes one tile every 250 ms in a clockwise spiral toward the centre (`INDESTRUCTIBLE` tiles in `board`). A closing tile kills the player on it and removes bombs, power-ups and flames there. If everyone dies at once it is a draw.
 - Results are not saved to the database (`GAME-B-13`, extra).
 - Planned (`GAME-B-21`): send speed, bombs and blast radius as integer levels (1, 2, 3…).
