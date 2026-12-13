@@ -1,6 +1,6 @@
 # Tareas pendientes
 
-> **Sincronizado: 2026-12-10** con `main` @ `e674c76` (PRs hasta `#233` + README `#179` mergeados).
+> **Sincronizado: 2026-12-13** con `main` (PRs hasta `#239`, README `#179`, `GAME-F-31`, `GAME-F-30b`, `shared/`, comentarios en inglés y limpieza final).
 >
 > *Estado maestro de todos los bloques:* [[TO-DO]] · *Módulos, riesgos y decisiones:* [[PENDING]].
 
@@ -44,7 +44,7 @@
 - [x] **`README.md` (`DOC-02`..`DOC-06`, `DB-12`, `INF-01`, `INF-08`, `INF-12`)** — mergeado en `#179` (09/12), con la primera línea en cursiva y todas las secciones del subject.
 - [ ] **Repaso final del `README.md` (los 4)** — tras el QA, comprobar que nada contradice la app real (comandos, `.env`, módulos y contribuciones de cada uno).
 - [ ] **`DOC-09` · Ensayo de defensa** — guion de 5–8 min + FAQ (OAuth en `localhost`, esquema Prisma limpio, snapshot a 20 Hz, Argon2id + cookie HttpOnly + CSP, `db push`) y quién explica cada módulo.
-- [ ] **`DOC-07` · Wiki** — `HOME.md` con el estado real y enlaces.
+- [x] **`DOC-07` · Wiki** — `HOME.md` actualizado con el estado real y limpieza de `wiki/old/` y `wiki/oliver/` (13/12).
 
 ---
 

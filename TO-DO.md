@@ -2,7 +2,7 @@
 
 Índice rápido. Cada bloque mantiene el orden exacto del plan original.
 
-_Última limpieza: 2026-12-10. Cruzado con `main` @ `e674c76` (PRs hasta `#233` + README `#179` mergeados) y `git log`. **Todo el código está cerrado: queda QA y ensayo de defensa.** Las tareas nuevas de la revisión del juego (`TASKS`) están en el [Bloque 6](#bloque-6)._
+_Última limpieza: 2026-12-13. Cruzado con `main` (PRs hasta `#239`, README `#179`, `GAME-F-31`, `GAME-F-30b`, `shared/`, comentarios en inglés y limpieza final). **Todo el código y la wiki están cerrados: queda QA y ensayo de defensa.** Las tareas nuevas de la revisión del juego (`TASKS`) están en el [Bloque 6](#bloque-6)._
 
 ## Leyenda
 

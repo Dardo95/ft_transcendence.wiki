@@ -39,36 +39,29 @@ In charge of:
 
 Navigate through the wiki pages below to understand our technical decisions and workflows:
 
-Main pages
+### Main pages
 - [[API]] - Every REST endpoint with its body and responses.
-- [[EVAL]] - Evaluation criteria and scoring for the project.
-- [[FRONTEND_STYLE]] - Styling plan, structure of pages, colors, etc.
-- [[MAIN_PLAN]] - Original high-level roadmap. Superseded by [[TO-DO]]; kept for reference.
-- [[PENDING]] - Short guide to what is left, by area, with the team decisions and the status of each claimed module.
-- [[QA_CHECKLIST]] - Step-by-step quick QA checklists and commands assigned to `enogueir` (Infra/Security) and `raperez-` (Realtime/Gameplay).
-- [[SET-UP]] - Initial setup instructions and environment configuration.
 - [[SOCKET_EVENTS]] - Every Socket.IO event (chat, lobby, game) with its payload.
-- [[SUBJECT]] - Official 42 curriculum subject for ft_transcendence, including requirements and evaluation criteria.
-- [[TASKS]] - Notes from the game review of 2026-11-27 (Spanish). Already moved into Block 6 of the [[TO-DO]].
-- [[TO-DO]] - ✨ Task list, team decisions and who does what. Source of truth for the project status ✨
+- [[SET-UP]] - Team governance, module selection (19 pts), and architecture decisions.
+- [[SUBJECT]] - Official 42 curriculum subject for `ft_transcendence`.
+- [[EVAL]] - Evaluation criteria and scoring checklist.
+- [[FRONTEND_STYLE]] - Styling plan, page structure, and color/token palette.
+- [[PENDING]] - Executive summary of remaining QA/defense steps and claimed module status.
+- [[TASKS]] - Ordered task list for final QA, defense prep, and optional extras.
+- [[QA_CHECKLIST]] - Step-by-step QA checklists and verification commands on `make` / Nginx.
+- [[TO-DO]] - Master task ledger across all blocks. Source of truth for project status.
+- [[MAIN_PLAN]] - Original high-level roadmap (superseded by [[TO-DO]]; kept for historical reference).
 
-Theory
+### Theory & Guides
 - [[FRONTEND_ARQUITECTURE]] - Overview of frontend architecture, state management, and rendering pipeline.
-- [[GUIDE_SOCKET]] - How Socket.IO is set up in this project (namespaces, auth, client sockets, Nginx).
 - [[FRONTEND_PLAN]] - Detailed plan for frontend architecture, state management, and rendering.
-- [[GUIDE_FRONTEND]] - Frontend development guide: React hooks, Zustand, Pixi.js and Tailwind patterns.
-- [[GUIDE_GHPROJECTS]] - Guide for GithubProject
-- [[SHARED_TYPES]] - What goes in the `@transcendence/shared` package and what stays in backend or frontend.
+- [[GUIDE_FRONTEND]] - Frontend development guide: React hooks, Zustand, Pixi.js, and Tailwind patterns.
+- [[GUIDE_SOCKET]] - How Socket.IO is wired in this project (namespaces, auth, client sockets, Nginx).
+- [[GUIDE_GHPROJECTS]] - Guide for GitHub Projects workflow.
+- [[SHARED_TYPES]] - What lives in `@transcendence/shared` vs backend and frontend.
 - [[STACK_DECISIONS]] - Rationale behind choosing specific libraries, frameworks, and tools.
 - [[STACK_UNDERSTAND]] - Overview of the tech stack, architecture, and interaction diagrams.
-- [[SUGGESTIONS]] - Suggestions for improvements, refactoring, and best practices.
-
-Old Documentation
-- [[BACKEND_UNDERSTAND]] - Transcript of an early AI-assisted review of the backend (September 2026). Not a guide: describes code that no longer exists.
-- [[FASE1]] - Previous version of the initial setup and project structure.
-- [[PHASE1]] - Previous version of the initial setup and project structure.
-- [[ROADMAP]] - Previous version of the project roadmap and feature prioritization.
-- [[transcendence-bomberman]] - Previous version of the project roadmap and feature prioritization. DO NOT USE. 
+- [[SUGGESTIONS]] - Historical improvement and refactoring notes.
 
 ---
 

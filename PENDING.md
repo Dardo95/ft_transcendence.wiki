@@ -1,6 +1,6 @@
 # `ft_transcendence` — Guía de pendientes y cierre
 
-> **Estado sincronizado a 10/12/2026** con `main` @ `e674c76` (PRs hasta `#233` + README `#179` mergeados).
+> **Estado sincronizado a 13/12/2026** con `main` (PRs hasta `#239`, README `#179`, `GAME-F-31`, `GAME-F-30b`, `shared/`, unificación de comentarios en inglés y limpieza final).
 >
 > *Fuente de verdad de estados:* [[TO-DO]] · *Lista detallada por ID y bloques de ejecución:* [[TASKS]] · *Criterios de corrección:* [[SUBJECT]], [[EVAL]], [[SET-UP]].
 
@@ -16,11 +16,11 @@
 
 ## 🧭 Resumen ejecutivo: dónde estamos
 
-**El código y el README están cerrados** (PRs hasta `#233` y README `#179` mergeados). Lo que falta, en este orden (detalle en [[TASKS]] y comandos en [[QA_CHECKLIST]]):
+**El código, la wiki (`HOME.md`) y el README están cerrados** (PRs hasta `#239`, README `#179`, `GAME-F-31`, `GAME-F-30b`, centralización en `shared/` y comentarios unificados en inglés). Lo que falta, en este orden (detalle en [[TASKS]] y comandos en [[QA_CHECKLIST]]):
 
 1. **QA en local sobre `make`:** seguridad y HTTPS/WSS, consola limpia, higiene del repo, navegadores extra, lobby/reconexión, espectador y FPS.
 2. **Sesión en 42 (los 4, ≥2 PCs):** clon limpio + OAuth, partida de 3–4 jugadores y checklist final (`QA-10`, incluye i18n en caliente).
-3. **Cierre:** repaso final del `README.md`, ensayo de defensa (`DOC-09`) y `HOME.md` de la wiki (`DOC-07`).
+3. **Cierre:** repaso final del `README.md` y ensayo de defensa (`DOC-09`).
 
 ⚠️ Tras el pull, si alguien no lo ha hecho desde `#224`: `make clean-db && make && make seed`.
 
@@ -52,8 +52,8 @@
 
 > El detalle de cada tarea, con su *Hecho cuando*, está en [[TASKS]]; los pasos y comandos de QA, en [[QA_CHECKLIST]].
 
-### 1. Código ✅ (cerrado el 09/12)
-* Último código: `#227` (`USER-B-19`), `#229` (`INF-20`), `#230` (`AI-10`, `STAT-B-03`/`STAT-F-03`, `GAME-B-29` FE), `#231` (`GAME-F-30`) y `#233` (`FE-17`/`18`/`19`, `CLEAN-02`). Descartadas: `GAME-F-27`, `CLEAN-03`.
+### 1. Código ✅ (cerrado el 13/12)
+* Último código: `#235` (ciclo de caminar + `GAME-F-30b`), `#236` (reloj de bombas + fuente `Chivo Mono`), `#238` (movimiento táctil/clic), `#239` (silencio de warnings WebGL en Firefox), `GAME-F-31` (deslizamiento gradual en esquinas + margen `idle` 100 ms), centralización en `shared/src/`, unificación de comentarios en inglés y reorganización puntual de `frontend/src/`. Descartadas: `GAME-F-27`, `CLEAN-03`.
 * Si el QA encuentra un bug: rama `fix/...` pequeña y anotarlo en [[TASKS]].
 
 ### 2. QA
@@ -61,8 +61,8 @@
 * **Sesión en 42 (los 4, ≥2 PCs):** `INF-16` + `QA-13` → `QA-05` → `QA-10`.
 
 ### 3. Cierre
-* `README.md` ✅ (`#179`): repaso final de los 4 tras el QA.
-* `DOC-09`: guion de 5–8 min + FAQ y ensayo en equipo. `DOC-07`: `HOME.md` de la wiki.
+* `README.md` ✅ (`#179`) y `HOME.md` ✅ (`DOC-07`): repaso final de los 4 tras el QA.
+* `DOC-09`: guion de 5–8 min + FAQ y ensayo en equipo.
 
 ---
 
