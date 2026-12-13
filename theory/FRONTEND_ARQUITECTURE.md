@@ -5,7 +5,7 @@
 > - el store de auth es `src/features/auth/store/useAuthStore.ts`; los de socket e idioma, `src/stores/useSocketStore.ts` y `src/locales/useLanguageStore.ts`;
 > - los textos están en carpetas por idioma: `src/locales/{en,es,it}/{app,auth,legal,profile,project}.ts`;
 > - los componentes UI van en minúsculas (`src/components/ui/button.tsx`) y el juego vive en `src/features/game/` (`src/features/game/components/GameViewport.tsx`, PR #105);
-> - el cliente HTTP es `src/api/api.ts` (`apiFetch`, con `fetch` nativo, sin axios).
+> - el cliente HTTP es `src/lib/api.ts` (`apiFetch`, con `fetch` nativo, sin axios).
 >
 > Endpoints reales: [[API]]. Eventos reales: [[SOCKET_EVENTS]].
 

@@ -233,7 +233,7 @@ Tokens reales actuales del tema (`frontend/src/index.css`, estilo shadcn sobre T
 --radius: 0.625rem;
 
 --font-heading: 'Gabarito', sans-serif;   /* títulos */
---font-sans: 'Lekton', monospace;         /* texto */
+--font-sans: 'Chivo Mono', monospace;     /* texto */
 ```
 
 ### Sistema de color global Naranja + Cian (`FE-15` ✅)

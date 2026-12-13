@@ -2,7 +2,7 @@
 
 - **Verdict: Fully Recommended (and standard practice)**
 - **Why:** Avoid scattering raw `fetch()` or Axios calls with hardcoded URLs across React components.
-- **Status: Implemented.** `frontend/src/api/api.ts` exposes `apiFetch()` (native `fetch`, base URL from `VITE_API_URL` or `/api`, `credentials: 'include'`, shared error handling). Domain calls live in each feature's `service/` folder (e.g. `features/auth/service/authService.ts`).
+- **Status: Implemented.** `frontend/src/lib/api.ts` exposes `apiFetch()` (native `fetch`, base URL from `VITE_API_URL` or `/api`, `credentials: 'include'`, shared error handling). Domain calls live in each feature's `service/` folder (e.g. `features/auth/service/authService.ts`).
 
 ### Suggestion 2: "Use TypeORM if you use TypeScript (instead of Prisma)."
 

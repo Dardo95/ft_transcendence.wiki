@@ -405,7 +405,7 @@ _Los **5 bonus**, el pulido y el README de evaluación._
 | DOC-04 | ✅ | Los 4 | **Hecho en README (PR #179, 09/12).** README: ERD del esquema y features mapeadas a cada responsable | DOC | M | DB-12 | Diagrama + tabla de features |
 | DOC-05 | ✅ | Los 4 | **Hecho en README (PR #179, 09/12).** README: tabla módulo → puntos, justificación técnica y uso de IA. Contar lo que hay de verdad: snapshot completo por sala a 20 Hz (no deltas), chat global solo en tiempo real, bot no reclamado, rate limit y cabeceras en Nginx | DOC | M | — | Las 12 entradas (7 Major + 5 Minor) con su justificación |
 | DOC-06 | ✅ | Los 4 | **Hecho en README (PR #179, 09/12).** README: contribuciones individuales y retos superados (un párrafo por persona) | DOC | M | — | Uno por persona, específico |
-| DOC-07 | ⬜ | Los 4 | Wiki: `HOME` con el estado real y enlaces — _recortado: ROADMAP y FASE1 ya están en `old/`_ | DOC | S | DOC-02 | La wiki no contradice el código |
+| DOC-07 | ✅ | ozamora- | Wiki: `HOME` con el estado real y enlaces, `SHARED_TYPES` actualizado y limpieza de `old/` y `oliver/` (13/12) | DOC | S | DOC-02 | La wiki no contradice el código |
 | DOC-08 | ❌ | — | Guía de contribución — _absorbida por `DOC-03`_ | DOC | S | — | — |
 | DOC-09 | ⬜ | Los 4 | Ensayo de defensa: guion de demo de 5–8 min + FAQ (incluye por qué OAuth se enseña en localhost) | DOC | M | QA-05 | Ensayo hecho por el equipo |
 | DOC-10 | ✅ | enogueir | Actualizar `SET-UP.md` §2: sale Game stats, entra OAuth, sale Design system como seguro (2026-11-20) | DOC | S | — | SET-UP y TO-DO dicen lo mismo |

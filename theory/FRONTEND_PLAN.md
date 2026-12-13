@@ -235,7 +235,7 @@ FE-01 no aparece aquí porque ya está completada y validada localmente.
     - Instalar Zustand, `react-router-dom` y `socket.io-client` según `MAIN_PLAN.md` (Axios se descartó: se usa `fetch`).
     - Validar que el build sigue funcionando.
 2. **AUTH-F-02 — Cliente HTTP**
-    - Crear el cliente común para base URL, cookies y errores (hecho: `src/api/api.ts`, `apiFetch` con `fetch`, sin interceptores).
+    - Crear el cliente común para base URL, cookies y errores (hecho: `src/lib/api.ts`, `apiFetch` con `fetch`, sin interceptores).
 3. **AUTH-F-03 — Estado de autenticación**
     - Crear el store de sesión.
     - Comprobar la sesión al iniciar la aplicación.
