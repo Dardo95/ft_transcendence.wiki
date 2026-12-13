@@ -50,14 +50,14 @@
 
 ## 4. Solo si sobra tiempo *(extras opcionales — ordenados por criticidad y rapidez)*
 
-1. **`GAME-F-31` · Fluidez de movimiento/esquinas y dirección del sprite** (S, FE/BE — **prioridad alta**) — importante a velocidades altas para evitar enganches al girar: margen de gracia (~100 ms) antes de volver a *idle* en `PlayerSprite.ts`, conservar fase de ciclo y deslizamiento gradual en esquinas en `movement-system.ts`.
-2. **`GAME-F-30b` · Sombra en suelo bajo `PlayerSprite`** (XS, FE — ⚠️ `#231` quitó a propósito las sombras de jugador en `bb8bfbf`: confirmar con `brivera` antes de hacerla) — añadir sombra elíptica bajo los pies del jugador reusando `createFloorShadow()` de PR `#231` (sin que dé sensación de flotar).
-3. **`INF-14` (`enogueir`) · Túnel con dominio fijo para OAuth** (M, INFRA) — p. ej. Cloudflare Tunnel en su servidor para usar login de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
+1. **`INF-14` (`enogueir`) · Túnel con dominio fijo para OAuth** (M, INFRA) — p. ej. Cloudflare Tunnel en su servidor para usar login de Google desde otros PCs por IP *(en `localhost` ya cumple evaluación)*.
 
 ---
 
 ## Referencia — Cerrado recientemente
 
+- [x] **Pulido general, `GAME-F-31`, `shared` y unificación de comentarios en inglés (13/12)** — logo del header visible en `< 640px`, arreglo teclado+bomba y tolerancia táctil `0.75` en `GameEngine`, documentación tap/clic en `/rules` y `SidebarLegend` (visible en `< lg`), optimización de miniaturas de mapas del lobby (`4.6 MB → 387 KB`), ERD `README.md`, `GAME-F-31` (deslizamiento gradual `0.48` en `shared/src/physics.ts` + margen de gracia `100 ms` en `PlayerSprite.ts`), centralización en `shared/src/` (`XP_PER_LEVEL`/`MATCH_XP`, `STATS_LIMITS`, `lobbyInviteTtlMs`, `presets.ts`), unificación de comentarios/cabeceras en inglés en todo el monorepo, reorganización puntual de `frontend/src/` (`useLobbyStore`, `imageCrop`, `lib/api`, `bombs/pool`) y limpieza de 2 warnings de ESLint + `.dockerignore`/residuos — `ozamora-`.
+- [x] **`GAME-F-30b` + ciclo de caminar + refactor HUD/viewport (`#235`, `4602a88`)** — sombra en suelo en `PlayerSprite` (`createFloorShadow`), animación de caminar y separación de hooks/overlays/sidebar — `brivera`.
 - [x] **Commits directos en `main` (10/12)** — avatares en el HUD de fullscreen (`37b57e0`), espaciado de tarjetas en Rules/Stats/About us (`7c7f297`) y fuera el usuario demo `testuser2` del seed (`e674c76`) — `ozamora-`.
 - [x] **README (`DOC-02`..`06`, `DB-12`, `INF-01/08/12`)** — todas las secciones del subject, ERD actualizado, versiones exactas, tabla `.env` y nota de HTTPS local — `enogueir`, `ozamora-` (`#179`, `b1eeed9`).
 - [x] **`FE-17` · `FE-18` · `FE-19` · `CLEAN-02`** — scroll arriba en enlaces del footer, unfriend en perfil público, perfiles reorganizados con `ProfileStatsSection` común y `ProfilePageUnknown` — `ozamora-` (`#233`, `53eb834`).
