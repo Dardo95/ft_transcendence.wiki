@@ -45,7 +45,9 @@ Navigate through the wiki pages below to understand our technical decisions and 
 - [[SET-UP]] - Team governance, module selection (19 pts), and architecture decisions.
 - [[SUBJECT]] - Official 42 curriculum subject for `ft_transcendence`.
 - [[EVAL]] - Evaluation criteria and scoring checklist.
+- [[DEFENSE_GUIDE]] - Team defense & cross-knowledge guide (tools, implementations per member, 19-pt module map, Q&A, glossary).
 - [[FRONTEND_STYLE]] - Styling plan, page structure, and color/token palette.
+- [[STYLES_PATTERNS]] - Deep dive & cheatsheet of CSS/Tailwind v4 layout and styling patterns (`layoutStyles.ts` & `index.css`).
 - [[PENDING]] - Executive summary of remaining QA/defense steps and claimed module status.
 - [[TASKS]] - Ordered task list for final QA, defense prep, and optional extras.
 - [[QA_CHECKLIST]] - Step-by-step QA checklists and verification commands on `make` / Nginx.
